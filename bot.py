@@ -1578,6 +1578,7 @@ def run(mode: str) -> None:
     tg_channel_suggestions: list[str] = []
     sent_videos = 0
     sent_news = 0
+    failed_sends = 0
 
     try:
         if mode == "rss":
@@ -1653,6 +1654,8 @@ def run(mode: str) -> None:
                     if verdict and maybe_auto_add_channel(channels_cfg, video, verdict):
                         channels_modified = True
                     sent_videos += 1
+                else:
+                    failed_sends += 1
                 time.sleep(1.0)
                 continue
 
@@ -1671,30 +1674,29 @@ def run(mode: str) -> None:
                 if gemini_client and verdict is None:
                     print(f"[RETRY LATER] ИИ не ответил для {video['title']}, оставляем на следующий цикл.")
                     continue
-                state["seen"].append(vid)
-                seen_set.add(vid)
                 if not verdict or not verdict.is_object_show or verdict.confidence < AI_VIDEO_CONFIDENCE:
+                    state["seen"].append(vid)
+                    seen_set.add(vid)
                     print(f"[SKIP AI {video['source']}] {video['title']}")
                     continue
                 if maybe_auto_add_channel(channels_cfg, video, verdict):
                     channels_modified = True
-            else:
+
+            # В seen попадает только то, что реально доставлено в Telegram
+            if send_video_to_telegram(video, verdict, is_premiere=False):
                 state["seen"].append(vid)
                 seen_set.add(vid)
-
-            if send_video_to_telegram(video, verdict, is_premiere=False):
                 sent_videos += 1
+            else:
+                failed_sends += 1
+                print(f"[RETRY LATER] Не отправилось в Telegram, повторим в след. цикле: {video['title']}")
             time.sleep(0.6)
 
         # --- 2. ПАКЕТНАЯ ПЛАНЁРКА ПО TELEGRAM-КАНАЛАМ (1 ЗАПРОС В GEMINI) ---
         if tg_batch_posts and gemini_client:
             digest = evaluate_tg_batch_with_gemini(gemini_client, tg_batch_posts)
             if digest is not None:
-                # Помечаем все проанализированные посты как просмотренные
-                for p in tg_batch_posts:
-                    if p["id"] not in seen_news_set:
-                        state["seen_news"].append(p["id"])
-                        seen_news_set.add(p["id"])
+                unsent_ids: set[str] = set()
 
                 for d_item in digest.items:
                     if d_item.confidence < AI_NEWS_CONFIDENCE:
@@ -1723,7 +1725,16 @@ def run(mode: str) -> None:
                         extra_links=extra,
                     ):
                         sent_news += 1
+                    else:
+                        failed_sends += 1
+                        unsent_ids.update(p["id"] for p in valid_posts)
                     time.sleep(0.6)
+
+                # Помечаем проанализированные посты, кроме тех, чья карточка не доставлена
+                for p in tg_batch_posts:
+                    if p["id"] not in unsent_ids and p["id"] not in seen_news_set:
+                        state["seen_news"].append(p["id"])
+                        seen_news_set.add(p["id"])
 
         # --- 3. ОСТАЛЬНЫЕ ТЕКСТОВЫЕ НОВОСТИ (COMMUNITY / REDDIT / BLUESKY) ---
         if other_news_candidates and gemini_client:
@@ -1735,9 +1746,9 @@ def run(mode: str) -> None:
                 time.sleep(1.2)
                 if n_verdict is None:
                     continue
-                state["seen_news"].append(nid)
-                seen_news_set.add(nid)
                 if not n_verdict.is_important_news or n_verdict.confidence < AI_NEWS_CONFIDENCE:
+                    state["seen_news"].append(nid)
+                    seen_news_set.add(nid)
                     continue
 
                 if _send_rich_card(
@@ -1748,7 +1759,11 @@ def run(mode: str) -> None:
                     image_url=item.get("image", ""),
                     cta_label="ЧИТАТЬ ИСТОЧНИК",
                 ):
+                    state["seen_news"].append(nid)
+                    seen_news_set.add(nid)
                     sent_news += 1
+                else:
+                    failed_sends += 1
                 time.sleep(0.6)
 
         # --- 4. ПРЕДЛОЖЕНИЯ НОВЫХ ТГ-КАНАЛОВ (ПО ЧАСТЫМ РЕПОСТАМ) ---
@@ -1770,8 +1785,13 @@ def run(mode: str) -> None:
             save_channels(channels_cfg)
         save_state(state)
         print(
-            f"[{mode}] Завершено. Видео отправлено: {sent_videos}, новостей отправлено: {sent_news}"
+            f"[{mode}] Завершено. Видео отправлено: {sent_videos}, новостей отправлено: {sent_news}, "
+            f"ошибок отправки: {failed_sends}"
         )
+
+    if failed_sends:
+        # Красный статус в Actions, чтобы сбой Telegram не прошёл незамеченным
+        raise SystemExit(f"Не доставлено сообщений в Telegram: {failed_sends}")
 
 
 if __name__ == "__main__":
