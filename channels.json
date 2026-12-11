@@ -1,15 +1,47 @@
 {
   "ru": [
-    { "name": "Пример (оставьте здесь все ваши текущие каналы РУОШ)", "id": "REPLACE_IF_EMPTY", "community": true }
+    {
+      "name": "Пример (оставьте здесь все ваши текущие каналы РУОШ)",
+      "id": "REPLACE_IF_EMPTY",
+      "community": true
+    }
   ],
   "en": [
-    { "name": "jacknjellify (BFDI / TPOT / BFDIA)", "id": "UCeKLuqGciqZZ5RFYk5CbqXg", "community": true },
-    { "name": "AnimationEpic (Inanimate Insanity)", "id": "UC1PcleKB2id1hsIIABvxUJg", "community": true },
-    { "name": "JammedJacket / GreenyGuy (Animatic Battle)", "id": "UCtXHt-Fm0r8MT5DAyMDox6g", "community": true },
-    { "name": "derpadon (It's Time For The)", "id": "UCVhu96sGZTXk3qmxP16kW9A", "community": true },
-    { "name": "Sacri (Bean's Show / BURNER)", "id": "UCem4QUHalmmxUa_XpsHBQYA", "community": true },
-    { "name": "Cheesy Hfj (ONE)", "id": "UC1tGHYIOm-SwPEfguF0Zbpg", "community": true },
-    { "name": "FusionAnimations (TDOS / Object Invasion)", "handle": "@FusionAnimations", "community": true }
+    {
+      "name": "jacknjellify (BFDI / TPOT / BFDIA)",
+      "id": "UCeKLuqGciqZZ5RFYk5CbqXg",
+      "community": true
+    },
+    {
+      "name": "AnimationEpic (Inanimate Insanity)",
+      "id": "UC1PcleKB2id1hsIIABvxUJg",
+      "community": true
+    },
+    {
+      "name": "JammedJacket / GreenyGuy (Animatic Battle)",
+      "id": "UCtXHt-Fm0r8MT5DAyMDox6g",
+      "community": true
+    },
+    {
+      "name": "derpadon (It's Time For The)",
+      "id": "UCVhu96sGZTXk3qmxP16kW9A",
+      "community": true
+    },
+    {
+      "name": "Sacri (Bean's Show / BURNER)",
+      "id": "UCem4QUHalmmxUa_XpsHBQYA",
+      "community": true
+    },
+    {
+      "name": "Cheesy Hfj (ONE)",
+      "id": "UC1tGHYIOm-SwPEfguF0Zbpg",
+      "community": true
+    },
+    {
+      "name": "FusionAnimations (TDOS / Object Invasion)",
+      "community": true,
+      "id": "UCZkZnp74BOq-_rPGnYsuLhQ"
+    }
   ],
   "playlists": [
     {
