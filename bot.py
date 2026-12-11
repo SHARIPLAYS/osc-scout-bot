@@ -23,24 +23,27 @@ YT_API_KEY = os.environ.get("YT_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 WATCH_EMOJI_ID = "5341668817653226478"
-GEMINI_MODEL = "gemini-3.5-flash-lite"
+# Основная модель + автоматический фолбэк при 503/перегрузке
+GEMINI_MODELS = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-4-hydrogen",
+)
 
 STATE_FILE = Path("seen_videos.json")
 CHANNELS_FILE = Path("channels.json")
 
 MSK_TZ = timezone(timedelta(hours=3))
-MAX_VIDEO_AGE_HOURS = 48         # Запас под ротацию корзин поиска и задержки RSS
-MIN_DURATION_SECONDS = 20        # Не вырезаем мини-эпизоды (40–60 сек)
-AI_VIDEO_CONFIDENCE = 70         # Порог публикации видео из поиска/Reddit/плейлистов
-AI_AUTODISCOVER_CONFIDENCE = 85  # Порог автодобавления нового автора в channels.json
-AI_NEWS_CONFIDENCE = 75          # Порог публикации текстовых новостей (Community/Reddit/Bluesky)
+MAX_VIDEO_AGE_HOURS = 48
+MIN_DURATION_SECONDS = 20
+AI_VIDEO_CONFIDENCE = 70
+AI_AUTODISCOVER_CONFIDENCE = 85
+AI_NEWS_CONFIDENCE = 75
 MAX_SEEN_HISTORY = 5000
-MAX_CHANNELS_PER_REGION = 300    # Защита от бесконечного раздувания channels.json
-DAILY_AUDIT_INTERVAL_HOURS = 24  # Раз в сутки страхуем RSS через uploads-плейлист (UU...)
+MAX_CHANNELS_PER_REGION = 300
+DAILY_AUDIT_INTERVAL_HOURS = 24
 
-# 24 запроса в 3 корзинах по 8 -> 6400 ед. квоты/сутки при запуске раз в 3 часа
 SEARCH_BATCHES: list[list[tuple[str, str]]] = [
-    # Корзина 0: базовый РУОШ (обе орфографии: обджект + обжект) и базовый западный OSC
     [
         ("ru", "обджект шоу 1 серия"),
         ("ru", "обжект шоу 1 серия"),
@@ -51,7 +54,6 @@ SEARCH_BATCHES: list[list[tuple[str, str]]] = [
         ("en", "#objectshow episode"),
         ("en", "#osc episode"),
     ],
-    # Корзина 1: трейлеры, тизеры, интро, ребуты и свежие пилоты
     [
         ("ru", "обджект шоу трейлер"),
         ("ru", "обжект шоу трейлер"),
@@ -62,7 +64,6 @@ SEARCH_BATCHES: list[list[tuple[str, str]]] = [
         ("en", "object show teaser"),
         ("en", "new object show 2026"),
     ],
-    # Корзина 2: нишевые теги, кемпы, акронимы и редкие формулировки
     [
         ("ru", "#руош"),
         ("ru", "ош 1 серия"),
@@ -184,11 +185,15 @@ def resolve_channels(channels_cfg: dict[str, Any]) -> dict[str, Any]:
         vid_map: dict[str, tuple[str, str]] = {}
         unique_vids = list({vid for _, _, vid in pending_videos})
         for i in range(0, len(unique_vids), 50):
-            resp = requests.get(
-                "https://www.googleapis.com/youtube/v3/videos",
-                params={"part": "snippet", "id": ",".join(unique_vids[i : i + 50]), "key": YT_API_KEY},
-                timeout=15,
-            )
+            try:
+                resp = requests.get(
+                    "https://www.googleapis.com/youtube/v3/videos",
+                    params={"part": "snippet", "id": ",".join(unique_vids[i : i + 50]), "key": YT_API_KEY},
+                    timeout=15,
+                )
+            except requests.RequestException as exc:
+                print(f"[WARN] resolve videos network error: {exc}")
+                continue
             if not resp.ok:
                 continue
             for item in resp.json().get("items", []):
@@ -208,11 +213,14 @@ def resolve_channels(channels_cfg: dict[str, Any]) -> dict[str, Any]:
         for ch in channels_cfg.get(region, []):
             if not ch.get("id") and ch.get("handle"):
                 handle = ch["handle"].strip().lstrip("@")
-                resp = requests.get(
-                    "https://www.googleapis.com/youtube/v3/channels",
-                    params={"part": "snippet", "forHandle": handle, "key": YT_API_KEY},
-                    timeout=15,
-                )
+                try:
+                    resp = requests.get(
+                        "https://www.googleapis.com/youtube/v3/channels",
+                        params={"part": "snippet", "forHandle": handle, "key": YT_API_KEY},
+                        timeout=15,
+                    )
+                except requests.RequestException:
+                    continue
                 if resp.ok and resp.json().get("items"):
                     ch["id"] = resp.json()["items"][0]["id"]
                     ch.pop("handle", None)
@@ -236,7 +244,6 @@ def resolve_channels(channels_cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def maybe_auto_add_channel(channels_cfg: dict[str, Any], video: dict, verdict: VideoVerdict) -> bool:
-    """Автоматически добавляет канал нового проверенного шоу в базу радара."""
     cid = video.get("channel_id", "").strip()
     if not cid.startswith("UC"):
         return False
@@ -306,7 +313,6 @@ def has_stop_word(title: str) -> bool:
 
 
 def is_junk_short(video: dict) -> bool:
-    """Мягкий фильтр: не убивает премьеры (0s) и 40-секундные эпизоды."""
     if video.get("live_status") in ("upcoming", "live"):
         return False
     dur = video.get("duration", 0)
@@ -321,7 +327,6 @@ def is_junk_short(video: dict) -> bool:
 
 
 def fetch_video_details(video_ids: list[str]) -> dict[str, dict]:
-    """Пачечный запрос деталей, статуса премьер и channelId (1 ед. квоты за 50 видео)."""
     if not YT_API_KEY or not video_ids:
         return {}
 
@@ -329,15 +334,19 @@ def fetch_video_details(video_ids: list[str]) -> dict[str, dict]:
     unique_ids = list(dict.fromkeys(video_ids))
     for i in range(0, len(unique_ids), 50):
         chunk = unique_ids[i : i + 50]
-        resp = requests.get(
-            "https://www.googleapis.com/youtube/v3/videos",
-            params={
-                "part": "contentDetails,snippet,statistics,liveStreamingDetails",
-                "id": ",".join(chunk),
-                "key": YT_API_KEY,
-            },
-            timeout=15,
-        )
+        try:
+            resp = requests.get(
+                "https://www.googleapis.com/youtube/v3/videos",
+                params={
+                    "part": "contentDetails,snippet,statistics,liveStreamingDetails",
+                    "id": ",".join(chunk),
+                    "key": YT_API_KEY,
+                },
+                timeout=15,
+            )
+        except requests.RequestException as exc:
+            print(f"[WARN] videos.list network error: {exc}")
+            continue
         if not resp.ok:
             print(f"[WARN] videos.list error: {resp.status_code} {resp.text[:200]}")
             continue
@@ -443,7 +452,11 @@ def collect_search_candidates(state: dict, seen_set: set[str]) -> list[dict]:
         if region == "ru":
             params["relevanceLanguage"] = "ru"
 
-        resp = requests.get("https://www.googleapis.com/youtube/v3/search", params=params, timeout=15)
+        try:
+            resp = requests.get("https://www.googleapis.com/youtube/v3/search", params=params, timeout=15)
+        except requests.RequestException as exc:
+            print(f"[WARN] Search network error ({query}): {exc}")
+            continue
         if not resp.ok:
             print(f"[WARN] Search error ({query}): {resp.status_code}")
             continue
@@ -472,7 +485,6 @@ def collect_search_candidates(state: dict, seen_set: set[str]) -> list[dict]:
 
 # --- ИСТОЧНИК 3: ПЛЕЙЛИСТЫ-АРХИВЫ КОМЬЮНИТИ ---
 def collect_playlist_candidates(channels_cfg: dict, state: dict, seen_set: set[str]) -> list[dict]:
-    """Отслеживает и начало, и хвост огромных плейлистов за 1–3 единицы квоты."""
     if not YT_API_KEY:
         return []
     playlists = channels_cfg.get("playlists", [])
@@ -488,19 +500,20 @@ def collect_playlist_candidates(channels_cfg: dict, state: dict, seen_set: set[s
         if not pl_id:
             continue
 
-        # 1 ед. квоты: проверяем общее число видео в плейлисте
-        meta_resp = requests.get(
-            "https://www.googleapis.com/youtube/v3/playlists",
-            params={"part": "contentDetails", "id": pl_id, "key": YT_API_KEY},
-            timeout=15,
-        )
+        try:
+            meta_resp = requests.get(
+                "https://www.googleapis.com/youtube/v3/playlists",
+                params={"part": "contentDetails", "id": pl_id, "key": YT_API_KEY},
+                timeout=15,
+            )
+        except requests.RequestException:
+            continue
         if not meta_resp.ok or not meta_resp.json().get("items"):
             continue
 
         item_count = int(meta_resp.json()["items"][0]["contentDetails"].get("itemCount", 0))
         saved = pl_state.get(pl_id)
 
-        # Первый запуск: запоминаем хвост плейлиста, не спамя старыми 1340 видео
         if not saved:
             token = ""
             prev_token = ""
@@ -509,7 +522,10 @@ def collect_playlist_candidates(channels_cfg: dict, state: dict, seen_set: set[s
                 params = {"part": "id", "playlistId": pl_id, "maxResults": 50, "key": YT_API_KEY}
                 if token:
                     params["pageToken"] = token
-                r = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", params=params, timeout=15)
+                try:
+                    r = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", params=params, timeout=15)
+                except requests.RequestException:
+                    break
                 if not r.ok:
                     break
                 nxt = r.json().get("nextPageToken", "")
@@ -525,7 +541,6 @@ def collect_playlist_candidates(channels_cfg: dict, state: dict, seen_set: set[s
         if item_count == saved.get("count"):
             continue
 
-        # Число видео изменилось -> проверяем и голову (page 1), и хвост (tail_token)
         tokens_to_check = [""]
         if saved.get("tail_token"):
             tokens_to_check.append(saved["tail_token"])
@@ -538,7 +553,10 @@ def collect_playlist_candidates(channels_cfg: dict, state: dict, seen_set: set[s
                 params = {"part": "snippet", "playlistId": pl_id, "maxResults": 25, "key": YT_API_KEY}
                 if cur_token:
                     params["pageToken"] = cur_token
-                r = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", params=params, timeout=15)
+                try:
+                    r = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", params=params, timeout=15)
+                except requests.RequestException:
+                    break
                 if not r.ok:
                     break
                 data = r.json()
@@ -577,7 +595,6 @@ def collect_playlist_candidates(channels_cfg: dict, state: dict, seen_set: set[s
 
 # --- ИСТОЧНИК 4: СУТОЧНЫЙ СТРАХОВОЧНЫЙ АУДИТ (UPLOADS UU...) ---
 def collect_daily_audit_candidates(channels_cfg: dict, state: dict, seen_set: set[str]) -> list[dict]:
-    """Ловит видео, залитые заранее 'по ссылке' и открытые позже (которые RSS пропускает)."""
     now_ts = int(time.time())
     if not YT_API_KEY or (now_ts - state.get("last_audit_ts", 0)) < DAILY_AUDIT_INTERVAL_HOURS * 3600:
         return []
@@ -594,11 +611,14 @@ def collect_daily_audit_candidates(channels_cfg: dict, state: dict, seen_set: se
                 continue
             uploads_id = "UU" + cid[2:]
             checked += 1
-            resp = requests.get(
-                "https://www.googleapis.com/youtube/v3/playlistItems",
-                params={"part": "snippet", "playlistId": uploads_id, "maxResults": 5, "key": YT_API_KEY},
-                timeout=12,
-            )
+            try:
+                resp = requests.get(
+                    "https://www.googleapis.com/youtube/v3/playlistItems",
+                    params={"part": "snippet", "playlistId": uploads_id, "maxResults": 5, "key": YT_API_KEY},
+                    timeout=12,
+                )
+            except requests.RequestException:
+                continue
             if not resp.ok:
                 continue
             for item in resp.json().get("items", []):
@@ -618,7 +638,7 @@ def collect_daily_audit_candidates(channels_cfg: dict, state: dict, seen_set: se
                     "channel_id": cid,
                     "description": sn.get("description", ""),
                     "region_hint": region,
-                    "source": "rss",  # Доверенный канал
+                    "source": "rss",
                     "thumbnail": get_best_thumbnail(vid),
                     "url": f"https://www.youtube.com/watch?v={vid}",
                 }
@@ -635,7 +655,7 @@ def collect_reddit_items(channels_cfg: dict, seen_videos: set[str], seen_news: s
         return [], []
 
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_VIDEO_AGE_HOURS)
-    headers = {"User-Agent": "osc-scout-bot/2.0 (Telegram Object Show News Aggregator)"}
+    headers = {"User-Agent": "python:osc.scout.bot:v2.1 (by /u/osc_news_scout)"}
     video_candidates: dict[str, dict] = {}
     news_candidates: list[dict] = []
 
@@ -645,13 +665,18 @@ def collect_reddit_items(channels_cfg: dict, seen_videos: set[str], seen_news: s
     )
 
     for sub in subs:
-        url = f"https://www.reddit.com/r/{sub}/new/.rss"
+        url = f"https://old.reddit.com/r/{sub}/new.rss"
         try:
             resp = requests.get(url, headers=headers, timeout=12)
+            if resp.status_code in (403, 429):
+                print(f"[INFO] Reddit ({sub}) ограничил доступ ({resp.status_code}) — пропускаем.")
+                time.sleep(2.0)
+                continue
             resp.raise_for_status()
             root = ET.fromstring(resp.content)
         except Exception as exc:
             print(f"[WARN] Reddit RSS ({sub}): {exc}")
+            time.sleep(2.0)
             continue
 
         for entry in root.findall("atom:entry", ATOM_NS):
@@ -667,7 +692,6 @@ def collect_reddit_items(channels_cfg: dict, seen_videos: set[str], seen_news: s
             link_el = entry.find("atom:link", ATOM_NS)
             post_url = link_el.attrib.get("href", "") if link_el is not None else ""
 
-            # 1) Если внутри есть YouTube-ссылка -> отправляем в видео-конвейер
             yt_match = YOUTUBE_URL_RE.search(content_html + " " + post_url)
             if yt_match:
                 vid = yt_match.group(1)
@@ -685,7 +709,6 @@ def collect_reddit_items(channels_cfg: dict, seen_videos: set[str], seen_news: s
                     }
                 continue
 
-            # 2) Иначе проверяем как потенциальную новость
             nid = f"reddit:{post_id}"
             if nid in seen_news:
                 continue
@@ -702,27 +725,24 @@ def collect_reddit_items(channels_cfg: dict, seen_videos: set[str], seen_news: s
                         "region_hint": "en",
                     }
                 )
+        time.sleep(2.0)
 
     return list(video_candidates.values()), news_candidates[:12]
 
 
 # --- ИСТОЧНИК 6: ВКЛАДКА «ЗАПИСИ» YOUTUBE (COMMUNITY POSTS) ---
 def _extract_yt_initial_data(html_text: str) -> dict | None:
-    marker = "var ytInitialData = "
-    idx = html_text.find(marker)
-    if idx == -1:
-        marker = "ytInitialData = "
+    for marker in ("var ytInitialData = ", "ytInitialData = "):
         idx = html_text.find(marker)
-    if idx == -1:
-        return None
-    start = html_text.find("{", idx)
-    if start == -1:
-        return None
-    try:
-        obj, _ = json.JSONDecoder().raw_decode(html_text[start:])
-        return obj
-    except Exception:
-        return None
+        if idx != -1:
+            start = html_text.find("{", idx)
+            if start != -1:
+                try:
+                    obj, _ = json.JSONDecoder().raw_decode(html_text[start:])
+                    return obj
+                except Exception:
+                    return None
+    return None
 
 
 def _iter_dict_by_key(obj: Any, target_key: str):
@@ -745,7 +765,6 @@ def _is_fresh_yt_post(time_label: str) -> bool:
 def collect_youtube_community_posts(
     channels_cfg: dict, seen_videos: set[str], seen_news: set[str]
 ) -> tuple[list[dict], list[dict]]:
-    """Читает вкладку 'Записи' у каналов с флагом community=true."""
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
         "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8",
@@ -791,7 +810,6 @@ def collect_youtube_community_posts(
             if not text:
                 continue
 
-            # Если в записи ссылка на новое видео — забираем его
             yt_m = YOUTUBE_URL_RE.search(text)
             if yt_m and yt_m.group(1) not in seen_videos:
                 vid = yt_m.group(1)
@@ -831,7 +849,7 @@ def collect_youtube_community_posts(
     return list(video_candidates.values()), news_candidates[:15]
 
 
-# --- ИСТОЧНИК 7: BLUESKY (ОТКРЫТЫЙ API БЕЗ ТОКЕНОВ) ---
+# --- ИСТОЧНИК 7: BLUESKY ---
 def collect_bluesky_posts(
     channels_cfg: dict, seen_videos: set[str], seen_news: set[str]
 ) -> tuple[list[dict], list[dict]]:
@@ -908,7 +926,30 @@ def collect_bluesky_posts(
     return list(video_candidates.values()), news_candidates[:10]
 
 
-# --- ИИ-ФИЛЬТРЫ ЧЕРЕЗ GEMINI ---
+# --- ИИ-ФИЛЬТРЫ GEMINI С ПОВТОРАМИ И ЗАПАСНЫМИ МОДЕЛЯМИ ---
+def _gemini_structured_call(client: genai.Client, contents: list, schema: type[BaseModel]) -> Any:
+    for model_name in GEMINI_MODELS:
+        for attempt in range(1, 3):
+            try:
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=schema,
+                    ),
+                )
+                return schema.model_validate_json(resp.text)
+            except Exception as exc:
+                err_str = str(exc)
+                print(f"[WARN] Gemini ({model_name}, попытка {attempt}): {err_str[:160]}")
+                if any(code in err_str for code in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED")):
+                    time.sleep(3 * attempt)
+                    continue
+                break
+    return None
+
+
 def evaluate_video_with_gemini(client: genai.Client, video: dict) -> VideoVerdict | None:
     prompt = (
         "Ты — редактор новостного Telegram-канала об обжект-шоу (Object Shows / OSC / РУОШ, "
@@ -939,19 +980,7 @@ def evaluate_video_with_gemini(client: genai.Client, video: dict) -> VideoVerdic
     except Exception:
         pass
 
-    try:
-        resp = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=contents,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=VideoVerdict,
-            ),
-        )
-        return VideoVerdict.model_validate_json(resp.text)
-    except Exception as exc:
-        print(f"[WARN] Gemini video error ({video['id']}): {exc}")
-        return None
+    return _gemini_structured_call(client, contents, VideoVerdict)
 
 
 def evaluate_news_with_gemini(client: genai.Client, item: dict) -> NewsVerdict | None:
@@ -979,22 +1008,30 @@ def evaluate_news_with_gemini(client: genai.Client, item: dict) -> NewsVerdict |
         except Exception:
             pass
 
-    try:
-        resp = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=contents,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=NewsVerdict,
-            ),
-        )
-        return NewsVerdict.model_validate_json(resp.text)
-    except Exception as exc:
-        print(f"[WARN] Gemini news error ({item['id']}): {exc}")
-        return None
+    return _gemini_structured_call(client, contents, NewsVerdict)
 
 
-# --- ОТПРАВКА В TELEGRAM (ФОРМАТ СТАТЬИ / RICH MESSAGE) ---
+# --- НАДЁЖНАЯ ОТПРАВКА В TELEGRAM (RETRY + RICH MESSAGE) ---
+def _tg_post(method: str, payload: dict, retries: int = 3) -> requests.Response | None:
+    url = f"https://api.telegram.org/bot{TG_TOKEN}/{method}"
+    for attempt in range(1, retries + 1):
+        try:
+            resp = requests.post(url, json=payload, timeout=25)
+            if resp.status_code == 429:
+                wait = int(resp.json().get("parameters", {}).get("retry_after", 3))
+                print(f"[WARN] Telegram 429 ({method}), ждём {wait}с...")
+                time.sleep(wait + 1)
+                continue
+            if resp.status_code >= 500 and attempt < retries:
+                time.sleep(2 * attempt)
+                continue
+            return resp
+        except requests.RequestException as exc:
+            print(f"[WARN] Telegram сетевая ошибка ({method}, попытка {attempt}/{retries}): {exc}")
+            time.sleep(2 * attempt)
+    return None
+
+
 def _send_rich_card(
     headline: str,
     author: str,
@@ -1002,7 +1039,7 @@ def _send_rich_card(
     url: str,
     image_url: str = "",
     cta_label: str = "СМОТРЕТЬ",
-) -> None:
+) -> bool:
     headline_safe = html.escape(headline.upper())
     author_safe = html.escape(author)
     summary_safe = html.escape(summary)
@@ -1012,7 +1049,7 @@ def _send_rich_card(
     if TG_THREAD_ID:
         base_payload["message_thread_id"] = int(TG_THREAD_ID)
 
-    # 1) Rich Message с медиа-блоком
+    # 1) Rich Message (Статья) с media-обложкой
     if image_url:
         rich_html = (
             f"<h1>{headline_safe}</h1>\n"
@@ -1020,37 +1057,38 @@ def _send_rich_card(
             f"<p>{summary_safe}</p>\n"
             f'<h3>{watch_icon} <a href="{url}">{cta_label}</a></h3>'
         )
-        r1 = requests.post(
-            f"https://api.telegram.org/bot{TG_TOKEN}/sendRichMessage",
-            json={
+        r1 = _tg_post(
+            "sendRichMessage",
+            {
                 **base_payload,
                 "rich_message": {
                     "html": rich_html,
                     "media": [{"id": "cover", "media": {"type": "photo", "media": image_url}}],
                 },
             },
-            timeout=20,
         )
-        if r1.ok:
-            return
-        print(f"[WARN] sendRichMessage (media) error: {r1.status_code} {r1.text[:250]}")
+        if r1 is not None and r1.ok:
+            return True
+        if r1 is not None:
+            print(f"[WARN] sendRichMessage (media) ответ: {r1.status_code} {r1.text[:250]}")
 
-    # 2) Rich Message без media-массива (или для текстовых новостей)
-    img_block = f'<figure><img src="{image_url}"><figcaption>{author_safe}</figcaption></figure>\n' if image_url else f"<p><i>{author_safe}</i></p>\n"
+    # 2) Rich Message без media-массива
+    img_block = (
+        f'<figure><img src="{image_url}"><figcaption>{author_safe}</figcaption></figure>\n'
+        if image_url
+        else f"<p><i>{author_safe}</i></p>\n"
+    )
     rich_html_direct = (
         f"<h1>{headline_safe}</h1>\n"
         f"{img_block}"
         f"<p>{summary_safe}</p>\n"
         f'<h3>{watch_icon} <a href="{url}">{cta_label}</a></h3>'
     )
-    r2 = requests.post(
-        f"https://api.telegram.org/bot{TG_TOKEN}/sendRichMessage",
-        json={**base_payload, "rich_message": {"html": rich_html_direct}},
-        timeout=20,
-    )
-    if r2.ok:
-        return
-    print(f"[WARN] sendRichMessage (direct) error: {r2.status_code} {r2.text[:250]}")
+    r2 = _tg_post("sendRichMessage", {**base_payload, "rich_message": {"html": rich_html_direct}})
+    if r2 is not None and r2.ok:
+        return True
+    if r2 is not None:
+        print(f"[WARN] sendRichMessage (direct) ответ: {r2.status_code} {r2.text[:250]}")
 
     # 3) Резерв: sendPhoto / sendMessage
     fallback = (
@@ -1060,22 +1098,21 @@ def _send_rich_card(
         f'{watch_icon} <a href="{url}"><b>{cta_label}</b></a>'
     )
     if image_url:
-        r3 = requests.post(
-            f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
-            json={**base_payload, "photo": image_url, "caption": fallback, "parse_mode": "HTML"},
-            timeout=15,
+        r3 = _tg_post(
+            "sendPhoto",
+            {**base_payload, "photo": image_url, "caption": fallback, "parse_mode": "HTML"},
         )
-        if r3.ok:
-            return
-    r4 = requests.post(
-        f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
-        json={**base_payload, "text": fallback, "parse_mode": "HTML"},
-        timeout=15,
-    )
-    r4.raise_for_status()
+        if r3 is not None and r3.ok:
+            return True
+    r4 = _tg_post("sendMessage", {**base_payload, "text": fallback, "parse_mode": "HTML"})
+    if r4 is not None and r4.ok:
+        return True
+
+    print(f"[ERROR] Не удалось доставить пост в Telegram: {headline}")
+    return False
 
 
-def send_video_to_telegram(video: dict, verdict: VideoVerdict | None, is_premiere: bool = False) -> None:
+def send_video_to_telegram(video: dict, verdict: VideoVerdict | None, is_premiere: bool = False) -> bool:
     headline = (
         verdict.headline_ru.strip()
         if verdict and verdict.headline_ru.strip()
@@ -1092,7 +1129,7 @@ def send_video_to_telegram(video: dict, verdict: VideoVerdict | None, is_premier
     if is_premiere and video.get("scheduled_start"):
         summary = f"⏰ Старт: {format_msk_time(video['scheduled_start'])}\n{summary}"
 
-    _send_rich_card(
+    return _send_rich_card(
         headline=headline,
         author=video["channel"],
         summary=summary,
@@ -1102,7 +1139,7 @@ def send_video_to_telegram(video: dict, verdict: VideoVerdict | None, is_premier
     )
 
 
-# --- ОБРАБОТКА ОЧЕРЕДИ ПРЕМЬЕР И ВИДЕО ---
+# --- ОБРАБОТКА ПРЕМЬЕР И ОСНОВНОЙ ЦИКЛ ---
 def process_due_premieres(state: dict, gemini_client: genai.Client | None) -> int:
     premieres = state.get("premieres", {})
     if not premieres:
@@ -1116,7 +1153,6 @@ def process_due_premieres(state: dict, gemini_client: genai.Client | None) -> in
         meta = premieres[vid]
         info = details.get(vid)
         if not info:
-            # Видео удалено/скрыто >48ч после планового старта -> чистим
             sched = meta.get("scheduled", "")
             if sched:
                 dt = datetime.fromisoformat(sched.replace("Z", "+00:00"))
@@ -1125,9 +1161,8 @@ def process_due_premieres(state: dict, gemini_client: genai.Client | None) -> in
             continue
 
         if info["live_status"] == "upcoming":
-            continue  # Ещё не стартовала
+            continue
 
-        # Премьера вышла!
         video = {
             "id": vid,
             "title": info["title"] or meta.get("title", ""),
@@ -1142,10 +1177,10 @@ def process_due_premieres(state: dict, gemini_client: genai.Client | None) -> in
             "url": f"https://www.youtube.com/watch?v={vid}",
         }
         verdict = evaluate_video_with_gemini(gemini_client, video) if gemini_client else None
-        send_video_to_telegram(video, verdict, is_premiere=False)
-        premieres.pop(vid, None)
-        state["seen"].append(vid)
-        sent += 1
+        if send_video_to_telegram(video, verdict, is_premiere=False):
+            premieres.pop(vid, None)
+            state["seen"].append(vid)
+            sent += 1
         time.sleep(0.8)
 
     return sent
@@ -1161,128 +1196,132 @@ def run(mode: str) -> None:
     channels_modified = False
     video_candidates_map: dict[str, dict] = {}
     news_candidates: list[dict] = []
-
-    if mode == "rss":
-        # 1. Проверяем премьеры, которые уже вышли
-        released_premieres = process_due_premieres(state, gemini_client)
-        if released_premieres:
-            print(f"[PREMIERE] Опубликовано вышедших премьер: {released_premieres}")
-
-        # 2. Быстрый параллельный RSS-радар
-        for v in collect_rss_candidates(channels_cfg, seen_set):
-            video_candidates_map[v["id"]] = v
-    else:
-        # Поиск с ротацией + Плейлисты-архивы + Суточный аудит + Reddit + Community + Bluesky
-        for v in collect_search_candidates(state, seen_set):
-            video_candidates_map[v["id"]] = v
-        for v in collect_playlist_candidates(channels_cfg, state, seen_set):
-            video_candidates_map.setdefault(v["id"], v)
-        for v in collect_daily_audit_candidates(channels_cfg, state, seen_set):
-            video_candidates_map.setdefault(v["id"], v)
-
-        r_vids, r_news = collect_reddit_items(channels_cfg, seen_set, seen_news_set)
-        c_vids, c_news = collect_youtube_community_posts(channels_cfg, seen_set, seen_news_set)
-        b_vids, b_news = collect_bluesky_posts(channels_cfg, seen_set, seen_news_set)
-
-        for v in r_vids + c_vids + b_vids:
-            video_candidates_map.setdefault(v["id"], v)
-        news_candidates.extend(c_news + r_news + b_news)
-
-    # --- ОБРАБОТКА ВИДЕО ---
-    candidates = list(video_candidates_map.values())
-    details = fetch_video_details([c["id"] for c in candidates]) if candidates else {}
-
     sent_videos = 0
-    for video in candidates:
-        vid = video["id"]
-        info = details.get(vid, {})
-        if info:
-            video["title"] = info["title"] or video["title"]
-            video["channel"] = info["channel"] or video["channel"]
-            video["channel_id"] = info["channel_id"] or video.get("channel_id", "")
-            video["description"] = info["description"] or video.get("description", "")
-            video["duration"] = info["duration"]
-            video["live_status"] = info["live_status"]
-            video["scheduled_start"] = info["scheduled_start"]
-
-        # Если это запланированная премьера
-        if video.get("live_status") == "upcoming":
-            if vid in state["premieres"]:
-                continue
-            verdict = evaluate_video_with_gemini(gemini_client, video) if gemini_client else None
-            if video["source"] != "rss" and verdict:
-                if not verdict.is_object_show or verdict.confidence < AI_VIDEO_CONFIDENCE:
-                    state["seen"].append(vid)
-                    continue
-            send_video_to_telegram(video, verdict, is_premiere=True)
-            state["premieres"][vid] = {
-                "scheduled": video.get("scheduled_start", ""),
-                "title": video["title"],
-                "channel": video["channel"],
-                "region_hint": video["region_hint"],
-                "source": video["source"],
-            }
-            if verdict and maybe_auto_add_channel(channels_cfg, video, verdict):
-                channels_modified = True
-            sent_videos += 1
-            time.sleep(1.0)
-            continue
-
-        # Обычное вышедшее видео
-        state["seen"].append(vid)
-        seen_set.add(vid)
-
-        if is_junk_short(video):
-            print(f"[SKIP short] {video['title']} ({video.get('duration', 0)}s)")
-            continue
-
-        verdict = None
-        if gemini_client:
-            verdict = evaluate_video_with_gemini(gemini_client, video)
-            time.sleep(1.2)
-
-        if video["source"] != "rss":
-            if not verdict or not verdict.is_object_show or verdict.confidence < AI_VIDEO_CONFIDENCE:
-                print(f"[SKIP AI {video['source']}] {video['title']}")
-                continue
-            if maybe_auto_add_channel(channels_cfg, video, verdict):
-                channels_modified = True
-
-        send_video_to_telegram(video, verdict, is_premiere=False)
-        sent_videos += 1
-        time.sleep(0.6)
-
-    # --- ОБРАБОТКА ТЕКСТОВЫХ НОВОСТЕЙ (COMMUNITY / REDDIT / BLUESKY) ---
     sent_news = 0
-    if news_candidates and gemini_client:
-        for item in news_candidates:
-            nid = item["id"]
-            state["seen_news"].append(nid)
-            seen_news_set.add(nid)
 
-            n_verdict = evaluate_news_with_gemini(gemini_client, item)
-            time.sleep(1.2)
-            if not n_verdict or not n_verdict.is_important_news or n_verdict.confidence < AI_NEWS_CONFIDENCE:
+    try:
+        if mode == "rss":
+            released_premieres = process_due_premieres(state, gemini_client)
+            if released_premieres:
+                print(f"[PREMIERE] Опубликовано вышедших премьер: {released_premieres}")
+
+            for v in collect_rss_candidates(channels_cfg, seen_set):
+                video_candidates_map[v["id"]] = v
+        else:
+            for v in collect_search_candidates(state, seen_set):
+                video_candidates_map[v["id"]] = v
+            for v in collect_playlist_candidates(channels_cfg, state, seen_set):
+                video_candidates_map.setdefault(v["id"], v)
+            for v in collect_daily_audit_candidates(channels_cfg, state, seen_set):
+                video_candidates_map.setdefault(v["id"], v)
+
+            r_vids, r_news = collect_reddit_items(channels_cfg, seen_set, seen_news_set)
+            c_vids, c_news = collect_youtube_community_posts(channels_cfg, seen_set, seen_news_set)
+            b_vids, b_news = collect_bluesky_posts(channels_cfg, seen_set, seen_news_set)
+
+            for v in r_vids + c_vids + b_vids:
+                video_candidates_map.setdefault(v["id"], v)
+            news_candidates.extend(c_news + r_news + b_news)
+
+        candidates = list(video_candidates_map.values())
+        details = fetch_video_details([c["id"] for c in candidates]) if candidates else {}
+
+        for video in candidates:
+            vid = video["id"]
+            info = details.get(vid, {})
+            if info:
+                video["title"] = info["title"] or video["title"]
+                video["channel"] = info["channel"] or video["channel"]
+                video["channel_id"] = info["channel_id"] or video.get("channel_id", "")
+                video["description"] = info["description"] or video.get("description", "")
+                video["duration"] = info["duration"]
+                video["live_status"] = info["live_status"]
+                video["scheduled_start"] = info["scheduled_start"]
+
+            # Запланированная премьера
+            if video.get("live_status") == "upcoming":
+                if vid in state["premieres"]:
+                    continue
+                verdict = evaluate_video_with_gemini(gemini_client, video) if gemini_client else None
+                if video["source"] != "rss" and gemini_client:
+                    if verdict is None:
+                        continue  # Перепроверим позже
+                    if not verdict.is_object_show or verdict.confidence < AI_VIDEO_CONFIDENCE:
+                        state["seen"].append(vid)
+                        continue
+                if send_video_to_telegram(video, verdict, is_premiere=True):
+                    state["premieres"][vid] = {
+                        "scheduled": video.get("scheduled_start", ""),
+                        "title": video["title"],
+                        "channel": video["channel"],
+                        "region_hint": video["region_hint"],
+                        "source": video["source"],
+                    }
+                    if verdict and maybe_auto_add_channel(channels_cfg, video, verdict):
+                        channels_modified = True
+                    sent_videos += 1
+                time.sleep(1.0)
                 continue
 
-            _send_rich_card(
-                headline=n_verdict.headline_ru,
-                author=item["source_name"],
-                summary=n_verdict.summary_ru,
-                url=item["url"],
-                image_url=item.get("image", ""),
-                cta_label="ЧИТАТЬ ИСТОЧНИК",
-            )
-            sent_news += 1
+            if is_junk_short(video):
+                state["seen"].append(vid)
+                seen_set.add(vid)
+                print(f"[SKIP short] {video['title']} ({video.get('duration', 0)}s)")
+                continue
+
+            verdict = None
+            if gemini_client:
+                verdict = evaluate_video_with_gemini(gemini_client, video)
+                time.sleep(1.2)
+
+            if video["source"] != "rss":
+                if gemini_client and verdict is None:
+                    print(f"[RETRY LATER] ИИ не ответил для {video['title']}, оставляем на следующий цикл.")
+                    continue
+                state["seen"].append(vid)
+                seen_set.add(vid)
+                if not verdict or not verdict.is_object_show or verdict.confidence < AI_VIDEO_CONFIDENCE:
+                    print(f"[SKIP AI {video['source']}] {video['title']}")
+                    continue
+                if maybe_auto_add_channel(channels_cfg, video, verdict):
+                    channels_modified = True
+            else:
+                state["seen"].append(vid)
+                seen_set.add(vid)
+
+            if send_video_to_telegram(video, verdict, is_premiere=False):
+                sent_videos += 1
             time.sleep(0.6)
 
-    if channels_modified:
-        save_channels(channels_cfg)
-    save_state(state)
-    print(
-        f"[{mode}] Видео проверено: {len(candidates)} (отправлено: {sent_videos}), "
-        f"новостей проверено: {len(news_candidates)} (отправлено: {sent_news})"
-    )
+        if news_candidates and gemini_client:
+            for item in news_candidates:
+                nid = item["id"]
+                n_verdict = evaluate_news_with_gemini(gemini_client, item)
+                time.sleep(1.2)
+                if n_verdict is None:
+                    continue
+                state["seen_news"].append(nid)
+                seen_news_set.add(nid)
+                if not n_verdict.is_important_news or n_verdict.confidence < AI_NEWS_CONFIDENCE:
+                    continue
+
+                if _send_rich_card(
+                    headline=n_verdict.headline_ru,
+                    author=item["source_name"],
+                    summary=n_verdict.summary_ru,
+                    url=item["url"],
+                    image_url=item.get("image", ""),
+                    cta_label="ЧИТАТЬ ИСТОЧНИК",
+                ):
+                    sent_news += 1
+                time.sleep(0.6)
+    finally:
+        if channels_modified:
+            save_channels(channels_cfg)
+        save_state(state)
+        print(
+            f"[{mode}] Завершено. Видео отправлено: {sent_videos}, новостей отправлено: {sent_news}"
+        )
 
 
 if __name__ == "__main__":
