@@ -61,7 +61,11 @@
     "dqWcpEAVeF0",
     "IqTdHTn0PGY",
     "sQdigdd54_k",
-    "X6d83Peup94"
+    "X6d83Peup94",
+    "5yN4K8t7u6E",
+    "djA1VQ-sDI0",
+    "jBR8ZCB4keM",
+    "n37MAI3XsB8"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -84,7 +88,14 @@
     "tg:shokoladnikkks/19507",
     "tg:shokoladnikkks/19506",
     "tg:shokoladnikkks/19505",
-    "ytpost:Ugkxsl74_kxVuZotNOWB2bFDW8UlLmLMHFiN"
+    "ytpost:Ugkxsl74_kxVuZotNOWB2bFDW8UlLmLMHFiN",
+    "tg:funnysmileface/9436",
+    "tg:QuazariousKH/453",
+    "tg:aqua_official_chanel/1497",
+    "tg:candlycat/360",
+    "tg:gl1tchwtfuck/2326",
+    "tg:BlueWorld5444/2212",
+    "ytpost:UgkxWf9VDI6zSqgNjphytGOX62g-0GXdFBzn"
   ],
   "premieres": {
     "F7LpmCDzPr4": {
@@ -105,6 +116,69 @@
       "tail_token": "EAAaH1BUOkNQUURJaEJDTlRVNU9EUkdSRUkzTWtKQk9EZEQ"
     }
   },
-  "search_batch": 2,
-  "last_audit_ts": 1797016799
+  "search_batch": 0,
+  "last_audit_ts": 1797016799,
+  "tg_candidates": {
+    "Boskachalpablo": [
+      "bntrchannel"
+    ],
+    "t2underee": [
+      "itsdot99"
+    ],
+    "AnonAskBot": [
+      "funnysmileface",
+      "aqua_official_chanel"
+    ],
+    "mmv_animations": [
+      "funnysmileface"
+    ],
+    "NYSummaryBot": [
+      "motereality"
+    ],
+    "ALISAXDxdxdXD": [
+      "orangerTG"
+    ],
+    "thisisChoCho": [
+      "aqua_official_chanel"
+    ],
+    "birthdaycountbot": [
+      "aqua_official_chanel"
+    ],
+    "hilderp2": [
+      "aqua_official_chanel"
+    ],
+    "rubymybeloved": [
+      "FOURxTYSAS"
+    ],
+    "mymain_irl": [
+      "FOURxTYSAS"
+    ],
+    "Vasiletka099871": [
+      "korkiobject"
+    ],
+    "cfmotConfession": [
+      "AnimationEpicRus"
+    ],
+    "sevenXFOHVconfessions": [
+      "AnimationEpicRus"
+    ],
+    "lotsconfess": [
+      "AnimationEpicRus"
+    ],
+    "pifourteencf": [
+      "AnimationEpicRus"
+    ],
+    "wannatalkcf": [
+      "AnimationEpicRus"
+    ],
+    "ZZaZZZao": [
+      "bl4ck_FlowDrawing"
+    ],
+    "findthemarkersconf": [
+      "QuazariousKH"
+    ]
+  },
+  "tg_candidates_notified": [
+    "anonaskbot"
+  ]
 }
