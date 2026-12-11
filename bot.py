@@ -15,6 +15,11 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
+try:
+    from bs4 import BeautifulSoup
+except ImportError:
+    BeautifulSoup = None
+
 # --- КОНФИГУРАЦИЯ ---
 TG_TOKEN = os.environ["TG_TOKEN"]
 TG_CHAT_ID = os.environ["TG_CHAT_ID"]
@@ -23,7 +28,6 @@ YT_API_KEY = os.environ.get("YT_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 WATCH_EMOJI_ID = "5341668817653226478"
-# Основная модель + автоматический фолбэк при 503/перегрузке
 GEMINI_MODELS = (
     "gemini-3.5-flash-lite",
     "gemini-3.5-flash",
@@ -32,13 +36,16 @@ GEMINI_MODELS = (
 
 STATE_FILE = Path("seen_videos.json")
 CHANNELS_FILE = Path("channels.json")
+TG_CHANNELS_FILE = Path("telegram_channels.json")
 
 MSK_TZ = timezone(timedelta(hours=3))
 MAX_VIDEO_AGE_HOURS = 48
+MAX_TG_POST_AGE_HOURS = 24
+MAX_TG_NEWS_PER_RUN = 25         # Защита от всплеска запросов к Gemini
 MIN_DURATION_SECONDS = 20
 AI_VIDEO_CONFIDENCE = 70
 AI_AUTODISCOVER_CONFIDENCE = 85
-AI_NEWS_CONFIDENCE = 75
+AI_NEWS_CONFIDENCE = 78
 MAX_SEEN_HISTORY = 5000
 MAX_CHANNELS_PER_REGION = 300
 DAILY_AUDIT_INTERVAL_HOURS = 24
@@ -84,6 +91,22 @@ STOP_WORDS = (
     "fnf", "friday night funkin", "sprunki", "спрунки",
 )
 
+# Триггеры для текстовых постов из ТГК (чтобы отсечь личный оффтоп и арты до вызова ИИ)
+TG_NEWS_TRIGGERS = (
+    "сери", "эпизод", "трейлер", "тизер", "пилот", "интро",
+    "анонс", "релиз", "премьер", "ребут", "перезапуск", "вышел",
+    "вышла", "выйдет", "кемп", "набор в", "кастинг", "озвуч",
+    "закрыт", "закрыва", "заморож", "отмен", "перенос", "перенес",
+    "сезон", "кадр", "скриншот", "спойлер", "сценари", "анимац",
+    "episode", "trailer", "teaser", "pilot", "premiere", "reboot",
+    "release", "hiatus", "cancel",
+)
+
+TG_SPAM_PHRASES = (
+    "вп ", "взаимный пиар", "коммишк", "комишк", "прайс",
+    "адопт", "аукцион", "розыгрыш", "спокойной ночи", "доброе утро",
+)
+
 ATOM_NS = {
     "atom": "http://www.w3.org/2005/Atom",
     "yt": "http://www.youtube.com/xml/schemas/2015",
@@ -93,6 +116,7 @@ ATOM_NS = {
 YOUTUBE_URL_RE = re.compile(
     r"https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?[^\s\"'<>]*v=|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})"
 )
+BG_IMG_RE = re.compile(r"background-image:\s*url\(['\"]?(https?://[^'\")\s]+)['\"]?\)")
 
 RU_MONTHS = (
     "", "января", "февраля", "марта", "апреля", "мая", "июня",
@@ -154,6 +178,30 @@ def load_channels() -> dict[str, Any]:
     data.setdefault("reddit_subs", [])
     data.setdefault("bluesky_handles", [])
     return data
+
+
+def load_telegram_channels(channels_cfg: dict[str, Any]) -> list[dict[str, str]]:
+    items: list[dict[str, str]] = []
+    if TG_CHANNELS_FILE.exists():
+        raw = json.loads(TG_CHANNELS_FILE.read_text(encoding="utf-8"))
+        items.extend(raw.get("telegram_channels", []))
+    items.extend(channels_cfg.get("telegram_channels", []))
+
+    deduped: list[dict[str, str]] = []
+    seen_u: set[str] = set()
+    for ch in items:
+        u = ch.get("username", "").strip().lstrip("@")
+        if not u or u.lower() in seen_u:
+            continue
+        seen_u.add(u.lower())
+        deduped.append(
+            {
+                "name": ch.get("name", u).strip() or u,
+                "username": u,
+                "region": ch.get("region", "ru"),
+            }
+        )
+    return deduped
 
 
 def save_channels(cfg: dict[str, Any]) -> None:
@@ -648,14 +696,151 @@ def collect_daily_audit_candidates(channels_cfg: dict, state: dict, seen_set: se
     return list(found.values())
 
 
-# --- ИСТОЧНИК 5: REDDIT (ВИДЕО + НОВОСТИ) ---
+# --- ИСТОЧНИК 5: ПУБЛИЧНЫЕ TELEGRAM-КАНАЛЫ (t.me/s/) ---
+def _is_tg_news_candidate(text: str) -> bool:
+    clean = text.strip()
+    if len(clean) < 25:
+        return False
+    low = clean.lower()
+    if any(spam in low for spam in TG_SPAM_PHRASES):
+        return False
+    return any(trig in low for trig in TG_NEWS_TRIGGERS)
+
+
+def _fetch_single_tg_channel(
+    ch: dict[str, str], cutoff: datetime, seen_videos: set[str], seen_news: set[str]
+) -> tuple[list[dict], list[dict]]:
+    username = ch["username"]
+    url = f"https://t.me/s/{username}"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+    }
+    try:
+        resp = requests.get(url, headers=headers, timeout=12)
+        if not resp.ok or "tgme_widget_message" not in resp.text:
+            return [], []
+    except requests.RequestException:
+        return [], []
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    videos: list[dict] = []
+    news: list[dict] = []
+
+    for msg in soup.select(".tgme_widget_message"):
+        data_post = msg.get("data-post", "").strip()
+        if not data_post:
+            continue
+        nid = f"tg:{data_post}"
+        if nid in seen_news:
+            continue
+
+        time_el = msg.select_one("time[datetime]")
+        if not time_el or not time_el.get("datetime"):
+            continue
+        try:
+            pub_dt = datetime.fromisoformat(time_el["datetime"].replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if pub_dt < cutoff:
+            continue
+
+        text_el = msg.select_one(".tgme_widget_message_text")
+        text = text_el.get_text("\n", strip=True) if text_el else ""
+        hrefs = " ".join(a.get("href", "") for a in msg.select("a[href]"))
+        post_url = f"https://t.me/{data_post}"
+
+        # 1) Если есть ссылка на YouTube -> сразу в видео-конвейер
+        yt_m = YOUTUBE_URL_RE.search(text + " " + hrefs)
+        if yt_m:
+            vid = yt_m.group(1)
+            if vid not in seen_videos:
+                videos.append(
+                    {
+                        "id": vid,
+                        "title": text.splitlines()[0][:120] if text else ch["name"],
+                        "channel": ch["name"],
+                        "channel_id": "",
+                        "description": text[:800],
+                        "region_hint": ch.get("region", "ru"),
+                        "source": "telegram",
+                        "thumbnail": get_best_thumbnail(vid),
+                        "url": f"https://www.youtube.com/watch?v={vid}",
+                        "tg_nid": nid,
+                    }
+                )
+            continue
+
+        # 2) Иначе проверяем триггеры, чтобы не тратить ИИ на оффтоп/арты
+        if not _is_tg_news_candidate(text):
+            continue
+
+        image_url = ""
+        photo_el = msg.select_one(".tgme_widget_message_photo_wrap")
+        if photo_el and photo_el.get("style"):
+            m_img = BG_IMG_RE.search(photo_el["style"])
+            if m_img:
+                image_url = m_img.group(1)
+
+        news.append(
+            {
+                "id": nid,
+                "source_name": f"{ch['name']} (@{username})",
+                "text": text[:1200],
+                "image": image_url,
+                "url": post_url,
+                "region_hint": ch.get("region", "ru"),
+                "published_ts": pub_dt.timestamp(),
+            }
+        )
+
+    return videos, news
+
+
+def collect_telegram_channels(
+    channels_cfg: dict, seen_videos: set[str], seen_news: set[str]
+) -> tuple[list[dict], list[dict]]:
+    if BeautifulSoup is None:
+        print("[WARN] beautifulsoup4 не установлен — добавьте его в requirements.txt для парсинга ТГК.")
+        return [], []
+
+    tg_channels = load_telegram_channels(channels_cfg)
+    if not tg_channels:
+        return [], []
+
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_TG_POST_AGE_HOURS)
+    video_map: dict[str, dict] = {}
+    all_news: list[dict] = []
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [
+            pool.submit(_fetch_single_tg_channel, ch, cutoff, seen_videos, seen_news)
+            for ch in tg_channels
+        ]
+        for fut in as_completed(futures):
+            vids, news_items = fut.result()
+            for v in vids:
+                video_map.setdefault(v["id"], v)
+            all_news.extend(news_items)
+
+    # Берём самые свежие посты в пределах лимита на один прогон
+    all_news.sort(key=lambda x: x.get("published_ts", 0), reverse=True)
+    selected_news = all_news[:MAX_TG_NEWS_PER_RUN]
+    print(
+        f"[TG] Проверено каналов: {len(tg_channels)} | "
+        f"YouTube-ссылок: {len(video_map)} | "
+        f"Текстовых кандидатов: {len(selected_news)} (из {len(all_news)})"
+    )
+    return list(video_map.values()), selected_news
+
+
+# --- ИСТОЧНИК 6: REDDIT (ВИДЕО + НОВОСТИ) ---
 def collect_reddit_items(channels_cfg: dict, seen_videos: set[str], seen_news: set[str]) -> tuple[list[dict], list[dict]]:
     subs = channels_cfg.get("reddit_subs", [])
     if not subs:
         return [], []
 
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_VIDEO_AGE_HOURS)
-    headers = {"User-Agent": "python:osc.scout.bot:v2.1 (by /u/osc_news_scout)"}
+    headers = {"User-Agent": "python:osc.scout.bot:v2.2 (by /u/osc_news_scout)"}
     video_candidates: dict[str, dict] = {}
     news_candidates: list[dict] = []
 
@@ -730,7 +915,7 @@ def collect_reddit_items(channels_cfg: dict, seen_videos: set[str], seen_news: s
     return list(video_candidates.values()), news_candidates[:12]
 
 
-# --- ИСТОЧНИК 6: ВКЛАДКА «ЗАПИСИ» YOUTUBE (COMMUNITY POSTS) ---
+# --- ИСТОЧНИК 7: ВКЛАДКА «ЗАПИСИ» YOUTUBE (COMMUNITY POSTS) ---
 def _extract_yt_initial_data(html_text: str) -> dict | None:
     for marker in ("var ytInitialData = ", "ytInitialData = "):
         idx = html_text.find(marker)
@@ -849,7 +1034,7 @@ def collect_youtube_community_posts(
     return list(video_candidates.values()), news_candidates[:15]
 
 
-# --- ИСТОЧНИК 7: BLUESKY ---
+# --- ИСТОЧНИК 8: BLUESKY ---
 def collect_bluesky_posts(
     channels_cfg: dict, seen_videos: set[str], seen_news: set[str]
 ) -> tuple[list[dict], list[dict]]:
@@ -985,11 +1170,16 @@ def evaluate_video_with_gemini(client: genai.Client, video: dict) -> VideoVerdic
 
 def evaluate_news_with_gemini(client: genai.Client, item: dict) -> NewsVerdict | None:
     prompt = (
-        "Ты — редактор новостного Telegram-канала об обжект-шоу (OSC / РУОШ). "
-        "Определи, является ли этот пост из соцсети ВАЖНОЙ НОВОСТЬЮ для комьюнити.\n\n"
-        "is_important_news = true: дата выхода серии, тизер/скриншот нового эпизода, анонс нового шоу, "
-        "перенос/заморозка/закрытие шоу, ребут, крупный кастинг озвучки или официальное заявление автора.\n"
-        "is_important_news = false: фан-арты, мемы, вопросы к подписчикам, личный оффтоп, «спасибо за 1000 подписчиков».\n\n"
+        "Ты — строгий редактор новостного Telegram-канала об обжект-шоу (OSC / РУОШ). "
+        "Определи, является ли этот пост ВАЖНОЙ НОВОСТЬЮ об обжект-шоу для всего комьюнити.\n\n"
+        "is_important_news = true ТОЛЬКО ЕСЛИ это:\n"
+        "- Дата выхода, тизер, кадр или спойлер новой серии/трейлера конкретного обжект-шоу;\n"
+        "- Анонс нового обжект-шоу, ребута, крупного кемпа или официального кастинга озвучки/аниматоров;\n"
+        "- Важное объявление о переносе, заморозке, разморозке или закрытии известного шоу.\n\n"
+        "is_important_news = false (ОТСЕИВАТЬ):\n"
+        "- Личный дневник, жалобы на жизнь/учёбу/вылеты софта, уход на рест без новостей о шоу;\n"
+        "- Обычные фан-арты, скетчи, мемы, шитпосты, обсуждение чужих серий, опросы, ВП, наборы админов, "
+        "посты про другие фандомы (игры, аниме, мультсериалы не про ОШ).\n\n"
         "Поля:\n"
         "- headline_ru: короткий заголовок КАПСОМ (например: «АНОНС 5 СЕРИИ ANIMATIC BATTLE»).\n"
         "- summary_ru: 1–2 чётких предложения на русском с сутью новости и датой по МСК, если указано время.\n\n"
@@ -1049,7 +1239,6 @@ def _send_rich_card(
     if TG_THREAD_ID:
         base_payload["message_thread_id"] = int(TG_THREAD_ID)
 
-    # 1) Rich Message (Статья) с media-обложкой
     if image_url:
         rich_html = (
             f"<h1>{headline_safe}</h1>\n"
@@ -1072,7 +1261,6 @@ def _send_rich_card(
         if r1 is not None:
             print(f"[WARN] sendRichMessage (media) ответ: {r1.status_code} {r1.text[:250]}")
 
-    # 2) Rich Message без media-массива
     img_block = (
         f'<figure><img src="{image_url}"><figcaption>{author_safe}</figcaption></figure>\n'
         if image_url
@@ -1090,7 +1278,6 @@ def _send_rich_card(
     if r2 is not None:
         print(f"[WARN] sendRichMessage (direct) ответ: {r2.status_code} {r2.text[:250]}")
 
-    # 3) Резерв: sendPhoto / sendMessage
     fallback = (
         f"<b>{headline_safe}</b>\n"
         f"<i>{author_safe}</i>\n\n"
@@ -1207,6 +1394,11 @@ def run(mode: str) -> None:
 
             for v in collect_rss_candidates(channels_cfg, seen_set):
                 video_candidates_map[v["id"]] = v
+        elif mode == "telegram":
+            t_vids, t_news = collect_telegram_channels(channels_cfg, seen_set, seen_news_set)
+            for v in t_vids:
+                video_candidates_map.setdefault(v["id"], v)
+            news_candidates.extend(t_news)
         else:
             for v in collect_search_candidates(state, seen_set):
                 video_candidates_map[v["id"]] = v
@@ -1215,19 +1407,24 @@ def run(mode: str) -> None:
             for v in collect_daily_audit_candidates(channels_cfg, state, seen_set):
                 video_candidates_map.setdefault(v["id"], v)
 
+            t_vids, t_news = collect_telegram_channels(channels_cfg, seen_set, seen_news_set)
             r_vids, r_news = collect_reddit_items(channels_cfg, seen_set, seen_news_set)
             c_vids, c_news = collect_youtube_community_posts(channels_cfg, seen_set, seen_news_set)
             b_vids, b_news = collect_bluesky_posts(channels_cfg, seen_set, seen_news_set)
 
-            for v in r_vids + c_vids + b_vids:
+            for v in t_vids + r_vids + c_vids + b_vids:
                 video_candidates_map.setdefault(v["id"], v)
-            news_candidates.extend(c_news + r_news + b_news)
+            news_candidates.extend(t_news + c_news + r_news + b_news)
 
         candidates = list(video_candidates_map.values())
         details = fetch_video_details([c["id"] for c in candidates]) if candidates else {}
 
         for video in candidates:
             vid = video["id"]
+            if video.get("tg_nid") and video["tg_nid"] not in seen_news_set:
+                state["seen_news"].append(video["tg_nid"])
+                seen_news_set.add(video["tg_nid"])
+
             info = details.get(vid, {})
             if info:
                 video["title"] = info["title"] or video["title"]
@@ -1238,14 +1435,13 @@ def run(mode: str) -> None:
                 video["live_status"] = info["live_status"]
                 video["scheduled_start"] = info["scheduled_start"]
 
-            # Запланированная премьера
             if video.get("live_status") == "upcoming":
                 if vid in state["premieres"]:
                     continue
                 verdict = evaluate_video_with_gemini(gemini_client, video) if gemini_client else None
                 if video["source"] != "rss" and gemini_client:
                     if verdict is None:
-                        continue  # Перепроверим позже
+                        continue
                     if not verdict.is_object_show or verdict.confidence < AI_VIDEO_CONFIDENCE:
                         state["seen"].append(vid)
                         continue
@@ -1296,6 +1492,8 @@ def run(mode: str) -> None:
         if news_candidates and gemini_client:
             for item in news_candidates:
                 nid = item["id"]
+                if nid in seen_news_set:
+                    continue
                 n_verdict = evaluate_news_with_gemini(gemini_client, item)
                 time.sleep(1.2)
                 if n_verdict is None:
@@ -1326,6 +1524,6 @@ def run(mode: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["rss", "search"], required=True)
+    parser.add_argument("--mode", choices=["rss", "search", "telegram"], required=True)
     args = parser.parse_args()
     run(args.mode)
