@@ -21,8 +21,11 @@ TG_THREAD_ID = os.environ.get("TG_THREAD_ID", "").strip()
 YT_API_KEY = os.environ.get("YT_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
-# Быстрая и дешёвая мультимодальная модель для массовой классификации
-# При желании можно заменить на "gemini-4-hydrogen"
+# Необязательно: впишите сюда custom_emoji_id пиксельной руки (число в кавычках),
+# чтобы заменить стандартный 👆 перед словом «СМОТРЕТЬ».
+# Работает в группах/супергруппах, если у владельца бота есть Telegram Premium.
+WATCH_EMOJI_ID = "5341668817653226478"
+
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 SEEN_FILE = Path("seen_videos.json")
@@ -34,8 +37,6 @@ TRAILER_MIN_SECONDS = 25       # Минимальная длина для тре
 AI_CONFIDENCE_THRESHOLD = 70   # Порог уверенности ИИ (0–100)
 MAX_SEEN_HISTORY = 3000        # Сколько ID хранить в базе
 
-# 5 запросов для РУОШ + 5 для западного OSC = 1000 ед. квоты за запуск
-# При запуске раз в 3 часа (8 раз/сутки) = 8000 / 10000 ед. квоты
 SEARCH_QUERIES = {
     "ru": [
         "обжект шоу 1 серия",
@@ -77,6 +78,7 @@ class VideoVerdict(BaseModel):
     region: Literal["ru", "en", "other"]
     category: Literal["эпизод", "трейлер", "интро", "кемп", "другое"]
     confidence: int
+    headline_ru: str
     summary_ru: str
 
 
@@ -113,6 +115,18 @@ def format_duration(seconds: int) -> str:
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
 
+def get_best_thumbnail(video_id: str) -> str:
+    """Берёт широкоформатное HD-превью без чёрных полос, если оно есть на YouTube."""
+    maxres = f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg"
+    try:
+        r = requests.head(maxres, timeout=5)
+        if r.status_code == 200:
+            return maxres
+    except Exception:
+        pass
+    return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+
+
 def has_stop_word(title: str) -> bool:
     low = title.lower()
     return any(word in low for word in STOP_WORDS)
@@ -128,7 +142,6 @@ def is_short_filtered(title: str, duration: int) -> bool:
 
 
 def fetch_video_details(video_ids: list[str]) -> dict[str, dict]:
-    """Добирает длительность и полные описания пачкой (1 ед. квоты за 50 видео)."""
     if not YT_API_KEY or not video_ids:
         return {}
 
@@ -204,7 +217,7 @@ def collect_rss_candidates(seen_set: set[str]) -> list[dict]:
                         "description": desc,
                         "region_hint": region,
                         "source": "rss",
-                        "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                        "thumbnail": get_best_thumbnail(vid),
                         "url": f"https://www.youtube.com/watch?v={vid}",
                     }
                 )
@@ -261,7 +274,7 @@ def collect_search_candidates(seen_set: set[str]) -> list[dict]:
                     "region_hint": region,
                     "source": "search",
                     "query": query,
-                    "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                    "thumbnail": get_best_thumbnail(vid),
                     "url": f"https://www.youtube.com/watch?v={vid}",
                 }
     return list(found_by_id.values())
@@ -270,8 +283,8 @@ def collect_search_candidates(seen_set: set[str]) -> list[dict]:
 # --- ИИ-ФИЛЬТР ЧЕРЕЗ GEMINI ---
 def evaluate_with_gemini(client: genai.Client, video: dict) -> VideoVerdict | None:
     prompt = (
-        "Ты — редактор-скаут новостного канала об обжект-шоу (Object Shows / OSC / РУОШ, "
-        "в стиле BFDI, Inanimate Insanity, ИНМТ, CFMOT). "
+        "Ты — редактор новостного Telegram-канала об обжект-шоу (Object Shows / OSC / РУОШ, "
+        "в стиле BFDI, Inanimate Insanity, TDOS, ИНМТ, CFMOT). "
         "Оцени видео по названию, описанию и обложке.\n\n"
         "Критерии is_object_show = true:\n"
         "- Полноценная серия, пилот, ребут, трейлер, тизер, интро или анонс набора в кемп "
@@ -279,11 +292,16 @@ def evaluate_with_gemini(client: genai.Client, video: dict) -> VideoVerdict | No
         "Критерии is_object_show = false:\n"
         "- Фан-эдиты, нарезки, мемы, реакции, летсплеи (Roblox/Minecraft), Gacha, тир-листы, "
         "компиляции, случайные мультфильмы или видео не про обжект-шоу.\n\n"
+        "Требования к текстовым полям:\n"
+        "- headline_ru: короткий заголовок КАПСОМ в стиле новостного поста, например "
+        "«TDOS BREAKDOWN 2 ТРЕЙЛЕР» или «ИНМТ 8 ЭПИЗОД» (название шоу оставляй в оригинале, "
+        "тип видео пиши по-русски: ЭПИЗОД, ТРЕЙЛЕР, ТИЗЕР, ПИЛОТ, ИНТРО, КЕМП).\n"
+        "- summary_ru: 1–2 живых предложения на русском о чём видео (номер эпизода/сезона, "
+        "дата выхода по МСК, если упомянута в описании, без канцеляризмов и лишней воды).\n\n"
         f"Название: {video['title']}\n"
         f"Канал: {video['channel']}\n"
         f"Длительность: {format_duration(video.get('duration', 0))}\n"
-        f"Описание: {video.get('description', '')[:500]}\n\n"
-        "Поле summary_ru напиши на русском (1 короткое предложение для редакции)."
+        f"Описание: {video.get('description', '')[:800]}"
     )
 
     contents: list = [prompt]
@@ -311,51 +329,102 @@ def evaluate_with_gemini(client: genai.Client, video: dict) -> VideoVerdict | No
         return None
 
 
-# --- ОТПРАВКА В TELEGRAM ---
+# --- ОТПРАВКА В TELEGRAM (ФОРМАТ СТАТЬИ / RICH MESSAGE) ---
 def send_to_telegram(video: dict, verdict: VideoVerdict | None) -> None:
-    region_code = verdict.region if verdict else video["region_hint"]
-    region_tag = "🇷🇺 #РУОШ" if region_code == "ru" else "🌍 #OSC"
-    source_tag = "#отслеживаемый" if video["source"] == "rss" else "#поиск"
-    cat_tag = f"#{verdict.category}" if verdict else "#новинка"
+    headline = (
+        verdict.headline_ru.strip().upper()
+        if verdict and verdict.headline_ru.strip()
+        else video["title"].upper()
+    )
+    summary = (
+        verdict.summary_ru.strip()
+        if verdict and verdict.summary_ru.strip()
+        else f"Новое видео на канале {video['channel']} ({format_duration(video.get('duration', 0))})."
+    )
 
-    title_safe = html.escape(video["title"])
+    headline_safe = html.escape(headline)
     channel_safe = html.escape(video["channel"])
-    dur_str = format_duration(video.get("duration", 0))
+    summary_safe = html.escape(summary)
 
-    lines = [
-        f"{region_tag}  {cat_tag}  {source_tag}",
-        "",
-        f"🎬 <b>{title_safe}</b>",
-        f"📺 Канал: {channel_safe}",
-        f"⏱ Длительность: {dur_str}",
-    ]
-    if verdict and verdict.summary_ru:
-        lines.append(f"🤖 <i>{html.escape(verdict.summary_ru)}</i>")
-    lines.append(f"\n🔗 <a href=\"{video['url']}\">Открыть на YouTube</a>")
+    watch_icon = (
+        f'<tg-emoji emoji-id="{WATCH_EMOJI_ID}">👆</tg-emoji>'
+        if WATCH_EMOJI_ID
+        else "👆"
+    )
 
-    caption = "\n".join(lines)
-    base_payload: dict = {
-        "chat_id": TG_CHAT_ID,
-        "parse_mode": "HTML",
-    }
+    base_payload: dict = {"chat_id": TG_CHAT_ID}
     if TG_THREAD_ID:
         base_payload["message_thread_id"] = int(TG_THREAD_ID)
 
-    # Пробуем отправить с превью, при ошибке — обычным сообщением
-    photo_payload = {**base_payload, "photo": video["thumbnail"], "caption": caption}
-    r = requests.post(
+    # Вариант 1: Rich Message (Статья) через media + tg://photo?id=cover
+    rich_html_media = (
+        f"<h1>{headline_safe}</h1>\n"
+        f'<figure><img src="tg://photo?id=cover"><figcaption>{channel_safe}</figcaption></figure>\n'
+        f"<p>{summary_safe}</p>\n"
+        f'<h3>{watch_icon} <a href="{video["url"]}">СМОТРЕТЬ</a></h3>'
+    )
+    payload_v1 = {
+        **base_payload,
+        "rich_message": {
+            "html": rich_html_media,
+            "media": [
+                {
+                    "id": "cover",
+                    "media": {
+                        "type": "photo",
+                        "media": video["thumbnail"],
+                    },
+                }
+            ],
+        },
+    }
+    r1 = requests.post(
+        f"https://api.telegram.org/bot{TG_TOKEN}/sendRichMessage",
+        json=payload_v1,
+        timeout=20,
+    )
+    if r1.ok:
+        return
+    print(f"[WARN] sendRichMessage (media) ошибка: {r1.status_code} {r1.text[:300]}")
+
+    # Вариант 2: Rich Message с прямой ссылкой в <img>
+    rich_html_direct = (
+        f"<h1>{headline_safe}</h1>\n"
+        f'<figure><img src="{video["thumbnail"]}"><figcaption>{channel_safe}</figcaption></figure>\n'
+        f"<p>{summary_safe}</p>\n"
+        f'<h3>{watch_icon} <a href="{video["url"]}">СМОТРЕТЬ</a></h3>'
+    )
+    payload_v2 = {
+        **base_payload,
+        "rich_message": {"html": rich_html_direct},
+    }
+    r2 = requests.post(
+        f"https://api.telegram.org/bot{TG_TOKEN}/sendRichMessage",
+        json=payload_v2,
+        timeout=20,
+    )
+    if r2.ok:
+        return
+    print(f"[WARN] sendRichMessage (direct) ошибка: {r2.status_code} {r2.text[:300]}")
+
+    # Резервный вариант: обычный пост с фото, чтобы новость не потерялась
+    fallback_caption = (
+        f"<b>{headline_safe}</b>\n"
+        f"<i>{channel_safe}</i>\n\n"
+        f"{summary_safe}\n\n"
+        f'👆 <a href="{video["url"]}"><b>СМОТРЕТЬ</b></a>'
+    )
+    r3 = requests.post(
         f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
-        json=photo_payload,
+        json={
+            **base_payload,
+            "photo": video["thumbnail"],
+            "caption": fallback_caption,
+            "parse_mode": "HTML",
+        },
         timeout=15,
     )
-    if not r.ok:
-        text_payload = {**base_payload, "text": caption}
-        r2 = requests.post(
-            f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
-            json=text_payload,
-            timeout=15,
-        )
-        r2.raise_for_status()
+    r3.raise_for_status()
 
 
 # --- ОСНОВНОЙ ЦИКЛ ---
@@ -383,7 +452,6 @@ def run(mode: str) -> None:
         if info.get("description"):
             video["description"] = info["description"]
 
-        # Помечаем как просмотренное сразу, чтобы не проверять повторно
         seen_list.append(vid)
         seen_set.add(vid)
 
@@ -395,13 +463,11 @@ def run(mode: str) -> None:
         if video["source"] == "search":
             if gemini_client:
                 verdict = evaluate_with_gemini(gemini_client, video)
-                time.sleep(1.5)  # Щадим лимит запросов в минуту (RPM)
+                time.sleep(1.5)
                 if not verdict or not verdict.is_object_show or verdict.confidence < AI_CONFIDENCE_THRESHOLD:
                     print(f"[SKIP AI] {video['title']} -> {verdict}")
                     continue
         else:
-            # Для доверенных RSS-каналов ИИ нужен только для тега и краткой сводки;
-            # даже если ИИ откажет, ролик всё равно дойдёт до крева.
             if gemini_client:
                 verdict = evaluate_with_gemini(gemini_client, video)
                 time.sleep(1.0)
