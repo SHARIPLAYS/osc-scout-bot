@@ -4,6 +4,11 @@
       "name": "Пример (оставьте здесь все ваши текущие каналы РУОШ)",
       "id": "REPLACE_IF_EMPTY",
       "community": true
+    },
+    {
+      "name": "skovv [auto]",
+      "id": "UC56g7-zxUtyi3P4REm-ZtXQ",
+      "auto": true
     }
   ],
   "en": [
@@ -41,6 +46,16 @@
       "name": "FusionAnimations (TDOS / Object Invasion)",
       "community": true,
       "id": "UCZkZnp74BOq-_rPGnYsuLhQ"
+    },
+    {
+      "name": "Shape Showdown [auto]",
+      "id": "UCR4dtN_m5gYDd2IDJxsABUg",
+      "auto": true
+    },
+    {
+      "name": "Jennie Sawyer [auto]",
+      "id": "UCdc3WWXy2p2CEd-dZvdNeRg",
+      "auto": true
     }
   ],
   "playlists": [

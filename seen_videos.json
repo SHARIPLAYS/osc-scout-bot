@@ -31,11 +31,44 @@
     "hwTo-rRXXz4",
     "QCnbHQTgpf8",
     "hgH-TeLiE_o",
-    "xPdeHJQ4gSw"
+    "xPdeHJQ4gSw",
+    "thMxxp1FnJs",
+    "bxrHyswibv8",
+    "CNKhIVIQAzQ",
+    "qyoAU9YIObQ",
+    "F_WLHKmNqGU",
+    "Ha0O1tUgiVY",
+    "a0CkZhkav4k",
+    "rb5snNaXC8U",
+    "-bE-u8NZtrE",
+    "9vyPKG0Qi24",
+    "bU0r2X9w0TU",
+    "BfeDbYC0AsY"
   ],
-  "seen_news": [],
-  "premieres": {},
-  "playlists": {},
-  "search_batch": 0,
-  "last_audit_ts": 0
+  "seen_news": [
+    "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
+    "ytpost:UgkxhnxIbu08Ux1nP31xEgW_Nm8EXaKKjN9v",
+    "bsky:at://did:plc:i3p67rt7crmxvmvceeg37tpu/app.bsky.feed.post/3n4b7pwsv3c2n"
+  ],
+  "premieres": {
+    "F7LpmCDzPr4": {
+      "scheduled": "2026-12-12T09:00:00Z",
+      "title": "БЗК 4: я не принимаю удачу от предателей!",
+      "channel": "skovv",
+      "region_hint": "ru",
+      "source": "search"
+    }
+  },
+  "playlists": {
+    "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
+      "count": 1616,
+      "tail_token": "EAAaH1BUOkNNQU1JaEJFTWpnek9Ea3pSVUV4TlRnM1JESkQ"
+    },
+    "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
+      "count": 513,
+      "tail_token": "EAAaH1BUOkNQUURJaEJDTlRVNU9EUkdSRUkzTWtKQk9EZEQ"
+    }
+  },
+  "search_batch": 1,
+  "last_audit_ts": 1797016799
 }
