@@ -21,11 +21,7 @@ TG_THREAD_ID = os.environ.get("TG_THREAD_ID", "").strip()
 YT_API_KEY = os.environ.get("YT_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
-# Необязательно: впишите сюда custom_emoji_id пиксельной руки (число в кавычках),
-# чтобы заменить стандартный 👆 перед словом «СМОТРЕТЬ».
-# Работает в группах/супергруппах, если у владельца бота есть Telegram Premium.
 WATCH_EMOJI_ID = "5341668817653226478"
-
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 SEEN_FILE = Path("seen_videos.json")
@@ -98,6 +94,97 @@ def save_seen(seen_list: list[str]) -> None:
     )
 
 
+# --- АВТОКОНВЕРТЕР VIDEO / HANDLE -> UC... ID ---
+def extract_video_id(value: str) -> str:
+    value = value.strip()
+    m = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})", value)
+    return m.group(1) if m else value
+
+
+def resolve_channels(channels_cfg: dict) -> dict:
+    """Превращает записи с 'video' или 'handle' в точные UC... ID и сохраняет channels.json."""
+    if not YT_API_KEY:
+        return channels_cfg
+
+    changed = False
+
+    # 1. Собираем все видео для пачечного запроса videos.list (50 шт = 1 ед. квоты)
+    pending_videos: list[tuple[str, dict, str]] = []
+    for region in ("ru", "en"):
+        for ch in channels_cfg.get(region, []):
+            if not ch.get("id") and ch.get("video"):
+                vid = extract_video_id(ch["video"])
+                pending_videos.append((region, ch, vid))
+
+    if pending_videos:
+        vid_map: dict[str, tuple[str, str]] = {}
+        unique_vids = list({vid for _, _, vid in pending_videos})
+        for i in range(0, len(unique_vids), 50):
+            chunk = unique_vids[i : i + 50]
+            resp = requests.get(
+                "https://www.googleapis.com/youtube/v3/videos",
+                params={"part": "snippet", "id": ",".join(chunk), "key": YT_API_KEY},
+                timeout=15,
+            )
+            if not resp.ok:
+                print(f"[WARN] resolve videos error: {resp.status_code} {resp.text[:200]}")
+                continue
+            for item in resp.json().get("items", []):
+                sn = item.get("snippet", {})
+                vid_map[item["id"]] = (sn.get("channelId", ""), sn.get("channelTitle", ""))
+
+        for _, ch, vid in pending_videos:
+            if vid in vid_map and vid_map[vid][0].startswith("UC"):
+                cid, ctitle = vid_map[vid]
+                show_name = ch.get("name", "").strip()
+                ch["name"] = f"{ctitle} ({show_name})" if show_name else ctitle
+                ch["id"] = cid
+                ch.pop("video", None)
+                changed = True
+            else:
+                print(f"[WARN] Видео недоступно/удалено, канал не определён: {ch.get('name')} ({vid})")
+
+    # 2. Раскрываем записи с 'handle' (1 ед. квоты на канал)
+    for region in ("ru", "en"):
+        for ch in channels_cfg.get(region, []):
+            if not ch.get("id") and ch.get("handle"):
+                handle = ch["handle"].strip().lstrip("@")
+                resp = requests.get(
+                    "https://www.googleapis.com/youtube/v3/channels",
+                    params={"part": "snippet", "forHandle": handle, "key": YT_API_KEY},
+                    timeout=15,
+                )
+                if resp.ok and resp.json().get("items"):
+                    cid = resp.json()["items"][0]["id"]
+                    ch["id"] = cid
+                    ch.pop("handle", None)
+                    changed = True
+                else:
+                    print(f"[WARN] Не удалось найти handle @{handle}: {resp.status_code}")
+
+    # 3. Убираем дубликаты каналов по UC... ID внутри каждого региона
+    if changed:
+        for region in ("ru", "en"):
+            deduped = []
+            seen_cids: set[str] = set()
+            for ch in channels_cfg.get(region, []):
+                cid = ch.get("id", "").strip()
+                if cid:
+                    if cid in seen_cids:
+                        continue
+                    seen_cids.add(cid)
+                deduped.append(ch)
+            channels_cfg[region] = deduped
+
+        CHANNELS_FILE.write_text(
+            json.dumps(channels_cfg, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print("[INFO] channels.json обновлён: видео и handle конвертированы в UC ID.")
+
+    return channels_cfg
+
+
 # --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---
 def parse_iso_duration(iso_dur: str) -> int:
     match = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso_dur or "")
@@ -116,7 +203,6 @@ def format_duration(seconds: int) -> str:
 
 
 def get_best_thumbnail(video_id: str) -> str:
-    """Берёт широкоформатное HD-превью без чёрных полос, если оно есть на YouTube."""
     maxres = f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg"
     try:
         r = requests.head(maxres, timeout=5)
@@ -176,8 +262,11 @@ def collect_rss_candidates(seen_set: set[str]) -> list[dict]:
     if not CHANNELS_FILE.exists():
         return []
     channels_cfg = json.loads(CHANNELS_FILE.read_text(encoding="utf-8"))
+    channels_cfg = resolve_channels(channels_cfg)
+
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_VIDEO_AGE_HOURS)
     candidates = []
+    session = requests.Session()
 
     for region in ("ru", "en"):
         for ch in channels_cfg.get(region, []):
@@ -187,7 +276,7 @@ def collect_rss_candidates(seen_set: set[str]) -> list[dict]:
 
             url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
             try:
-                resp = requests.get(url, timeout=15)
+                resp = session.get(url, timeout=12)
                 resp.raise_for_status()
                 root = ET.fromstring(resp.content)
             except Exception as exc:
@@ -356,7 +445,6 @@ def send_to_telegram(video: dict, verdict: VideoVerdict | None) -> None:
     if TG_THREAD_ID:
         base_payload["message_thread_id"] = int(TG_THREAD_ID)
 
-    # Вариант 1: Rich Message (Статья) через media + tg://photo?id=cover
     rich_html_media = (
         f"<h1>{headline_safe}</h1>\n"
         f'<figure><img src="tg://photo?id=cover"><figcaption>{channel_safe}</figcaption></figure>\n'
@@ -387,7 +475,6 @@ def send_to_telegram(video: dict, verdict: VideoVerdict | None) -> None:
         return
     print(f"[WARN] sendRichMessage (media) ошибка: {r1.status_code} {r1.text[:300]}")
 
-    # Вариант 2: Rich Message с прямой ссылкой в <img>
     rich_html_direct = (
         f"<h1>{headline_safe}</h1>\n"
         f'<figure><img src="{video["thumbnail"]}"><figcaption>{channel_safe}</figcaption></figure>\n'
@@ -407,12 +494,11 @@ def send_to_telegram(video: dict, verdict: VideoVerdict | None) -> None:
         return
     print(f"[WARN] sendRichMessage (direct) ошибка: {r2.status_code} {r2.text[:300]}")
 
-    # Резервный вариант: обычный пост с фото, чтобы новость не потерялась
     fallback_caption = (
         f"<b>{headline_safe}</b>\n"
         f"<i>{channel_safe}</i>\n\n"
         f"{summary_safe}\n\n"
-        f'👆 <a href="{video["url"]}"><b>СМОТРЕТЬ</b></a>'
+        f'{watch_icon} <a href="{video["url"]}"><b>СМОТРЕТЬ</b></a>'
     )
     r3 = requests.post(
         f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
