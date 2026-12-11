@@ -1,0 +1,18 @@
+{
+  "ru": [
+    {
+      "name": "Пример канала РУОШ (замените на реальный)",
+      "id": "REPLACE_WITH_UC_CHANNEL_ID"
+    }
+  ],
+  "en": [
+    {
+      "name": "jacknjellify (BFDI)",
+      "id": "UCeKLuqGciqZZ5RFYk5CbqXg"
+    },
+    {
+      "name": "AnimationEpic (Inanimate Insanity)",
+      "id": "UC1PcleKB2id1hsIIABvxUJg"
+    }
+  ]
+}
