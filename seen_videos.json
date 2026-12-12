@@ -269,7 +269,12 @@
     "bsky:at://did:plc:nwdd2zpkfxqsxgvgzddl6pzc/app.bsky.feed.post/3n4gtdzwz2c2s",
     "bsky:at://did:plc:nwdd2zpkfxqsxgvgzddl6pzc/app.bsky.feed.post/3n4ehp76kas2b",
     "discord:1581333297085022309",
-    "discord:1581331657452163204"
+    "discord:1581331657452163204",
+    "tg:osfdlv/5273",
+    "tg:treecooolomg/135",
+    "tg:ORTEX_STUDIO/473",
+    "tg:Cacao9351/1370",
+    "ytpost:UgkxDNQ18lkcHNkW_FabUsqJOBQ0sgZWzwWZ"
   ],
   "premieres": {},
   "playlists": {
@@ -280,7 +285,7 @@
       "count": 513
     }
   },
-  "search_batch": 1,
+  "search_batch": 2,
   "last_audit_ts": 1797016799,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -382,6 +387,6 @@
     "osfdlv",
     "oscrisesmod"
   ],
-  "popular_idx": 0,
+  "popular_idx": 2,
   "tg_update_offset": 244768726
 }

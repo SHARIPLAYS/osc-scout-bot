@@ -1258,12 +1258,12 @@
   "tg:ortex_studio": {
    "kind": "tg",
    "name": "ORTEX_STUDIO_TG (@ORTEX_STUDIO)",
-   "seen": 1.0,
-   "picked": 0.0,
+   "seen": 1.9977102399022684,
+   "picked": 1.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797084083.945933,
+   "ts": 1797096942.3914049,
    "first": 1797084083.945933
   },
   "tg:nudesriski99": {
@@ -1364,6 +1364,50 @@
    "rejected": 0.0,
    "ts": 1797089689.7538047,
    "first": 1797089689.7538047
+  },
+  "tg:osfdlv": {
+   "kind": "tg",
+   "name": "osfdlv (@osfdlv)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797096942.3913326,
+   "first": 1797096942.3913326
+  },
+  "tg:treecooolomg": {
+   "kind": "tg",
+   "name": "❄️Офицальный канал по упво (@treecooolomg)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797096942.39137,
+   "first": 1797096942.39137
+  },
+  "tg:cacao9351": {
+   "kind": "tg",
+   "name": "Какао9351 (@Cacao9351)",
+   "seen": 0.9999999999967696,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797096942.3914173,
+   "first": 1797096942.3913991
+  },
+  "n:fusionanimations": {
+   "kind": "n",
+   "name": "FusionAnimations",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797096946.0151532,
+   "first": 1797096946.0151532
   }
  },
  "channel_cache": {},
@@ -1886,6 +1930,27 @@
     "bttw",
     "catgirl",
     "overture"
+   ]
+  },
+  {
+   "ts": 1797096936.5101545,
+   "t": [
+    "31",
+    "ortex",
+    "studio",
+    "выйдет",
+    "декабря",
+    "серия",
+    "третья"
+   ]
+  },
+  {
+   "ts": 1797096941.7911646,
+   "t": [
+    "3",
+    "анимация",
+    "завершена",
+    "ивкпо"
    ]
   }
  ],
