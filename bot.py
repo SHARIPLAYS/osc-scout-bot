@@ -1530,6 +1530,123 @@ def collect_bluesky_posts(
 
     return list(video_candidates.values()), news_candidates[:10]
 
+# --- ИСТОЧНИК 9: X / TWITTER (ЧЕРЕЗ RSS-МОСТЫ NITTER) ---
+DEFAULT_NITTER_INSTANCES = [
+    "https://xcancel.com",
+    "https://nitter.poast.org",
+    "https://nitter.privacyredirect.com",
+    "https://lightbrd.com",
+]
+X_STATUS_RE = re.compile(r"/([A-Za-z0-9_]{1,15})/status/(\d+)")
+
+
+def collect_twitter_rss_posts(
+    channels_cfg: dict, seen_videos: set[str], seen_news: set[str]
+) -> tuple[list[dict], list[dict]]:
+    handles = [h.strip().lstrip("@") for h in channels_cfg.get("twitter_handles", []) if h.strip()]
+    if not handles:
+        return [], []
+
+    instances = [
+        u.strip().rstrip("/")
+        for u in (channels_cfg.get("nitter_instances") or DEFAULT_NITTER_INSTANCES)
+        if u.strip()
+    ]
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_VIDEO_AGE_HOURS)
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+        "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    }
+
+    video_candidates: dict[str, dict] = {}
+    news_candidates: list[dict] = []
+    working_instances = list(instances)
+
+    for handle in handles:
+        root = None
+        for idx, base_url in enumerate(list(working_instances)):
+            rss_url = f"{base_url}/{handle}/rss"
+            try:
+                resp = requests.get(rss_url, headers=headers, timeout=8)
+                if resp.ok and "<item>" in resp.text:
+                    root = ET.fromstring(resp.content)
+                    # Поднимаем живое зеркало наверх, чтобы не тратить время на мёртвые
+                    if idx > 0:
+                        working_instances.insert(0, working_instances.pop(idx))
+                    break
+            except Exception:
+                continue
+
+        if root is None:
+            print(f"[WARN] X/RSS (@{handle}): ни одно зеркало не ответило.")
+            continue
+
+        for item in root.findall("./channel/item")[:8]:
+            title = (item.findtext("title") or "").strip()
+            # Пропускаем обычные реплаи, чтобы не тащить переписки в ленту
+            if title.startswith("R to @"):
+                continue
+
+            pub_str = (item.findtext("pubDate") or "").strip()
+            if pub_str:
+                try:
+                    pub_dt = parsedate_to_datetime(pub_str)
+                    if pub_dt.tzinfo is None:
+                        pub_dt = pub_dt.replace(tzinfo=timezone.utc)
+                    if pub_dt < cutoff:
+                        continue
+                except Exception:
+                    pass
+
+            raw_link = (item.findtext("link") or item.findtext("guid") or "").strip()
+            m_status = X_STATUS_RE.search(raw_link)
+            if m_status:
+                author_u, status_id = m_status.group(1), m_status.group(2)
+                nid = f"x:{status_id}"
+                clean_url = f"https://x.com/{author_u}/status/{status_id}"
+            else:
+                nid = f"x:{raw_link}"
+                clean_url = raw_link
+
+            if not raw_link or nid in seen_news:
+                continue
+
+            desc_html = item.findtext("description") or ""
+            yt_m = YOUTUBE_URL_RE.search(desc_html + " " + title)
+            if yt_m and yt_m.group(1) not in seen_videos:
+                vid = yt_m.group(1)
+                video_candidates[vid] = {
+                    "id": vid,
+                    "title": title[:120] or f"@{handle}",
+                    "channel": f"@{handle} (X)",
+                    "channel_id": "",
+                    "description": re.sub(r"<[^>]+>", " ", desc_html)[:800],
+                    "region_hint": "en",
+                    "source": "twitter",
+                    "thumbnail": get_best_thumbnail(vid),
+                    "url": f"https://www.youtube.com/watch?v={vid}",
+                }
+                continue
+
+            img_m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc_html, flags=re.I)
+            image_url = html.unescape(img_m.group(1)) if img_m else ""
+            clean_text = html.unescape(re.sub(r"<[^>]+>", " ", desc_html))
+            clean_text = re.sub(r"\s+", " ", clean_text).strip() or title
+
+            news_candidates.append(
+                {
+                    "id": nid,
+                    "source_name": f"X @{handle}",
+                    "text": clean_text[:1200],
+                    "image": image_url,
+                    "url": clean_url,
+                    "region_hint": "en",
+                }
+            )
+
+    print(f"[X/RSS] Аккаунтов: {len(handles)} | YouTube: {len(video_candidates)} | Новостей: {len(news_candidates)}")
+    return list(video_candidates.values()), news_candidates[:12]
+
 
 # --- ИИ-ФИЛЬТРЫ GEMINI ---
 def _gemini_structured_call(client: genai.Client, contents: list, schema: type[BaseModel]) -> Any:
