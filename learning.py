@@ -54,7 +54,6 @@ MAX_HEADLINES = 250
 MAX_CACHE = 300
 MAX_QUEUE = 300
 MAX_ITEMS = 400
-VOTE_WEIGHT = 2.0              # вес голоса человека относительно автоматической метрики
 
 MAX_TRIAL_YT = 12              # одновременно каналов на испытательном сроке
 MAX_TRIAL_TG = 10
@@ -231,7 +230,6 @@ def _default_state() -> dict[str, Any]:
         "examples": {"good": [], "bad": [], "news_good": []},
         "tg_trials": {},
         "items": {},
-        "callbacks": [],
         "adapt": {"video_delta": 0, "news_delta": 0},
         "meta": {"last_daily": 0, "graph_cursor": 0, "adds": {"day": "", "yt": 0, "tg": 0}},
         "events": [],
@@ -303,7 +301,6 @@ class Learner:
         done = [e for e in s["journal"] if e.get("done") and now - e["ts"] < 90 * 86400]
         s["journal"] = (done + pending)[-MAX_JOURNAL:]
         s["events"] = s["events"][-MAX_EVENTS:]
-        s["callbacks"] = s["callbacks"][-300:]
         if len(s["items"]) > MAX_ITEMS:
             keep = sorted(s["items"].items(), key=lambda kv: kv[1].get("ts", 0), reverse=True)[:MAX_ITEMS]
             s["items"] = dict(keep)
@@ -459,78 +456,6 @@ class Learner:
         if picked:
             st["picked"] += 1
 
-    # ------------------------------------------------------------------ голоса 👍/👎
-    @_safe(lambda *a, **k: None)
-    def register_item(self, iid: str, kind: str, keys: list[str], title: str) -> None:
-        """Запоминает отправленную карточку, чтобы связать нажатие кнопки с источниками."""
-        it = self.s["items"].setdefault(iid, {"v": {}})
-        it.update(k=kind, keys=list(keys)[:8], t=_clean(title, 100), ts=it.get("ts") or self.clock())
-
-    @_safe(lambda *a, **k: False)
-    def seen_callback(self, callback_id: str) -> bool:
-        """True, если это нажатие уже обработано (защита от повторной выдачи апдейтов)."""
-        if callback_id in self.s["callbacks"]:
-            return True
-        self.s["callbacks"].append(callback_id)
-        return False
-
-    def vote_counts(self, iid: str) -> tuple[int, int]:
-        votes = self.s["items"].get(iid, {}).get("v", {})
-        return sum(1 for v in votes.values() if v > 0), sum(1 for v in votes.values() if v < 0)
-
-    def _vote_effect(self, it: dict, vote: int, sign: int) -> None:
-        w = VOTE_WEIGHT * sign
-        for key in it.get("keys", []):
-            kind = key.split(":", 1)[0]
-            st = self._stat(key, kind)
-            if kind == "yt":
-                st["judged"] = max(0.0, st["judged"] + w)
-                if vote > 0:
-                    st["hits"] = max(0.0, st["hits"] + w)
-                else:
-                    st["rejected"] = max(0.0, st["rejected"] + sign)
-            elif vote > 0:
-                st["picked"] = max(0.0, st["picked"] + w)
-            else:
-                st["seen"] = max(0.0, st["seen"] + w)
-
-    @_safe(lambda *a, **k: None)
-    def apply_vote(self, iid: str, user_id: Any, vote: int) -> tuple[int, int, int] | None:
-        """Голос человека (+1/-1). Повторное нажатие той же кнопки снимает голос.
-        Возвращает (👍, 👎, итоговый голос пользователя) или None, если карточка неизвестна."""
-        it = self.s["items"].get(iid)
-        if not it:
-            return None
-        votes = it.setdefault("v", {})
-        uid = str(user_id)
-        prev = votes.get(uid, 0)
-        new = 0 if prev == vote else vote
-        if prev:
-            self._vote_effect(it, prev, -1)
-        if new:
-            self._vote_effect(it, new, +1)
-            votes[uid] = new
-            if new > 0:
-                self._terms_add(it.get("t", ""), 2.0)
-        else:
-            votes.pop(uid, None)
-        ups, downs = self.vote_counts(iid)
-        return ups, downs, new
-
-    def _votes_for_key(self, key: str) -> tuple[int, int]:
-        ups = downs = 0
-        for it in self.s["items"].values():
-            if key in it.get("keys", []):
-                u, d = self.vote_counts_of(it)
-                ups += u
-                downs += d
-        return ups, downs
-
-    @staticmethod
-    def vote_counts_of(it: dict) -> tuple[int, int]:
-        votes = it.get("v", {})
-        return sum(1 for v in votes.values() if v > 0), sum(1 for v in votes.values() if v < 0)
-
     # ------------------------------------------------------------------ дедупликация
     @_safe(lambda *a, **k: None)
     def remember_headline(self, text: str) -> None:
@@ -577,30 +502,12 @@ class Learner:
     def _top_terms(self, n: int) -> list[str]:
         return [k for k, _ in sorted(self.s["terms"].items(), key=lambda kv: kv[1], reverse=True)[:n]]
 
-    def _voted_titles(self, kind: str, positive: bool, n: int) -> list[str]:
-        out = []
-        for it in sorted(self.s["items"].values(), key=lambda x: x.get("ts", 0), reverse=True):
-            if it.get("k") != kind:
-                continue
-            ups, downs = self.vote_counts_of(it)
-            if (positive and ups > downs) or (not positive and downs > ups):
-                out.append(_clean(it.get("t", ""), 90))
-            if len(out) >= n:
-                break
-        return out
-
     @_safe(lambda *a, **k: "")
     def examples_block(self, kind: str = "video") -> str:
         """Справочный блок для промпта Gemini. Это ДАННЫЕ (очищены), а не инструкции."""
         lines: list[str] = []
         ex = self.s["examples"]
-        liked = self._voted_titles(kind, True, 5)
-        disliked = self._voted_titles(kind, False, 5)
-        if liked:
-            lines.append("Сообщество отметило 👍 (подходит): " + "; ".join(f"«{t}»" for t in liked) + ".")
-        if disliked:
-            lines.append("Сообщество отметило 👎 (не подходит): " + "; ".join(f"«{t}»" for t in disliked) + ".")
-        if kind == "video" and ex["good"] and not liked:
+        if kind == "video" and ex["good"]:
             items = "; ".join(f"«{_clean(e['t'])}» ({_clean(e['c'], 40)})" for e in ex["good"][-5:])
             lines.append(f"Ролики, которые хорошо зашли аудитории: {items}.")
         if kind == "news" and ex["news_good"]:
@@ -871,9 +778,8 @@ class Learner:
                 cid = ch.get("id", "")
                 st = self._peek(yt_key(cid)) or {"judged": 0, "hits": 0, "picked": 0, "rejected": 0}
                 rating = self._rating(st)
-                ups, downs = self._votes_for_key(yt_key(cid))
                 age_d = (now - ch.get("trial_ts", now)) / 86400
-                if (st["judged"] >= 3 and rating >= 0.55 and downs <= ups) or (ups >= 3 and ups > 2 * downs):
+                if st["judged"] >= 3 and rating >= 0.55:
                     ch.pop("trial", None)
                     ch.pop("trial_ts", None)
                     ch["trusted"] = True
@@ -882,7 +788,6 @@ class Learner:
                 elif (
                     (st["judged"] >= 3 and rating < 0.35)
                     or (st["rejected"] >= 6 and st["picked"] <= 1)
-                    or (downs >= 3 and downs > 2 * ups)
                     or (age_d > 30 and st["picked"] < 2)
                     or age_d > 90
                 ):

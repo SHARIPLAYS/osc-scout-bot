@@ -209,7 +209,6 @@ def load_state() -> dict[str, Any]:
         "tg_candidates_notified": [],
         "search_batch": 0,
         "popular_idx": 0,
-        "tg_update_offset": 0,
         "last_audit_ts": 0,
     }
     if not STATE_FILE.exists():
@@ -1544,106 +1543,6 @@ def _tg_post(method: str, payload: dict, retries: int = 3) -> requests.Response 
     return None
 
 
-def _feedback_markup(iid: str, ups: int = 0, downs: int = 0) -> dict:
-    return {
-        "inline_keyboard": [
-            [
-                {"text": f"👍 {ups}" if ups else "👍", "callback_data": f"fb:u:{iid}"},
-                {"text": f"👎 {downs}" if downs else "👎", "callback_data": f"fb:d:{iid}"},
-            ]
-        ]
-    }
-
-
-def _handle_vote(cq: dict) -> int:
-    m = re.fullmatch(r"fb:([ud]):([A-Za-z0-9_-]{4,16})", cq.get("data", "") or "")
-    cq_id = cq.get("id", "")
-    if not cq_id:
-        return 0
-    if not m:
-        _tg_post("answerCallbackQuery", {"callback_query_id": cq_id, "text": "Неизвестная кнопка"}, retries=1)
-        return 0
-
-    msg = cq.get("message") or {}
-    chat_id = (msg.get("chat") or {}).get("id")
-    if TG_CHAT_ID.lstrip("-").isdigit() and chat_id is not None and str(chat_id) != str(TG_CHAT_ID):
-        _tg_post("answerCallbackQuery", {"callback_query_id": cq_id, "text": "Кнопка из другого чата"}, retries=1)
-        return 0
-
-    if LEARNER.seen_callback(cq_id):
-        _tg_post("answerCallbackQuery", {"callback_query_id": cq_id, "text": "Уже учтено"}, retries=1)
-        return 0
-
-    iid, vote = m.group(2), (1 if m.group(1) == "u" else -1)
-    user_id = (cq.get("from") or {}).get("id", 0)
-    res = LEARNER.apply_vote(iid, user_id, vote)
-    if res is None:
-        _tg_post(
-            "answerCallbackQuery",
-            {"callback_query_id": cq_id, "text": "Карточка не найдена в базе обучения"},
-            retries=1,
-        )
-        return 0
-
-    ups, downs, mine = res
-    text = {1: "👍 Оценка учтена", -1: "👎 Оценка учтена", 0: "Оценка снята"}[mine]
-    _tg_post("answerCallbackQuery", {"callback_query_id": cq_id, "text": text}, retries=1)
-
-    if chat_id is not None and msg.get("message_id") is not None:
-        edit_resp = _tg_post(
-            "editMessageReplyMarkup",
-            {
-                "chat_id": chat_id,
-                "message_id": msg["message_id"],
-                "reply_markup": _feedback_markup(iid, ups, downs),
-            },
-            retries=1,
-        )
-        if edit_resp is not None and not edit_resp.ok:
-            print(f"[WARN] editMessageReplyMarkup ({iid}): {edit_resp.status_code} {edit_resp.text[:160]}")
-
-    print(f"[FEEDBACK] item={iid} user={user_id} vote={mine} (👍 {ups} / 👎 {downs})")
-    return 1
-
-
-def process_feedback(state: dict) -> int:
-    """Забирает нажатия 👍/👎 (callback_query) и передаёт их в самообучение."""
-    if not LEARNER.enabled:
-        return 0
-    handled = 0
-    offset = int(state.get("tg_update_offset", 0) or 0)
-    try:
-        for _ in range(5):
-            payload: dict = {"limit": 100, "timeout": 0, "allowed_updates": ["callback_query"]}
-            if offset:
-                payload["offset"] = offset
-            resp = _tg_post("getUpdates", payload, retries=2)
-            if resp is None:
-                break
-            if resp.status_code == 409:
-                print("[WARN] getUpdates вернул 409 — проверяем webhook и сбрасываем его для polling.")
-                _tg_post("deleteWebhook", {"drop_pending_updates": False}, retries=1)
-                resp = _tg_post("getUpdates", payload, retries=2)
-                if resp is None or not resp.ok:
-                    break
-            elif not resp.ok:
-                print(f"[WARN] getUpdates {resp.status_code}: {resp.text[:160]}")
-                break
-
-            updates = resp.json().get("result", [])
-            for upd in updates:
-                offset = max(offset, int(upd["update_id"]) + 1)
-                if upd.get("callback_query"):
-                    handled += _handle_vote(upd["callback_query"])
-            state["tg_update_offset"] = offset
-            if len(updates) < 100:
-                break
-    except Exception as exc:  # noqa: BLE001
-        print(f"[WARN] Обработка 👍/👎 не удалась: {type(exc).__name__}: {exc}")
-    if handled:
-        print(f"[FEEDBACK] Всего учтено оценок за запуск: {handled}")
-    return handled
-
 
 def _send_rich_card(
     headline: str,
@@ -1653,7 +1552,6 @@ def _send_rich_card(
     image_url: str = "",
     cta_label: str = "СМОТРЕТЬ",
     extra_links: list[tuple[str, str]] | None = None,
-    feedback_id: str = "",
 ) -> bool:
     headline_safe = html.escape(headline.upper())
     author_safe = html.escape(author)
@@ -1670,9 +1568,6 @@ def _send_rich_card(
     base_payload: dict = {"chat_id": TG_CHAT_ID}
     if TG_THREAD_ID:
         base_payload["message_thread_id"] = int(TG_THREAD_ID)
-    if feedback_id and LEARNER.enabled:
-        base_payload["reply_markup"] = _feedback_markup(feedback_id)
-
     if image_url:
         rich_html = (
             f"<h1>{headline_safe}</h1>\n"
@@ -1757,15 +1652,13 @@ def send_video_to_telegram(video: dict, verdict: VideoVerdict | None, is_premier
         summary = f"⏰ Старт: {format_msk_time(video['scheduled_start'])}\n{summary}"
 
     cid = str(video.get("channel_id", ""))
-    LEARNER.register_item(video["id"], "video", [learning.yt_key(cid)] if cid.startswith("UC") else [], video["title"])
     return _send_rich_card(
         headline=headline,
         author=video["channel"],
         summary=summary,
         url=video["url"],
         image_url=video["thumbnail"],
-        cta_label="ОТКРЫТЬ ПРЕМЬЕРУ" if is_premiere else "СМОТРЕТЬ",
-        feedback_id=video["id"],
+        cta_label="ОТКРЫТЬ ПРЕМЬЕРУ" if is_premiere else "СМОТРЕТЬ"
     )
 
 
@@ -1821,7 +1714,6 @@ def run(mode: str) -> None:
     global LEARNER
     state = load_state()
     LEARNER = learning.Learner.load()
-    process_feedback(state)
     channels_cfg = resolve_channels(load_channels())
     seen_set = set(state["seen"])
     seen_news_set = set(state["seen_news"])
@@ -2018,8 +1910,7 @@ def run(mode: str) -> None:
                         url=primary["url"],
                         image_url=primary.get("image", ""),
                         cta_label="ЧИТАТЬ ИСТОЧНИК",
-                        extra_links=extra,
-                        feedback_id=fid,
+                        extra_links=extra
                     ):
                         sent_news += 1
                         LEARNER.remember_headline(d_item.headline_ru)
@@ -2061,15 +1952,13 @@ def run(mode: str) -> None:
                     continue
 
                 fid = learning.item_id(nid)
-                LEARNER.register_item(fid, "news", [learning.news_key(item["source_name"])], n_verdict.headline_ru)
                 if _send_rich_card(
                     headline=n_verdict.headline_ru,
                     author=item["source_name"],
                     summary=n_verdict.summary_ru,
                     url=item["url"],
                     image_url=item.get("image", ""),
-                    cta_label="ЧИТАТЬ ИСТОЧНИК",
-                    feedback_id=fid,
+                    cta_label="ЧИТАТЬ ИСТОЧНИК"
                 ):
                     state["seen_news"].append(nid)
                     seen_news_set.add(nid)
