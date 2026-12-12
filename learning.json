@@ -1411,12 +1411,12 @@
   "n:fusionanimations": {
    "kind": "n",
    "name": "FusionAnimations",
-   "seen": 1.0,
-   "picked": 0.0,
+   "seen": 1.9984388814253704,
+   "picked": 1.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797096946.0151532,
+   "ts": 1797105709.4810236,
    "first": 1797096946.0151532
   },
   "yt:UCR4dtN_m5gYDd2IDJxsABUg": {
@@ -1429,6 +1429,28 @@
    "rejected": 0.0,
    "ts": 1797105653.5360928,
    "first": 1797105653.5360928
+  },
+  "tg:tokenaiiii": {
+   "kind": "tg",
+   "name": "ToKeNaI！// (@Tokenaiiii)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797105706.7443504,
+   "first": 1797105706.7443504
+  },
+  "tg:sveenyt": {
+   "kind": "tg",
+   "name": "SveenCreep #923 #ОШТУБЕР2026 (@sveenYT)",
+   "seen": 1.9999999999988949,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797105706.7443728,
+   "first": 1797105706.7443666
   }
  },
  "channel_cache": {},
@@ -1984,6 +2006,16 @@
     "stop",
     "tgaos",
     "the"
+   ]
+  },
+  {
+   "ts": 1797105709.481,
+   "t": [
+    "breakdown",
+    "tdos",
+    "выхода",
+    "график",
+    "серий"
    ]
   }
  ],

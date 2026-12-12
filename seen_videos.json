@@ -212,7 +212,13 @@
     "Kyhr9mNSQUk",
     "4H3240TLQzo",
     "jb8efFungk8",
-    "OFZWHRwkt8U"
+    "OFZWHRwkt8U",
+    "D_X5Qm0BfQQ",
+    "V3pYGFYYYzE",
+    "xtRN5i5aTMk",
+    "n1f2EU411n8",
+    "FPJK3I3-iwk",
+    "1ucWrEy9RpQ"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -275,7 +281,11 @@
     "tg:treecooolomg/135",
     "tg:ORTEX_STUDIO/473",
     "tg:Cacao9351/1370",
-    "ytpost:UgkxDNQ18lkcHNkW_FabUsqJOBQ0sgZWzwWZ"
+    "ytpost:UgkxDNQ18lkcHNkW_FabUsqJOBQ0sgZWzwWZ",
+    "tg:Tokenaiiii/3275",
+    "tg:sveenYT/1086",
+    "tg:sveenYT/1087",
+    "ytpost:UgkxbqAVZ0i28zm_Y5fyxf93WDYudy9dwSVE"
   ],
   "premieres": {},
   "playlists": {
@@ -286,8 +296,8 @@
       "count": 513
     }
   },
-  "search_batch": 2,
-  "last_audit_ts": 1797016799,
+  "search_batch": 0,
+  "last_audit_ts": 1797105686,
   "tg_candidates": {
     "Boskachalpablo": [
       "bntrchannel"
@@ -381,6 +391,15 @@
     ],
     "bl4ckFlow": [
       "bl4ck_FlowDrawing"
+    ],
+    "go1na1nasfah2": [
+      "sveenYT"
+    ],
+    "SNCP9": [
+      "sveenYT"
+    ],
+    "Likhnisovka": [
+      "bl4ck_FlowDrawing"
     ]
   },
   "tg_candidates_notified": [
@@ -388,6 +407,6 @@
     "osfdlv",
     "oscrisesmod"
   ],
-  "popular_idx": 2,
+  "popular_idx": 4,
   "tg_update_offset": 244768726
 }
