@@ -280,7 +280,7 @@
       "count": 513
     }
   },
-  "search_batch": 2,
+  "search_batch": 0,
   "last_audit_ts": 1797016799,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -372,6 +372,9 @@
     ],
     "HorrorSkunx_confession": [
       "archilandu"
+    ],
+    "bl4ckFlow": [
+      "bl4ck_FlowDrawing"
     ]
   },
   "tg_candidates_notified": [
@@ -379,6 +382,6 @@
     "osfdlv",
     "oscrisesmod"
   ],
-  "popular_idx": 2,
+  "popular_idx": 4,
   "tg_update_offset": 244768726
 }
