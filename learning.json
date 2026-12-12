@@ -1,11 +1,404 @@
 {
  "version": 1,
- "journal": [],
- "sources": {},
+ "journal": [
+  {
+   "id": "lBvBqFGyW3g",
+   "cid": "UCaDrfcWVw-Q16W6P0WEcL0Q",
+   "ts": 1797069697.152752,
+   "src": "search",
+   "conf": 100,
+   "cat": "трейлер",
+   "t": "Object Annihilation 4: Firestarter (Official Trailer)",
+   "ch": "MedDoesStuff"
+  },
+  {
+   "id": "9LgVdFDNAs8",
+   "cid": "UCTIWxRUuxGLOifPHxpntLzQ",
+   "ts": 1797069702.1619456,
+   "src": "search",
+   "conf": 100,
+   "cat": "трейлер",
+   "t": "Object All Stars Ep1 | Trailer",
+   "ch": "ValdeirPlays7"
+  },
+  {
+   "id": "nkxEo1gVows",
+   "cid": "UCrqCHliKF905v9apGZ61C0w",
+   "ts": 1797069738.3828526,
+   "src": "search",
+   "conf": 95,
+   "cat": "трейлер",
+   "t": "Battle for Wish character reveal! #objectshow #osc #bfdi @BFDI @AnimationEpic",
+   "ch": "Then-ish"
+  },
+  {
+   "id": "uIMRCGge4Cc",
+   "cid": "UCbi_V5iXvOCmVa2Tt7ux7oA",
+   "ts": 1797069743.6619596,
+   "src": "search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "Vanilla 1: Just Like High School",
+   "ch": "Zombie Turtle17"
+  },
+  {
+   "id": "flyfP9dos7Q",
+   "cid": "UCqdtRKqdyEM9WDvpUFLPoAw",
+   "ts": 1797069754.190958,
+   "src": "popular",
+   "conf": 100,
+   "cat": "трейлер",
+   "t": "WTTFOS teaser",
+   "ch": "XGloriouz"
+  },
+  {
+   "id": "fKZJKkM-Cvc",
+   "cid": "UCwLSj8__U-tLuD5bI-FO-Hw",
+   "ts": 1797069819.7908442,
+   "src": "popular",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "The 300 Character Object Show 3: Speed Juice's Specialty",
+   "ch": "Geobread"
+  },
+  {
+   "id": "XvqDoda0X6g",
+   "cid": "UCh2u4SamMtXT6TnHrWbhvcw",
+   "ts": 1797069837.3734157,
+   "src": "popular",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "GEFF 1: Cliff Cross Apple Sauce",
+   "ch": "PiggyPug"
+  }
+ ],
+ "sources": {
+  "yt:UCaDrfcWVw-Q16W6P0WEcL0Q": {
+   "kind": "yt",
+   "name": "MedDoesStuff",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069697.1527357,
+   "first": 1797069697.1527357
+  },
+  "yt:UCTIWxRUuxGLOifPHxpntLzQ": {
+   "kind": "yt",
+   "name": "ValdeirPlays7",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069702.1619244,
+   "first": 1797069702.1619244
+  },
+  "yt:UCVw8axqOmwANtYJfUFawE4g": {
+   "kind": "yt",
+   "name": "CONTACTO XIII",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797069711.1706047,
+   "first": 1797069711.1706047
+  },
+  "yt:UCMJ6QaO1f9m_bOsnxXaSxOQ": {
+   "kind": "yt",
+   "name": "Other World News",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797069724.6454778,
+   "first": 1797069724.6454778
+  },
+  "yt:UCrqCHliKF905v9apGZ61C0w": {
+   "kind": "yt",
+   "name": "Then-ish",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069738.382831,
+   "first": 1797069738.382831
+  },
+  "yt:UCbi_V5iXvOCmVa2Tt7ux7oA": {
+   "kind": "yt",
+   "name": "Zombie Turtle17",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069743.6619358,
+   "first": 1797069743.6619358
+  },
+  "yt:UCOoSDLpN_xZgFeOO6TPG7TA": {
+   "kind": "yt",
+   "name": "Turtle",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797069746.8883226,
+   "first": 1797069746.8883226
+  },
+  "yt:UCeA0QEsOltWHnmo3zPAeXMA": {
+   "kind": "yt",
+   "name": "YUMMZY! 🎨",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797069750.35971,
+   "first": 1797069750.35971
+  },
+  "yt:UCqdtRKqdyEM9WDvpUFLPoAw": {
+   "kind": "yt",
+   "name": "XGloriouz",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069754.1909392,
+   "first": 1797069754.1909392
+  },
+  "yt:UC4lh2EGi6wB7QhfvGlTXtpg": {
+   "kind": "yt",
+   "name": "Vortexsaws",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797069770.5830297,
+   "first": 1797069770.5830297
+  },
+  "yt:UCCWbQVmQYIFm6W0qUwovMRg": {
+   "kind": "yt",
+   "name": "Herbyloch",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797069779.1763318,
+   "first": 1797069779.1763318
+  },
+  "yt:UCILCyNoLRhh8yLwH6t_3ioQ": {
+   "kind": "yt",
+   "name": "Pilcrow",
+   "seen": 1.999994883050098,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.999994883050098,
+   "ts": 1797069828.3238513,
+   "first": 1797069799.6217911
+  },
+  "yt:UCTlOrQvXNcGJsG45E-QLUcQ": {
+   "kind": "yt",
+   "name": "Cëltic Studios",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797069808.5789208,
+   "first": 1797069808.5789208
+  },
+  "yt:UCwLSj8__U-tLuD5bI-FO-Hw": {
+   "kind": "yt",
+   "name": "Geobread",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069819.7908282,
+   "first": 1797069819.7908282
+  },
+  "yt:UCh2u4SamMtXT6TnHrWbhvcw": {
+   "kind": "yt",
+   "name": "PiggyPug",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069837.3733954,
+   "first": 1797069837.3733954
+  },
+  "yt:UCcuulb67ynlLR_Ir72kNHKg": {
+   "kind": "yt",
+   "name": "InfoDistinct",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797069850.6191828,
+   "first": 1797069850.6191828
+  },
+  "yt:UCyevspt32pSMZChsBVD6_HQ": {
+   "kind": "yt",
+   "name": "Orange Pen",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797069854.0178266,
+   "first": 1797069854.0178266
+  },
+  "tg:blackholedear": {
+   "kind": "tg",
+   "name": "𝐍𝐢𝗉𝖺𝗁 ♡'𝗌 𝗕𝗛𝅄 (@blackholedear)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069865.1140542,
+   "first": 1797069865.1140542
+  },
+  "tg:qkyutsii": {
+   "kind": "tg",
+   "name": "꒰ кьютсип!! ✷「 полу - рест 」 (@Qkyutsii)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069865.1140716,
+   "first": 1797069865.1140716
+  },
+  "tg:kniverv1914": {
+   "kind": "tg",
+   "name": "⛤Кнафовые арты⛤ ^𖥦^ (@kniverv1914)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069865.1140788,
+   "first": 1797069865.1140788
+  },
+  "tg:pillow_filler": {
+   "kind": "tg",
+   "name": "Металлургический Гдя Гдшяр (@pillow_filler)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069865.1140835,
+   "first": 1797069865.1140835
+  },
+  "tg:bbbbbrrrrrrrrrrr": {
+   "kind": "tg",
+   "name": "Шизофазия бутера (@bbbbbrrrrrrrrrrr)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797069865.1140893,
+   "first": 1797069865.1140893
+  }
+ },
  "channel_cache": {},
  "queue": {},
  "blocked": {},
- "headlines": [],
+ "headlines": [
+  {
+   "ts": 1797069697.1527798,
+   "t": [
+    "4",
+    "annihilation",
+    "firestarter",
+    "object",
+    "official",
+    "trailer"
+   ]
+  },
+  {
+   "ts": 1797069702.161969,
+   "t": [
+    "all",
+    "ep1",
+    "object",
+    "stars",
+    "trailer"
+   ]
+  },
+  {
+   "ts": 1797069738.3828752,
+   "t": [
+    "animationepic",
+    "battle",
+    "bfdi",
+    "character",
+    "for",
+    "objectshow",
+    "osc",
+    "reveal",
+    "wish"
+   ]
+  },
+  {
+   "ts": 1797069743.6619816,
+   "t": [
+    "1",
+    "high",
+    "just",
+    "like",
+    "school",
+    "vanilla"
+   ]
+  },
+  {
+   "ts": 1797069754.1909776,
+   "t": [
+    "teaser",
+    "wttfos"
+   ]
+  },
+  {
+   "ts": 1797069819.7908669,
+   "t": [
+    "3",
+    "300",
+    "character",
+    "juice",
+    "object",
+    "show",
+    "specialty",
+    "speed",
+    "the"
+   ]
+  },
+  {
+   "ts": 1797069837.3734343,
+   "t": [
+    "1",
+    "apple",
+    "cliff",
+    "cross",
+    "geff",
+    "sauce"
+   ]
+  }
+ ],
  "terms": {},
  "examples": {
   "good": [],
@@ -13,20 +406,101 @@
   "news_good": []
  },
  "tg_trials": {},
- "items": {},
+ "items": {
+  "lBvBqFGyW3g": {
+   "v": {},
+   "k": "video",
+   "keys": [
+    "yt:UCaDrfcWVw-Q16W6P0WEcL0Q"
+   ],
+   "t": "Object Annihilation 4: Firestarter (Official Trailer)",
+   "ts": 1797069695.889157
+  },
+  "9LgVdFDNAs8": {
+   "v": {},
+   "k": "video",
+   "keys": [
+    "yt:UCTIWxRUuxGLOifPHxpntLzQ"
+   ],
+   "t": "Object All Stars Ep1 | Trailer",
+   "ts": 1797069700.9163802
+  },
+  "nkxEo1gVows": {
+   "v": {},
+   "k": "video",
+   "keys": [
+    "yt:UCrqCHliKF905v9apGZ61C0w"
+   ],
+   "t": "Battle for Wish character reveal! #objectshow #osc #bfdi @BFDI @AnimationEpic",
+   "ts": 1797069737.235389
+  },
+  "uIMRCGge4Cc": {
+   "v": {},
+   "k": "video",
+   "keys": [
+    "yt:UCbi_V5iXvOCmVa2Tt7ux7oA"
+   ],
+   "t": "Vanilla 1: Just Like High School",
+   "ts": 1797069741.6261177
+  },
+  "flyfP9dos7Q": {
+   "v": {},
+   "k": "video",
+   "keys": [
+    "yt:UCqdtRKqdyEM9WDvpUFLPoAw"
+   ],
+   "t": "WTTFOS teaser",
+   "ts": 1797069753.3275287
+  },
+  "fKZJKkM-Cvc": {
+   "v": {},
+   "k": "video",
+   "keys": [
+    "yt:UCwLSj8__U-tLuD5bI-FO-Hw"
+   ],
+   "t": "The 300 Character Object Show 3: Speed Juice's Specialty",
+   "ts": 1797069818.5824456
+  },
+  "XvqDoda0X6g": {
+   "v": {},
+   "k": "video",
+   "keys": [
+    "yt:UCh2u4SamMtXT6TnHrWbhvcw"
+   ],
+   "t": "GEFF 1: Cliff Cross Apple Sauce",
+   "ts": 1797069836.5063276
+  }
+ },
  "callbacks": [],
  "adapt": {
   "video_delta": 0,
   "news_delta": 0
  },
  "meta": {
-  "last_daily": 0,
+  "last_daily": 1797069865.1141458,
   "graph_cursor": 0,
   "adds": {
-   "day": "",
-   "yt": 0,
+   "day": "2026-12-12",
+   "yt": 4,
    "tg": 0
   }
  },
- "events": []
+ "events": [
+  {
+   "t": "2026-12-12 10:01",
+   "msg": "YouTube: MedDoesStuff (UCaDrfcWVw-Q16W6P0WEcL0Q) → испытательный срок (источник: AI-поиск)"
+  },
+  {
+   "t": "2026-12-12 10:01",
+   "msg": "YouTube: ValdeirPlays7 (UCTIWxRUuxGLOifPHxpntLzQ) → испытательный срок (источник: AI-поиск)"
+  },
+  {
+   "t": "2026-12-12 10:02",
+   "msg": "YouTube: Then-ish (UCrqCHliKF905v9apGZ61C0w) → испытательный срок (источник: AI-поиск)"
+  },
+  {
+   "t": "2026-12-12 10:02",
+   "msg": "YouTube: Zombie Turtle17 (UCbi_V5iXvOCmVa2Tt7ux7oA) → испытательный срок (источник: AI-поиск)"
+  }
+ ]
 }
