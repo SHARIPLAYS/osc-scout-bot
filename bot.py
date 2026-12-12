@@ -2179,6 +2179,10 @@ def run(mode: str) -> None:
 
                 for v in collect_rss_candidates(channels_cfg, seen_set):
                     video_candidates_map[v["id"]] = v
+                d_vids, d_news = collect_discord_messages(seen_set, seen_news_set)
+                for v in d_vids:
+                    video_candidates_map.setdefault(v["id"], v)
+                other_news_candidates.extend(d_news)
             elif mode == "telegram":
                 t_vids, tg_batch_posts, tg_channel_suggestions = collect_telegram_channels(
                     channels_cfg, state, seen_set, seen_news_set
