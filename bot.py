@@ -243,6 +243,8 @@ def load_channels() -> dict[str, Any]:
     if not CHANNELS_FILE.exists():
         return {"ru": [], "en": [], "playlists": [], "reddit_subs": [], "bluesky_handles": []}
     data = json.loads(CHANNELS_FILE.read_text(encoding="utf-8"))
+    data.setdefault("twitter_handles", [])
+    data.setdefault("nitter_instances", [])
     data.setdefault("ru", [])
     data.setdefault("en", [])
     data.setdefault("playlists", [])
