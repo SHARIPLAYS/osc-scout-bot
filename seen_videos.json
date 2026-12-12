@@ -200,7 +200,9 @@
     "W0kFpzzPF5w",
     "i7XRz7zi984",
     "E_MP96n0Z3s",
-    "D-OY0tvvF5U"
+    "D-OY0tvvF5U",
+    "ZqtIE8lo0Js",
+    "e7gpsk620H4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -255,7 +257,7 @@
       "count": 513
     }
   },
-  "search_batch": 0,
+  "search_batch": 1,
   "last_audit_ts": 1797016799,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -323,7 +325,8 @@
       "AnimationEpicRus"
     ],
     "osfdlv": [
-      "susevich_org"
+      "susevich_org",
+      "shokoladnikkks"
     ],
     "Il_is_in_your_walls": [
       "yoylecity"
@@ -339,8 +342,9 @@
     ]
   },
   "tg_candidates_notified": [
-    "anonaskbot"
+    "anonaskbot",
+    "osfdlv"
   ],
-  "popular_idx": 4,
+  "popular_idx": 0,
   "tg_update_offset": 244768726
 }
