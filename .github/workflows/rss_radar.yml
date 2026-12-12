@@ -40,6 +40,8 @@ jobs:
           TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
         run: python bot.py --mode rss
 
       - name: Save seen_videos.json and channels.json
