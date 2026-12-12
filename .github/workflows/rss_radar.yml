@@ -26,6 +26,9 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+          
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -37,6 +40,8 @@ jobs:
           TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
         run: python bot.py --mode rss
 
       - name: Save seen_videos.json and channels.json
@@ -45,9 +50,9 @@ jobs:
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name "osc-scout-bot"
-          git config user.email "bot@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add seen_videos.json channels.json
-          for f in learning.json learning_report.md; do [ -f "$f" ] && git add "$f" || true; done
+          for f in learning.json learning_report.md run_metrics.json; do [ -f "$f" ] && git add "$f" || true; done
           if ! git diff --staged --quiet; then
             git commit -m "chore: update state and resolved channels (rss)"
             pushed=0
