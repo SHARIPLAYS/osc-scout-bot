@@ -2202,10 +2202,9 @@ def run(mode: str) -> None:
                     channels_cfg, state, seen_set, seen_news_set
                 )
                 c_vids, c_news = collect_youtube_community_posts(channels_cfg, seen_set, seen_news_set)
-                b_vids, b_news = collect_bluesky_posts(channels_cfg, seen_set, seen_news_set)
                 d_vids, d_news = collect_discord_messages(seen_set, seen_news_set)
 
-                for v in t_vids + c_vids + b_vids + d_vids:
+                for v in t_vids + c_vids:
                     video_candidates_map.setdefault(v["id"], v)
                 other_news_candidates.extend(c_news + b_news + d_news)
 
