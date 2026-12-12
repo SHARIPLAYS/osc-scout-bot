@@ -202,7 +202,13 @@
     "E_MP96n0Z3s",
     "D-OY0tvvF5U",
     "ZqtIE8lo0Js",
-    "e7gpsk620H4"
+    "e7gpsk620H4",
+    "N0CS6FRmKWs",
+    "7gpB2HUTKv0",
+    "v3TMZ_8ySP8",
+    "n3uk7gvEboM",
+    "dPjKRiky5mM",
+    "tHLDFyGbmsw"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -257,7 +263,7 @@
       "count": 513
     }
   },
-  "search_batch": 1,
+  "search_batch": 2,
   "last_audit_ts": 1797016799,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -339,12 +345,15 @@
     ],
     "shapers_fridge": [
       "sveenYT"
+    ],
+    "oscrisesmod": [
+      "shokoladnikkks"
     ]
   },
   "tg_candidates_notified": [
     "anonaskbot",
     "osfdlv"
   ],
-  "popular_idx": 0,
+  "popular_idx": 2,
   "tg_update_offset": 244768726
 }
