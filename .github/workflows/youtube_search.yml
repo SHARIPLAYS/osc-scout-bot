@@ -1,0 +1,66 @@
+name: YouTube Search Scout (3h)
+
+on:
+  schedule:
+    - cron: '12 */3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: osc-scout-state
+  cancel-in-progress: false
+
+jobs:
+  search-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Свежий коммит ветки на момент СТАРТА задачи, а не на момент постановки в очередь:
+          # иначе запуск из очереди видит устаревший seen_videos.json и дублирует посты.
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run YouTube search
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python bot.py --mode search
+
+      - name: Save state and auto-discovered channels
+        if: always()
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "osc-scout-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add seen_videos.json channels.json
+          for f in learning.json learning_report.md; do [ -f "$f" ] && git add "$f" || true; done
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update state and channels (search)"
+            pushed=0
+            for attempt in 1 2 3 4; do
+              if git pull --rebase -X theirs origin "$BRANCH" && git push; then
+                pushed=1
+                break
+              fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 3))
+            done
+            if [ "$pushed" != "1" ]; then
+              echo "::error::Не удалось отправить состояние в репозиторий"
+              exit 1
+            fi
+          fi
