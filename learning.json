@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "journal": [],
+ "sources": {},
+ "channel_cache": {},
+ "queue": {},
+ "blocked": {},
+ "headlines": [],
+ "terms": {},
+ "examples": {
+  "good": [],
+  "bad": [],
+  "news_good": []
+ },
+ "tg_trials": {},
+ "items": {},
+ "callbacks": [],
+ "adapt": {
+  "video_delta": 0,
+  "news_delta": 0
+ },
+ "meta": {
+  "last_daily": 0,
+  "graph_cursor": 0,
+  "adds": {
+   "day": "",
+   "yt": 0,
+   "tg": 0
+  }
+ },
+ "events": []
+}
