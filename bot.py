@@ -1461,80 +1461,118 @@ def collect_youtube_community_posts(
 
 
 # --- ИСТОЧНИК 8: BLUESKY ---
-def collect_bluesky_posts(
-    channels_cfg: dict, seen_videos: set[str], seen_news: set[str]
+# --- ИСТОЧНИК: DISCORD-КАНАЛ С РАССЫЛКАМИ ---
+def collect_discord_messages(
+    seen_videos: set[str], seen_news: set[str]
 ) -> tuple[list[dict], list[dict]]:
-    handles = channels_cfg.get("bluesky_handles", [])
-    if not handles:
+    if not DISCORD_BOT_TOKEN or not DISCORD_CHANNEL_IDS:
         return [], []
 
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_VIDEO_AGE_HOURS)
+    headers = {
+        "Authorization": f"Bot {DISCORD_BOT_TOKEN}",
+        "User-Agent": "osc-scout-bot (https://github.com/SHARIPLAYS/osc-scout-bot, 1.0)",
+    }
+
     video_candidates: dict[str, dict] = {}
     news_candidates: list[dict] = []
 
-    for handle in handles:
+    for channel_id in DISCORD_CHANNEL_IDS:
+        url = f"https://discord.com/api/v10/channels/{channel_id}/messages"
         try:
-            resp = requests.get(
-                "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed",
-                params={"actor": handle.lstrip("@"), "limit": 5, "filter": "posts_no_replies"},
-                timeout=10,
-            )
+            resp = requests.get(url, headers=headers, params={"limit": 30}, timeout=12)
             if not resp.ok:
+                print(f"[WARN] Discord API ({channel_id}): {resp.status_code} {resp.text[:150]}")
                 continue
-        except Exception:
+            messages = resp.json()
+        except Exception as exc:
+            print(f"[WARN] Discord network error ({channel_id}): {exc}")
             continue
 
-        for entry in resp.json().get("feed", []):
-            post = entry.get("post", {})
-            record = post.get("record", {})
-            uri = post.get("uri", "")
-            nid = f"bsky:{uri}"
-            if not uri or nid in seen_news:
+        for msg in messages:
+            msg_id = str(msg.get("id", ""))
+            nid = f"discord:{msg_id}"
+            if not msg_id or nid in seen_news:
                 continue
 
-            created_at = record.get("createdAt", "")
-            if created_at:
-                dt = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
-                if dt < cutoff:
-                    continue
+            # Пропускаем системные сообщения (например, «добавляет канал на этот канал»)
+            if msg.get("type", 0) not in (0, 19):
+                continue
 
-            text = record.get("text", "").strip()
-            embed = post.get("embed", {})
-            ext_uri = embed.get("external", {}).get("uri", "")
-            yt_m = YOUTUBE_URL_RE.search(text + " " + ext_uri)
-            if yt_m and yt_m.group(1) not in seen_videos:
+            ts_str = msg.get("timestamp", "")
+            if ts_str:
+                try:
+                    pub_dt = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+                    if pub_dt < cutoff:
+                        continue
+                except ValueError:
+                    pass
+
+            author_name = (msg.get("author") or {}).get("username", "Discord")
+            parts: list[str] = []
+            if msg.get("content"):
+                parts.append(msg["content"].strip())
+
+            image_url = ""
+            embed_urls: list[str] = []
+
+            for att in msg.get("attachments") or []:
+                if not image_url and (att.get("content_type") or "").startswith("image/"):
+                    image_url = att.get("url", "")
+
+            for emb in msg.get("embeds") or []:
+                if emb.get("url"):
+                    embed_urls.append(emb["url"])
+                if emb.get("title"):
+                    parts.append(emb["title"].strip())
+                if emb.get("description"):
+                    parts.append(emb["description"].strip())
+                if not image_url:
+                    image_url = (emb.get("image") or {}).get("url") or (emb.get("thumbnail") or {}).get("url") or ""
+
+            full_text = "\n".join(p for p in parts if p).strip()
+            search_blob = full_text + " " + " ".join(embed_urls)
+
+            # Если в анонсе есть ссылка на YouTube — отправляем в видео-конвейер
+            yt_m = YOUTUBE_URL_RE.search(search_blob)
+            if yt_m:
                 vid = yt_m.group(1)
-                video_candidates[vid] = {
-                    "id": vid,
-                    "title": text[:100] or handle,
-                    "channel": post.get("author", {}).get("displayName", handle),
-                    "channel_id": "",
-                    "description": text,
-                    "region_hint": "en",
-                    "source": "bluesky",
-                    "thumbnail": get_best_thumbnail(vid),
-                    "url": f"https://www.youtube.com/watch?v={vid}",
-                }
+                if vid not in seen_videos and vid not in video_candidates:
+                    video_candidates[vid] = {
+                        "id": vid,
+                        "title": full_text.splitlines()[0][:120] if full_text else author_name,
+                        "channel": author_name,
+                        "channel_id": "",
+                        "description": full_text[:800],
+                        "published_at": ts_str,
+                        "region_hint": "en",
+                        "source": "discord",
+                        "thumbnail": get_best_thumbnail(vid),
+                        "url": f"https://www.youtube.com/watch?v={vid}",
+                        "tg_nid": nid,
+                    }
                 continue
 
-            rkey = uri.rsplit("/", 1)[-1]
-            post_url = f"https://bsky.app/profile/{handle.lstrip('@')}/post/{rkey}"
-            images = embed.get("images", [])
-            img_url = images[0].get("fullsize", "") if images else ""
+            if not full_text:
+                continue
 
-            if text:
-                news_candidates.append(
-                    {
-                        "id": nid,
-                        "source_name": post.get("author", {}).get("displayName", handle),
-                        "text": text[:1200],
-                        "image": img_url,
-                        "url": post_url,
-                        "region_hint": "en",
-                    }
-                )
+            # Берём первую внешнюю ссылку из текста/эмбеда, если есть
+            link_m = re.search(r"https?://[^\s<>)\"']+", search_blob)
+            post_url = link_m.group(0) if link_m else f"https://discord.com/channels/@me/{channel_id}/{msg_id}"
 
-    return list(video_candidates.values()), news_candidates[:10]
+            news_candidates.append(
+                {
+                    "id": nid,
+                    "source_name": f"Discord ({author_name})",
+                    "text": full_text[:1200],
+                    "image": image_url,
+                    "url": post_url,
+                    "region_hint": "en",
+                }
+            )
+
+    print(f"[DISCORD] Каналов: {len(DISCORD_CHANNEL_IDS)} | YouTube: {len(video_candidates)} | Новостей: {len(news_candidates)}")
+    return list(video_candidates.values()), news_candidates[:15]
 
 # --- ИСТОЧНИК 9: X / TWITTER (ЧЕРЕЗ RSS-МОСТЫ NITTER) ---
 DEFAULT_NITTER_INSTANCES = [
