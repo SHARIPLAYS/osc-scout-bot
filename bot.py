@@ -1565,7 +1565,7 @@ def collect_twitter_rss_posts(
     for handle in handles:
         root = None
         for idx, base_url in enumerate(list(working_instances)):
-            rss_url = f"{base_url}/{handle}/rss"
+            rss_url = base_url.format(handle=handle) if "{handle}" in base_url else f"{base_url}/{handle}/rss"
             try:
                 resp = requests.get(rss_url, headers=headers, timeout=8)
                 if resp.ok and "<item>" in resp.text:
