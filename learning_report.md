@@ -50,18 +50,29 @@
 
 ## Долгосрочная память (подтверждённые факты, тупики и активные гипотезы)
 
-=== Цикл 1 (старт эволюции) ===
-- Проблема: YouTube API упирается в 429 (yt_search_429=1, yt_popular_429=1).
-- Урок: Всегда логировать не-200 HTTP статусы и ошибки парсинга в stats[scout]['error'], не глотать их молча.
+# Автономная память и эволюция кода
 
-=== Цикл 2 ===
-- Наблюдение по bluesky_global: public.api.bsky.social в окружении GitHub Actions стабильно падает с SSLError (добавлено логирование деталей исключения и fast-fail).
-- Наблюдение по yt_html_search: HTTP 200 и ytInitialData проходят, но 0 видео за 48ч на узких запросах; добавлены широкие запросы и счётчики отсева (vrs/shorts/no_pub/old/seen).
-- Активные гипотезы:
-  1. Широкий бесплатный поиск YouTube (ytInitialData, sp=CAI=) даст стабильный поток свежих видео без расхода квоты.
-  2. Открытые теги Mastodon (#objectshow, #bfdi) и MediaWiki API (новые статьи на OSC-вики) расширят поток новостей и ссылок на свежие шоу.
+## Долгосрочная память (подтверждённые факты, тупики и активные гипотезы)
+
+=== Цикл 1-2 (подтверждённые факты и тупики) ===
+- Проблема квот: YouTube API упирается в 429 (yt_search_429=1, yt_popular_429=1).
+- Урок диагностики: Всегда логировать не-200 HTTP статусы, типы исключений и диагностические счётчики в stats[scout]['error'], не глотать ошибки молча.
+- Подтверждённый тупик: public.api.bsky.social в окружении GitHub Actions стабильно падает с SSLError (проверено в циклах 1 и 2). Источник отключён, чтобы не тратить время выполнения.
+- Подтверждённый тупик: objectshows.fandom.com/api.php отдаёт 404 (удалён из списка вики).
+- Работающий источник: MediaWiki API на battlefordreamisland.fandom.com стабильно отдаёт HTTP 200 и свежие статьи (5 новостей в цикле 2).
+- Наблюдение по yt_html_search: sp=CAI= на YouTube часто игнорируется и выдаёт 79 старых видео (old=79). Нужны жёсткие фильтры sp=EgQIAhAB (Today+Video) и sp=EgQIAxAB (This week+Video) плюс логирование сырых pub_raw при 0 видео.
+
+=== Цикл 3 (активные гипотезы) ===
+1. Жёсткие фильтры поиска YouTube (sp=EgQIAhAB / EgQIAxAB) в yt_html_search начнут стабильно находить свежие видео обжект-шоу за 48ч без расхода квоты.
+2. Itch.io RSS (tag-object-show, tag-bfdi), Newgrounds (tag/object-show) и расширенный Fandom Wiki (BFDI + Inanimate Insanity) добавят стабильный поток новостей и инди-релизов.
 
 ## Журнал экспериментов
+
+### 2026-12-12 23:02 UTC - `rewrite_scouts`
+- **Диагноз:** Тест 2-го цикла показал две конкретные проблемы: 1) yt_html_search получил 79 videoRenderer (HTTP 200), но все 79 были отсеяны как old (old=79) — параметр sp=CAI= без жёсткого фильтра даты/типа видео YouTube часто игнорирует и возвращает старые релевантные видео (при этом мы не видим сырой формат publishedTimeText). 2) public.api.bsky.social стабильно падает с SSLError в среде GitHub Actions (подтверждено в 2 циклах подряд), а в fandom_wiki домен objectshows.fandom.com отдал 404, тогда как battlefordreamisland.fandom.com успешно дал 5 новостей.
+- **Рассуждения:** 1) Для yt_html_search заменяем sp=CAI= на жёсткие фильтры YouTube: EgQIAhAB (Today + Video) для широких англоязычных запросов и EgQIAxAB (This week + Video) для русскоязычных и узких запросов (наш код всё равно отбирает <=48ч), а также добавляем вывод примеров сырого publishedTimeText в diag(...) при нулевом результате. 2) Удаляем нерабочий в GitHub Actions bluesky_global (SSLError) и вместо него добавляем два новых бесплатных источника без авторизации: Itch.io RSS по тегам (фан-игры по ОШ/BFDI) и Newgrounds (портал анимаций по тегу object-show). 3) В fandom_wiki заменяем 404-источник objectshows.fandom.com на inanimateinsanity.fandom.com и оставляем battlefordreamisland.fandom.com.
+- **Гипотеза:** Переход на жёсткие фильтры sp=EgQIAhAB и EgQIAxAB в yt_html_search обеспечит нахождение реальных свежих видео за последние 48 часов (или сразу покажет точный формат publishedTimeText в diag), а замена падающего по SSL Bluesky на Itch.io RSS, Newgrounds и рабочий список Fandom-вики увеличит поток свежих новостей и релизов без расхода квоты YouTube API.
+- **Итог теста и применения:** ✅ `auto_scouts.py` обновлён и прошёл живой тест: видео=1, новостей=5, статистика={"yt_html_search": {"videos": 1, "news": 0, "error": ""}, "playlist_rss": {"videos": 0, "news": 0, "error": ""}, "mastodon_tags": {"videos": 0, "news": 0, "error": ""}, "fandom_wiki": {"videos": 0, "news": 5, "error": ""}, "itch_rss": {"videos": 0, "news": 0, "error": "object-show:429"}, "newgrounds": {"videos": 0, "news": 0, "error": "ng:403"}}
 
 ### 2026-12-12 21:49 UTC - `rewrite_scouts`
 - **Диагноз:** В тесте 1-го цикла bluesky_global упал с SSLError на всех 5 запросах к public.api.bsky.social, а yt_html_search вернул 0 видео при пустом error (то есть HTTP 200 и ytInitialData получены, но либо все результаты отфильтрованы по узким запросам/возрасту/Shorts, либо изменилась структура рендерера).
