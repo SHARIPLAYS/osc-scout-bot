@@ -612,6 +612,13 @@ def extract_comment_timestamp(comments: list[dict[str, Any]], duration: int) -> 
                     best_ts = sec
     return best_ts
 
+_YTDLP_CLIENT_ARGS: list[list[str]] = [
+    ["--extractor-args", "youtube:player_client=android"],
+    ["--extractor-args", "youtube:player_client=ios"],
+    ["--extractor-args", "youtube:player_client=tv_embedded"],
+    [],
+]
+
 
 def _inspect_video_meta_and_peak(
     video_url: str, duration: int, comments: list[dict[str, Any]]
@@ -621,16 +628,21 @@ def _inspect_video_meta_and_peak(
     is_vertical = False
 
     if shutil.which("yt-dlp") is not None:
-        try:
-            proc = subprocess.run(
-                ["yt-dlp", "--dump-single-json", "--no-warnings", "--skip-download", video_url],
-                capture_output=True,
-                text=True,
-                timeout=35,
-                check=False,
-            )
-            if proc.returncode == 0 and proc.stdout.strip():
+        for client_args in _YTDLP_CLIENT_ARGS:
+            try:
+                proc = subprocess.run(
+                    ["yt-dlp", *client_args, "--dump-single-json", "--no-warnings", "--skip-download", video_url],
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                    check=False,
+                )
+                if proc.returncode != 0 or not proc.stdout.strip():
+                    continue
                 info = json.loads(proc.stdout)
+                if not info.get("id"):
+                    continue
+
                 w = int(info.get("width") or 0)
                 h = int(info.get("height") or 0)
                 if w and h and h > w:
@@ -650,10 +662,9 @@ def _inspect_video_meta_and_peak(
                     if best_mid is not None:
                         peak_sec = best_mid
                         print(f"[CLIP] Найден пик heatmap: {peak_sec}с")
-            elif proc.stderr:
-                print(f"[CLIP] yt-dlp meta warn: {proc.stderr.strip().splitlines()[-1][:160]}")
-        except Exception as exc:
-            print(f"[CLIP] yt-dlp meta err: {exc}")
+                break
+            except Exception as exc:
+                print(f"[CLIP] yt-dlp meta err ({client_args}): {exc}")
 
     if peak_sec is None:
         peak_sec = extract_comment_timestamp(comments, duration)
@@ -697,78 +708,74 @@ def extract_interesting_clip(
         return None
 
     out_path = work_dir / f"clip_{video['id']}.mp4"
-
-    # Попытка 1: через --download-sections
     section = f"*{start_sec}-{end_sec}"
-    cmd1 = [
-        "yt-dlp",
-        "--no-warnings",
-        "--no-playlist",
-        "-f",
-        "bestvideo[height<=480][ext=mp4]+bestaudio[ext=m4a]/best[height<=480][ext=mp4]/best[height<=480]/best",
-        "--download-sections",
-        section,
-        "--force-keyframes-at-cuts",
-        "--merge-output-format",
-        "mp4",
-        "--postprocessor-args",
-        "ffmpeg:-c:v libx264 -preset veryfast -crf 28 -c:a aac -b:a 96k -movflags +faststart",
-        "-o",
-        str(out_path),
-        url,
-    ]
-    try:
-        proc = subprocess.run(cmd1, capture_output=True, text=True, timeout=80, check=False)
-        if proc.returncode == 0 and out_path.exists() and 10_000 < out_path.stat().st_size < 45_000_000:
-            print(f"[CLIP] Готово (--download-sections) {start_sec}–{end_sec}с ({out_path.stat().st_size // 1024} КБ)")
-            return out_path
-        if proc.stderr:
-            print(f"[CLIP] section cut fallback ({video['id']}): {proc.stderr.strip().splitlines()[-1][:160]}")
-    except Exception as exc:
-        print(f"[CLIP] section cut err ({video['id']}): {exc}")
 
-    # Попытка 2: получаем прямой URL потока через yt-dlp -g и режем через ffmpeg -ss ... -t ...
-    try:
-        g_proc = subprocess.run(
-            ["yt-dlp", "--no-warnings", "--no-playlist", "-f", "best[height<=480][ext=mp4]/best[height<=480]/best", "-g", url],
-            capture_output=True,
-            text=True,
-            timeout=35,
-            check=False,
-        )
-        stream_url = (g_proc.stdout or "").strip().splitlines()[0] if g_proc.stdout.strip() else ""
-        if g_proc.returncode == 0 and stream_url:
-            ff_cmd = [
-                "ffmpeg",
-                "-y",
-                "-ss",
-                str(start_sec),
-                "-t",
-                str(span_sec),
-                "-i",
-                stream_url,
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-crf",
-                "28",
-                "-c:a",
-                "aac",
-                "-b:a",
-                "96k",
-                "-movflags",
-                "+faststart",
-                str(out_path),
-            ]
-            ff_proc = subprocess.run(ff_cmd, capture_output=True, text=True, timeout=80, check=False)
-            if ff_proc.returncode == 0 and out_path.exists() and 10_000 < out_path.stat().st_size < 45_000_000:
-                print(f"[CLIP] Готово (ffmpeg -ss) {start_sec}–{end_sec}с ({out_path.stat().st_size // 1024} КБ)")
+    for client_args in _YTDLP_CLIENT_ARGS:
+        cmd1 = [
+            "yt-dlp",
+            *client_args,
+            "--no-warnings",
+            "--no-playlist",
+            "-f",
+            "bestvideo[height<=480][ext=mp4]+bestaudio[ext=m4a]/best[height<=480][ext=mp4]/best[height<=480]/best",
+            "--download-sections",
+            section,
+            "--force-keyframes-at-cuts",
+            "--merge-output-format",
+            "mp4",
+            "--postprocessor-args",
+            "ffmpeg:-c:v libx264 -preset veryfast -crf 28 -c:a aac -b:a 96k -movflags +faststart",
+            "-o",
+            str(out_path),
+            url,
+        ]
+        try:
+            proc = subprocess.run(cmd1, capture_output=True, text=True, timeout=80, check=False)
+            if proc.returncode == 0 and out_path.exists() and 10_000 < out_path.stat().st_size < 45_000_000:
+                print(f"[CLIP] Готово (--download-sections, {client_args}) {start_sec}–{end_sec}с")
                 return out_path
-            if ff_proc.stderr:
-                print(f"[CLIP] ffmpeg err ({video['id']}): {ff_proc.stderr.strip().splitlines()[-1][:160]}")
-    except Exception as exc:
-        print(f"[CLIP] ffmpeg fallback err ({video['id']}): {exc}")
+        except Exception as exc:
+            print(f"[CLIP] section cut err ({video['id']}): {exc}")
+
+        try:
+            g_proc = subprocess.run(
+                ["yt-dlp", *client_args, "--no-warnings", "--no-playlist", "-f", "best[height<=480][ext=mp4]/best[height<=480]/best", "-g", url],
+                capture_output=True,
+                text=True,
+                timeout=35,
+                check=False,
+            )
+            stream_url = (g_proc.stdout or "").strip().splitlines()[0] if g_proc.stdout.strip() else ""
+            if g_proc.returncode == 0 and stream_url:
+                ff_cmd = [
+                    "ffmpeg",
+                    "-y",
+                    "-ss",
+                    str(start_sec),
+                    "-t",
+                    str(span_sec),
+                    "-i",
+                    stream_url,
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "veryfast",
+                    "-crf",
+                    "28",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "96k",
+                    "-movflags",
+                    "+faststart",
+                    str(out_path),
+                ]
+                ff_proc = subprocess.run(ff_cmd, capture_output=True, text=True, timeout=80, check=False)
+                if ff_proc.returncode == 0 and out_path.exists() and 10_000 < out_path.stat().st_size < 45_000_000:
+                    print(f"[CLIP] Готово (ffmpeg -ss, {client_args}) {start_sec}–{end_sec}с")
+                    return out_path
+        except Exception as exc:
+            print(f"[CLIP] ffmpeg fallback err ({video['id']}): {exc}")
 
     return None
 
