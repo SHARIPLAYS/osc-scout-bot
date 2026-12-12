@@ -38,7 +38,7 @@ REPORT_FILE = Path("learning_report.md")
 
 MEMORY_START = "<!-- EVOLVE_MEMORY_START -->"
 MEMORY_END = "<!-- EVOLVE_MEMORY_END -->"
-MAX_JOURNAL_ENTRIES = 15
+MAX_JOURNAL_ENTRIES = 30
 
 ALLOWED_IMPORTS = {
     "re", "json", "html", "time", "math", "datetime", "collections", "typing",
