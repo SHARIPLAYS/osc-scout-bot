@@ -450,6 +450,16 @@
    "cat": "эпизод",
    "t": "Nova 2: Suction Madness!",
    "ch": "AlexLuvsWaffles"
+  },
+  {
+   "id": "4H3240TLQzo",
+   "cid": "UC67lCBPtmPR5GYpDLL88o0g",
+   "ts": 1797089689.753824,
+   "src": "discord",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "BTTW 1: ''Catgirl Overture''",
+   "ch": "Powered Up Studios"
   }
  ],
  "sources": {
@@ -1343,6 +1353,17 @@
    "rejected": 0.0,
    "ts": 1797086214.0957258,
    "first": 1797086211.2064757
+  },
+  "yt:UC67lCBPtmPR5GYpDLL88o0g": {
+   "kind": "yt",
+   "name": "Powered Up Studios",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797089689.7538047,
+   "first": 1797089689.7538047
   }
  },
  "channel_cache": {},
@@ -1856,6 +1877,15 @@
     "миллиарда",
     "набрали",
     "просмотров"
+   ]
+  },
+  {
+   "ts": 1797089689.7538447,
+   "t": [
+    "1",
+    "bttw",
+    "catgirl",
+    "overture"
    ]
   }
  ],
