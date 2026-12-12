@@ -260,9 +260,10 @@
     "BFDIBranches"
   ],
   "nitter_instances": [
-    "https://xcancel.com",
-    "https://nitter.poast.org",
-    "https://nitter.privacyredirect.com",
-    "https://lightbrd.com"
+    "https://fxtwitter.com/{handle}/feed.xml",
+    "https://nitter.kareem.one/{handle}/rss",
+    "https://nitter.meowing.monster/{handle}/rss",
+    "https://shitter.thepixora.com/{handle}/rss",
+    "https://nitter.mie.foundation/{handle}/rss"
   ]
 }
