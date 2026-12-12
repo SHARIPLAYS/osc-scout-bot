@@ -480,6 +480,16 @@
    "cat": "эпизод",
    "t": "BAD 6: \"A NEW WORLD\"",
    "ch": "Foxlias show"
+  },
+  {
+   "id": "aZr-8Teg-Ug",
+   "cid": "UCZkZnp74BOq-_rPGnYsuLhQ",
+   "ts": 1797113257.3432646,
+   "src": "rss",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "TDOS: Breakdown 5 - \"Toasthouse”",
+   "ch": "FusionAnimations"
   }
  ],
  "sources": {
@@ -1483,6 +1493,17 @@
    "rejected": 0.0,
    "ts": 1797111452.59956,
    "first": 1797111452.5995398
+  },
+  "yt:UCZkZnp74BOq-_rPGnYsuLhQ": {
+   "kind": "yt",
+   "name": "FusionAnimations",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797113257.3432436,
+   "first": 1797113257.3432436
   }
  },
  "channel_cache": {},
@@ -2057,6 +2078,15 @@
     "bad",
     "new",
     "world"
+   ]
+  },
+  {
+   "ts": 1797113257.3432941,
+   "t": [
+    "5",
+    "breakdown",
+    "tdos",
+    "toasthouse"
    ]
   }
  ],
