@@ -1040,6 +1040,61 @@
    "rejected": 0.0,
    "ts": 1797073321.9252422,
    "first": 1797073321.9252422
+  },
+  "yt:UCW-_ohzTwxVrZAq01s3fc6A": {
+   "kind": "yt",
+   "name": "PaperBagPuppetz",
+   "seen": 1.9999993033644254,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.9999993033644254,
+   "ts": 1797074924.4497895,
+   "first": 1797074920.542221
+  },
+  "yt:UCz6OL2T9VVoqPZpSuHp7S6w": {
+   "kind": "yt",
+   "name": "Sandbox Mode",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797074927.3828235,
+   "first": 1797074927.3828235
+  },
+  "yt:UCQtZqwO9yDqeVHFQ8TeaPkw": {
+   "kind": "yt",
+   "name": "Sersuper",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797074930.5580513,
+   "first": 1797074930.5580513
+  },
+  "yt:UCmsMD3-DELRxR_QDX4q2mjw": {
+   "kind": "yt",
+   "name": "EddyNimations",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797074933.838673,
+   "first": 1797074933.838673
+  },
+  "yt:UCyWgU5gtU70h6EhUFkVI5kA": {
+   "kind": "yt",
+   "name": "JAM Gaming",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797074937.707009,
+   "first": 1797074937.707009
   }
  },
  "channel_cache": {},
