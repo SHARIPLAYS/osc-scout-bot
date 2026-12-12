@@ -45,6 +45,12 @@ GEMINI_MODELS = (
 STATE_FILE = Path("seen_videos.json")
 CHANNELS_FILE = Path("channels.json")
 TG_CHANNELS_FILE = Path("telegram_channels.json")
+DISCORD_BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
+DISCORD_CHANNEL_IDS = [
+    cid.strip()
+    for cid in os.environ.get("DISCORD_CHANNEL_ID", "").split(",")
+    if cid.strip()
+]
 
 MSK_TZ = timezone(timedelta(hours=3))
 MAX_VIDEO_AGE_HOURS = 48
