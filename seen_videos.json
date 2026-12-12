@@ -139,7 +139,48 @@
     "17IUTdHAByY",
     "SiYoxGzZBAM",
     "1LcWQvkHOIA",
-    "W_4ol8dGXCA"
+    "W_4ol8dGXCA",
+    "HVTFC2fLot4",
+    "eRtNBtPcB-k",
+    "8uM3HQDJ2io",
+    "VsAn-7Po0AU",
+    "wI0vO5h6fgU",
+    "4lwQwInvpj8",
+    "v_duXuvLXjs",
+    "dYKzueflNGs",
+    "63rX0CFSrtw",
+    "Dpaf4h_HJKk",
+    "eU-izF1T6yo",
+    "HEemQQyzBjw",
+    "KnexROowbXI",
+    "z6pZFyDZnO8",
+    "w7mDbeom2uY",
+    "l59u4qwtC3k",
+    "vvPC8FAuADU",
+    "zRHvFvNMRNk",
+    "afLMpr5KAFA",
+    "07FPpoo6Gtg",
+    "k65fEhSz6yg",
+    "T_ugt1L839Y",
+    "Lmu2nXC5byw",
+    "v6YEVcEPBGc",
+    "6f1gsziQVzQ",
+    "MyUJnxbBeWk",
+    "LXR4TNE9eXI",
+    "KsD5FyGgLDk",
+    "bpha2igp9Ks",
+    "3jYb72wA5Xs",
+    "DpY8tzSNYBQ",
+    "rZtVVDmBHO4",
+    "IyAn_Co5m44",
+    "o1YB8IkoLqw",
+    "SBJ6mNhBveE",
+    "rIm6I2y1yCc",
+    "hcvF0Y753Qw",
+    "YU4ij35OriA",
+    "npn79Np3Hcw",
+    "VzrtNElJBs8",
+    "QOTjYjo49kc"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -181,12 +222,14 @@
     "tg:Qkyutsii/668",
     "tg:kniverv1914/2356",
     "tg:pillow_filler/1963",
-    "tg:bbbbbrrrrrrrrrrr/4543"
+    "tg:bbbbbrrrrrrrrrrr/4543",
+    "tg:pillow_filler/1964",
+    "tg:BlueWorld5444/2214"
   ],
   "premieres": {},
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1616,
+      "count": 1620,
       "tail_token": "EAAaH1BUOkNNQU1JaEJFTWpnek9Ea3pSVUV4TlRnM1JESkQ"
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
@@ -194,7 +237,7 @@
       "tail_token": "EAAaH1BUOkNQUURJaEJDTlRVNU9EUkdSRUkzTWtKQk9EZEQ"
     }
   },
-  "search_batch": 2,
+  "search_batch": 0,
   "last_audit_ts": 1797016799,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -280,6 +323,6 @@
   "tg_candidates_notified": [
     "anonaskbot"
   ],
-  "popular_idx": 2,
+  "popular_idx": 4,
   "tg_update_offset": 244768726
 }
