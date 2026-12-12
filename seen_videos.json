@@ -190,7 +190,11 @@
     "u6Jde2A9-nQ",
     "rcEFM0HkYlY",
     "PisyBfwUGkg",
-    "dDEEJirEbx8"
+    "dDEEJirEbx8",
+    "zWYO5WguO2s",
+    "HsBTlyRrjcE",
+    "nXIg-TUxAAI",
+    "rSyG4KueTnI"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -245,7 +249,7 @@
       "count": 513
     }
   },
-  "search_batch": 1,
+  "search_batch": 2,
   "last_audit_ts": 1797016799,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -331,6 +335,6 @@
   "tg_candidates_notified": [
     "anonaskbot"
   ],
-  "popular_idx": 0,
+  "popular_idx": 2,
   "tg_update_offset": 244768726
 }
