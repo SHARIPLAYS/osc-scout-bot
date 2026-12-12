@@ -106,7 +106,9 @@
     "E-2Aer1K_bM",
     "1DD-LvVgBJU",
     "QHHY3UiaIY8",
-    "EcI6zdsxrKM"
+    "EcI6zdsxrKM",
+    "F7LpmCDzPr4",
+    "F7LpmCDzPr4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -145,15 +147,7 @@
     "tg:motereality/3117",
     "tg:podvalDangery/84"
   ],
-  "premieres": {
-    "F7LpmCDzPr4": {
-      "scheduled": "2026-12-12T09:00:00Z",
-      "title": "БЗК 4: я не принимаю удачу от предателей!",
-      "channel": "skovv",
-      "region_hint": "ru",
-      "source": "search"
-    }
-  },
+  "premieres": {},
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
       "count": 1616,
