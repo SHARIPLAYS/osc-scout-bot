@@ -1558,52 +1558,78 @@ def _feedback_markup(iid: str, ups: int = 0, downs: int = 0) -> dict:
 def _handle_vote(cq: dict) -> int:
     m = re.fullmatch(r"fb:([ud]):([A-Za-z0-9_-]{4,16})", cq.get("data", "") or "")
     cq_id = cq.get("id", "")
-    if not m or not cq_id:
+    if not cq_id:
         return 0
+    if not m:
+        _tg_post("answerCallbackQuery", {"callback_query_id": cq_id, "text": "Неизвестная кнопка"}, retries=1)
+        return 0
+
     msg = cq.get("message") or {}
     chat_id = (msg.get("chat") or {}).get("id")
-    if TG_CHAT_ID.lstrip("-").isdigit() and str(chat_id) != str(TG_CHAT_ID):
-        return 0  # кнопка из чужого чата
+    if TG_CHAT_ID.lstrip("-").isdigit() and chat_id is not None and str(chat_id) != str(TG_CHAT_ID):
+        _tg_post("answerCallbackQuery", {"callback_query_id": cq_id, "text": "Кнопка из другого чата"}, retries=1)
+        return 0
+
     if LEARNER.seen_callback(cq_id):
+        _tg_post("answerCallbackQuery", {"callback_query_id": cq_id, "text": "Уже учтено"}, retries=1)
         return 0
 
     iid, vote = m.group(2), (1 if m.group(1) == "u" else -1)
-    res = LEARNER.apply_vote(iid, (cq.get("from") or {}).get("id", 0), vote)
+    user_id = (cq.get("from") or {}).get("id", 0)
+    res = LEARNER.apply_vote(iid, user_id, vote)
     if res is None:
-        _tg_post("answerCallbackQuery", {"callback_query_id": cq_id, "text": "Пост устарел — оценка не учтена"}, retries=1)
-        return 0
-    ups, downs, mine = res
-    text = {1: "👍 Учтено", -1: "👎 Учтено", 0: "Оценка снята"}[mine]
-    _tg_post("answerCallbackQuery", {"callback_query_id": cq_id, "text": text}, retries=1)
-    if msg.get("message_id") is not None:
         _tg_post(
-            "editMessageReplyMarkup",
-            {"chat_id": chat_id, "message_id": msg["message_id"], "reply_markup": _feedback_markup(iid, ups, downs)},
+            "answerCallbackQuery",
+            {"callback_query_id": cq_id, "text": "Карточка не найдена в базе обучения"},
             retries=1,
         )
+        return 0
+
+    ups, downs, mine = res
+    text = {1: "👍 Оценка учтена", -1: "👎 Оценка учтена", 0: "Оценка снята"}[mine]
+    _tg_post("answerCallbackQuery", {"callback_query_id": cq_id, "text": text}, retries=1)
+
+    if chat_id is not None and msg.get("message_id") is not None:
+        edit_resp = _tg_post(
+            "editMessageReplyMarkup",
+            {
+                "chat_id": chat_id,
+                "message_id": msg["message_id"],
+                "reply_markup": _feedback_markup(iid, ups, downs),
+            },
+            retries=1,
+        )
+        if edit_resp is not None and not edit_resp.ok:
+            print(f"[WARN] editMessageReplyMarkup ({iid}): {edit_resp.status_code} {edit_resp.text[:160]}")
+
+    print(f"[FEEDBACK] item={iid} user={user_id} vote={mine} (👍 {ups} / 👎 {downs})")
     return 1
 
 
 def process_feedback(state: dict) -> int:
-    """Забирает нажатия 👍/👎 (callback_query) и передаёт их в самообучение. Запускается в начале каждого прогона."""
+    """Забирает нажатия 👍/👎 (callback_query) и передаёт их в самообучение."""
     if not LEARNER.enabled:
         return 0
     handled = 0
     offset = int(state.get("tg_update_offset", 0) or 0)
     try:
-        for _ in range(5):  # до 500 нажатий за прогон
+        for _ in range(5):
             payload: dict = {"limit": 100, "timeout": 0, "allowed_updates": ["callback_query"]}
             if offset:
                 payload["offset"] = offset
             resp = _tg_post("getUpdates", payload, retries=2)
             if resp is None:
                 break
-            if not resp.ok:
-                print(
-                    f"[WARN] getUpdates {resp.status_code}: {resp.text[:160]} "
-                    "(409 = у бота включён webhook или getUpdates читает другая программа)"
-                )
+            if resp.status_code == 409:
+                print("[WARN] getUpdates вернул 409 — проверяем webhook и сбрасываем его для polling.")
+                _tg_post("deleteWebhook", {"drop_pending_updates": False}, retries=1)
+                resp = _tg_post("getUpdates", payload, retries=2)
+                if resp is None or not resp.ok:
+                    break
+            elif not resp.ok:
+                print(f"[WARN] getUpdates {resp.status_code}: {resp.text[:160]}")
                 break
+
             updates = resp.json().get("result", [])
             for upd in updates:
                 offset = max(offset, int(upd["update_id"]) + 1)
@@ -1615,7 +1641,7 @@ def process_feedback(state: dict) -> int:
     except Exception as exc:  # noqa: BLE001
         print(f"[WARN] Обработка 👍/👎 не удалась: {type(exc).__name__}: {exc}")
     if handled:
-        print(f"[FEEDBACK] Учтено оценок: {handled}")
+        print(f"[FEEDBACK] Всего учтено оценок за запуск: {handled}")
     return handled
 
 
