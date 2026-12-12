@@ -276,7 +276,15 @@
     "tg:Cacao9351/1370",
     "ytpost:UgkxDNQ18lkcHNkW_FabUsqJOBQ0sgZWzwWZ"
   ],
-  "premieres": {},
+  "premieres": {
+    "OFZWHRwkt8U": {
+      "scheduled": "2026-12-12T20:00:00Z",
+      "title": "TGAOS (2027) Episode 0: Stop The Slop",
+      "channel": "Shape Showdown",
+      "region_hint": "en",
+      "source": "rss"
+    }
+  },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
       "count": 1622
