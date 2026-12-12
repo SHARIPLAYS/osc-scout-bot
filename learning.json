@@ -87,12 +87,12 @@
   "yt:UCTIWxRUuxGLOifPHxpntLzQ": {
    "kind": "yt",
    "name": "ValdeirPlays7",
-   "seen": 1.0,
-   "picked": 1.0,
+   "seen": 0.9999582818585296,
+   "picked": 0.9999582818585296,
    "hits": 0.0,
-   "judged": 0.0,
-   "rejected": 0.0,
-   "ts": 1797069702.1619244,
+   "judged": 2.0,
+   "rejected": 1.0,
+   "ts": 1797069936.1721346,
    "first": 1797069702.1619244
   },
   "yt:UCVw8axqOmwANtYJfUFawE4g": {
@@ -120,12 +120,12 @@
   "yt:UCrqCHliKF905v9apGZ61C0w": {
    "kind": "yt",
    "name": "Then-ish",
-   "seen": 1.0,
-   "picked": 1.0,
+   "seen": 0.9999648706433989,
+   "picked": 0.9999648706433989,
    "hits": 0.0,
-   "judged": 0.0,
-   "rejected": 0.0,
-   "ts": 1797069738.382831,
+   "judged": 2.0,
+   "rejected": 1.0,
+   "ts": 1797069935.4338202,
    "first": 1797069738.382831
   },
   "yt:UCbi_V5iXvOCmVa2Tt7ux7oA": {
@@ -219,12 +219,12 @@
   "yt:UCwLSj8__U-tLuD5bI-FO-Hw": {
    "kind": "yt",
    "name": "Geobread",
-   "seen": 1.0,
-   "picked": 1.0,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 0.9999795249702421,
+   "picked": 0.9999795249702421,
+   "hits": 2.0,
+   "judged": 2.0,
    "rejected": 0.0,
-   "ts": 1797069819.7908282,
+   "ts": 1797069934.6405065,
    "first": 1797069819.7908282
   },
   "yt:UCh2u4SamMtXT6TnHrWbhvcw": {
@@ -399,7 +399,12 @@
    ]
   }
  ],
- "terms": {},
+ "terms": {
+  "specialty": 2.0,
+  "juice": 2.0,
+  "speed": 2.0,
+  "character": 2.0
+ },
  "examples": {
   "good": [],
   "bad": [],
@@ -417,7 +422,9 @@
    "ts": 1797069695.889157
   },
   "9LgVdFDNAs8": {
-   "v": {},
+   "v": {
+    "1996154481": -1
+   },
    "k": "video",
    "keys": [
     "yt:UCTIWxRUuxGLOifPHxpntLzQ"
@@ -426,7 +433,9 @@
    "ts": 1797069700.9163802
   },
   "nkxEo1gVows": {
-   "v": {},
+   "v": {
+    "1996154481": -1
+   },
    "k": "video",
    "keys": [
     "yt:UCrqCHliKF905v9apGZ61C0w"
@@ -453,7 +462,9 @@
    "ts": 1797069753.3275287
   },
   "fKZJKkM-Cvc": {
-   "v": {},
+   "v": {
+    "1956260944": 1
+   },
    "k": "video",
    "keys": [
     "yt:UCwLSj8__U-tLuD5bI-FO-Hw"
@@ -471,7 +482,11 @@
    "ts": 1797069836.5063276
   }
  },
- "callbacks": [],
+ "callbacks": [
+  "8402076778538084952",
+  "8573418215318593274",
+  "8573418216172581676"
+ ],
  "adapt": {
   "video_delta": 0,
   "news_delta": 0
