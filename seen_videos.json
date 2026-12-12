@@ -180,7 +180,17 @@
     "YU4ij35OriA",
     "npn79Np3Hcw",
     "VzrtNElJBs8",
-    "QOTjYjo49kc"
+    "QOTjYjo49kc",
+    "BrBDgx0ztBM",
+    "BgPZwSgDEGQ",
+    "BuoDYmLUpfU",
+    "PFACLe4lMhw",
+    "RZO6YTa_LUI",
+    "URtIA6L_7QU",
+    "u6Jde2A9-nQ",
+    "rcEFM0HkYlY",
+    "PisyBfwUGkg",
+    "dDEEJirEbx8"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -229,15 +239,13 @@
   "premieres": {},
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1620,
-      "tail_token": "EAAaH1BUOkNNQU1JaEJFTWpnek9Ea3pSVUV4TlRnM1JESkQ"
+      "count": 1622
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
-      "count": 513,
-      "tail_token": "EAAaH1BUOkNQUURJaEJDTlRVNU9EUkdSRUkzTWtKQk9EZEQ"
+      "count": 513
     }
   },
-  "search_batch": 0,
+  "search_batch": 1,
   "last_audit_ts": 1797016799,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -323,6 +331,6 @@
   "tg_candidates_notified": [
     "anonaskbot"
   ],
-  "popular_idx": 4,
+  "popular_idx": 0,
   "tg_update_offset": 244768726
 }
