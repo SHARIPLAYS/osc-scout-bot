@@ -256,7 +256,16 @@
     "tg:BlueWorld5444/2214",
     "tg:DDKPALACE/1117",
     "tg:bbbbbrrrrrrrrrrr/4544",
-    "tg:ORTEX_STUDIO/472"
+    "tg:ORTEX_STUDIO/472",
+    "tg:nudesriski99/1551",
+    "tg:just_bambichannel/1712",
+    "tg:shokoladnikkks/19524",
+    "tg:evgeshichpillow/24096",
+    "tg:verycoolchannel368/4787",
+    "tg:bntrchannel/5875",
+    "bsky:at://did:plc:bwzmh63oy5fkoxvylqbbspy2/app.bsky.feed.post/3n4g5urffxc2i",
+    "bsky:at://did:plc:nwdd2zpkfxqsxgvgzddl6pzc/app.bsky.feed.post/3n4gtdzwz2c2s",
+    "bsky:at://did:plc:nwdd2zpkfxqsxgvgzddl6pzc/app.bsky.feed.post/3n4ehp76kas2b"
   ],
   "premieres": {},
   "playlists": {
@@ -267,7 +276,7 @@
       "count": 513
     }
   },
-  "search_batch": 0,
+  "search_batch": 1,
   "last_audit_ts": 1797016799,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -351,7 +360,8 @@
       "sveenYT"
     ],
     "oscrisesmod": [
-      "shokoladnikkks"
+      "shokoladnikkks",
+      "evgeshichpillow"
     ],
     "Synthetic_Categories": [
       "itsdot99"
@@ -362,8 +372,9 @@
   },
   "tg_candidates_notified": [
     "anonaskbot",
-    "osfdlv"
+    "osfdlv",
+    "oscrisesmod"
   ],
-  "popular_idx": 4,
+  "popular_idx": 0,
   "tg_update_offset": 244768726
 }

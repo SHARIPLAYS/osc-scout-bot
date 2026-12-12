@@ -1255,6 +1255,94 @@
    "rejected": 0.0,
    "ts": 1797084083.945933,
    "first": 1797084083.945933
+  },
+  "tg:nudesriski99": {
+   "kind": "tg",
+   "name": "😱Нюдсы риски🤭 (@nudesriski99)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797086202.0706365,
+   "first": 1797086202.0706365
+  },
+  "tg:just_bambichannel": {
+   "kind": "tg",
+   "name": "Just Bambi (@just_bambichannel)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797086202.0706692,
+   "first": 1797086202.0706692
+  },
+  "tg:shokoladnikkks": {
+   "kind": "tg",
+   "name": "гилтмайнкинг (@shokoladnikkks)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797086202.0706797,
+   "first": 1797086202.0706797
+  },
+  "tg:evgeshichpillow": {
+   "kind": "tg",
+   "name": "evgeshichpillow :D (@evgeshichpillow)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797086202.0706882,
+   "first": 1797086202.0706882
+  },
+  "tg:verycoolchannel368": {
+   "kind": "tg",
+   "name": "очередной канал по обджект шоу (@verycoolchannel368)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797086202.0706954,
+   "first": 1797086202.0706954
+  },
+  "tg:bntrchannel": {
+   "kind": "tg",
+   "name": "Халупа им. \"МНОЖИКА\" 🥶 (@bntrchannel)",
+   "seen": 0.9999999999978323,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797086202.0707164,
+   "first": 1797086202.0707042
+  },
+  "n:inanimate insanity updates": {
+   "kind": "n",
+   "name": "Inanimate Insanity Updates",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797086207.6678596,
+   "first": 1797086207.6678596
+  },
+  "n:meester tweester": {
+   "kind": "n",
+   "name": "Meester Tweester",
+   "seen": 1.9999994849086926,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797086214.0957258,
+   "first": 1797086211.2064757
   }
  },
  "channel_cache": {},
@@ -1739,6 +1827,36 @@
     "nova",
     "suction"
    ]
+  },
+  {
+   "ts": 1797086201.4705117,
+   "t": [
+    "з2с",
+    "команде",
+    "пополнение"
+   ]
+  },
+  {
+   "ts": 1797086207.667834,
+   "t": [
+    "9",
+    "inanimate",
+    "insanity",
+    "анонс",
+    "выхода",
+    "даты",
+    "серии"
+   ]
+  },
+  {
+   "ts": 1797086214.0957031,
+   "t": [
+    "3",
+    "jacknjellify",
+    "миллиарда",
+    "набрали",
+    "просмотров"
+   ]
   }
  ],
  "terms": {
@@ -1770,6 +1888,12 @@
    "name": "osfdlv",
    "region": "ru",
    "ts": 1797075285,
+   "status": "trial"
+  },
+  "oscrisesmod": {
+   "name": "oscrisesmod",
+   "region": "ru",
+   "ts": 1797086214,
    "status": "trial"
   }
  },
@@ -1874,7 +1998,7 @@
   "adds": {
    "day": "2026-12-12",
    "yt": 4,
-   "tg": 1
+   "tg": 2
   }
  },
  "events": [
@@ -1897,6 +2021,10 @@
   {
    "t": "2026-12-12 11:34",
    "msg": "Telegram: @osfdlv → испытательный срок"
+  },
+  {
+   "t": "2026-12-12 14:36",
+   "msg": "Telegram: @oscrisesmod → испытательный срок"
   }
  ]
 }
