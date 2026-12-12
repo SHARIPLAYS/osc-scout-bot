@@ -76,7 +76,7 @@ def _extract_memory_section(report_text: str) -> tuple[str, str]:
 
 
 def _parse_existing_journal(memory_body: str) -> list[str]:
-    marker = "## урнал экспериментов"
+    marker = "## Журнал экспериментов"
     if marker not in memory_body:
         return []
     journal_part = memory_body.split(marker, 1)[1].strip()
@@ -88,7 +88,7 @@ def _parse_existing_journal(memory_body: str) -> list[str]:
 
 
 def _save_memory_to_report(long_term_memory: str, new_entry_md: str) -> None:
-    raw = REPORT_FILE.read_text(encoding="utf-8") if REPORT_FILE.exists() else "# тчёт самообучения OSC Scout\n"
+    raw = REPORT_FILE.read_text(encoding="utf-8") if REPORT_FILE.exists() else "# Отчёт самообучения OSC Scout\n"
     base_part, old_mem = _extract_memory_section(raw)
     old_entries = _parse_existing_journal(old_mem)
     entries = [new_entry_md.strip()] + old_entries
@@ -97,10 +97,10 @@ def _save_memory_to_report(long_term_memory: str, new_entry_md: str) -> None:
     memory_block = (
         f"{MEMORY_START}\n"
         "---\n\n"
-        "# втономная память и эволюция кода\n\n"
-        "## олгосрочная память (подтверждённые факты, тупики и активные гипотезы)\n\n"
+        "# Автономная память и эволюция кода\n\n"
+        "## Долгосрочная память (подтверждённые факты, тупики и активные гипотезы)\n\n"
         f"{long_term_memory.strip()}\n\n"
-        "## урнал экспериментов\n\n"
+        "## Журнал экспериментов\n\n"
         + "\n\n".join(entries)
         + f"\n{MEMORY_END}\n"
     )
@@ -121,18 +121,18 @@ def validate_scouts_ast(code: str) -> tuple[bool, str]:
             for alias in node.names:
                 root = alias.name.split(".")[0]
                 if alias.name not in ALLOWED_IMPORTS and root not in ALLOWED_IMPORTS:
-                    return False, f"апрещённый импорт: {alias.name}"
+                    return False, f"Запрещённый импорт: {alias.name}"
         elif isinstance(node, ast.ImportFrom):
             mod = node.module or ""
             root = mod.split(".")[0]
             if mod not in ALLOWED_IMPORTS and root not in ALLOWED_IMPORTS:
-                return False, f"апрещённый from-импорт: {mod}"
+                return False, f"Запрещённый from-импорт: {mod}"
         elif isinstance(node, ast.Call):
             if isinstance(node.func, ast.Name) and node.func.id in BANNED_CALLS:
-                return False, f"апрещённый вызов: {node.func.id}()"
+                return False, f"Запрещённый вызов: {node.func.id}()"
 
     if not has_entrypoint:
-        return False, "тсутствует обязательная функция run_auto_scouts(channels_cfg, seen_videos, seen_news)"
+        return False, "Отсутствует обязательная функция run_auto_scouts(channels_cfg, seen_videos, seen_news)"
     return True, "AST OK"
 
 
@@ -188,14 +188,14 @@ def sandbox_test_scouts(code: str) -> tuple[bool, str, dict]:
 
     if proc.returncode != 0:
         err = (proc.stderr or proc.stdout or "unknown error").strip()[-400:]
-        return False, f"шибка выполнения в песочнице: {err}", {}
+        return False, f"Ошибка выполнения в песочнице: {err}", {}
 
     try:
         out_line = proc.stdout.strip().splitlines()[-1]
         summary = json.loads(out_line)
-        return True, "есочница пройдена", summary
+        return True, "Песочница пройдена", summary
     except Exception as exc:
-        return False, f"евалидный вывод теста: {exc}", {}
+        return False, f"Невалидный вывод теста: {exc}", {}
 
 
 def create_core_pr(patch: CorePatch) -> tuple[bool, str]:
@@ -213,7 +213,7 @@ def create_core_pr(patch: CorePatch) -> tuple[bool, str]:
         return False, f"Синтаксическая ошибка в патче bot.py: {exc}"
 
     if not GITHUB_TOKEN or not GITHUB_REPOSITORY:
-        return False, "ет GITHUB_TOKEN/GITHUB_REPOSITORY - PR не создан (патч валиден локально)"
+        return False, "Нет GITHUB_TOKEN/GITHUB_REPOSITORY - PR не создан (патч валиден локально)"
 
     branch = f"evolve/core-{datetime.now(timezone.utc):%Y%m%d-%H%M%S}"
     with tempfile.TemporaryDirectory(prefix="evolve_pr_") as wt_dir:
@@ -243,7 +243,7 @@ def create_core_pr(patch: CorePatch) -> tuple[bool, str]:
             "title": f"[Auto-Evolve] {patch.pr_title}",
             "head": branch,
             "base": "main",
-            "body": f"### ричина изменения\n{patch.pr_reason}\n\n*атч прошёл синтаксическую проверку `ast.parse`.*",
+            "body": f"### Причина изменения\n{patch.pr_reason}\n\n*Патч прошёл синтаксическую проверку `ast.parse`.*",
         },
         timeout=20,
     )
@@ -254,12 +254,12 @@ def create_core_pr(patch: CorePatch) -> tuple[bool, str]:
 
 
 def build_prompt() -> str:
-    metrics_txt = METRICS_FILE.read_text(encoding="utf-8")[-6000:] if METRICS_FILE.exists() else "ет телеметрии (первый запуск)."
+    metrics_txt = METRICS_FILE.read_text(encoding="utf-8")[-6000:] if METRICS_FILE.exists() else "Нет телеметрии (первый запуск)."
     scouts_txt = AUTO_SCOUTS_FILE.read_text(encoding="utf-8") if AUTO_SCOUTS_FILE.exists() else "# пусто"
     queries_txt = DYNAMIC_QUERIES_FILE.read_text(encoding="utf-8") if DYNAMIC_QUERIES_FILE.exists() else "{}"
     report_raw = REPORT_FILE.read_text(encoding="utf-8") if REPORT_FILE.exists() else ""
     _, prev_memory = _extract_memory_section(report_raw)
-    prev_mem_str = prev_memory[-8000:] if prev_memory else "амять пока пуста. то твой первый цикл самоэволюции."
+    prev_mem_str = prev_memory[-8000:] if prev_memory else "Память пока пуста. Это твой первый цикл самоэволюции."
 
     bot_outline = ""
     if BOT_FILE.exists():
@@ -269,52 +269,52 @@ def build_prompt() -> str:
             if ln.startswith(("def ", "class ", "SEARCH_BATCHES", "POPULAR_QUERIES", "STOP_WORDS", "MAX_", "AI_"))
         )
 
-    return f"""Ты - автономный AI-инженер проекта osc-scout-bot (новостной бот по обжект-шоу: OSC / Ш, BFDI, Inanimate Insanity, Т, CFMOT и инди-шоу).
-Твоя цель - эволюционно развивать способности бота находить свежие шоу и новости, особенно  расхода дневной квоты YouTube Search API (100 запросов/день).
+    return f"""Ты - автономный AI-инженер проекта osc-scout-bot (новостной бот по обжект-шоу: OSC / РУОШ, BFDI, Inanimate Insanity, ИНМТ, CFMOT и инди-шоу).
+Твоя цель - эволюционно развивать способности бота находить свежие шоу и новости, особенно БЕЗ расхода дневной квоты YouTube Search API (100 запросов/день).
 
-то тебе доступно:
+Что тебе доступно:
 1. `rewrite_scouts` - полностью переписать или расширить `auto_scouts.py` (новый код пройдёт AST-проверку и реальный 45-секундный тест на сервере GitHub Actions).
-   деи, которые стоит проверять и улучшать итеративно:
-   - есплатный поиск YouTube через парсинг `ytInitialData` со страницы `https://www.youtube.com/results?search_query=...&sp=CAI%253D` (сортировка по дате, 0 единиц квоты).
+   Идеи, которые стоит проверять и улучшать итеративно:
+   - Бесплатный поиск YouTube через парсинг `ytInitialData` со страницы `https://www.youtube.com/results?search_query=...&sp=CAI%253D` (сортировка по дате, 0 единиц квоты).
    - RSS-ленты плейлистов-архивов из `channels_cfg["playlists"]`.
-   - лобальный поиск Bluesky (`public.api.bsky.social/xrpc/app.bsky.feed.searchPosts`) по тегам и ключевым фразам.
-   - MediaWiki API (`recentchanges` / новые страницы) на фандом-вики (например, Object Show Community Wiki / Ш вики) для поимки только что вышедших серий и анонсов.
-   - RSS/ленты Newgrounds (тег object-show), Itch.io (фан-игры по Ш), либо любые другие открытые источники без авторизации.
-   граничения для `auto_scouts.py`:
-   - азрешённые импорты: {sorted(ALLOWED_IMPORTS)}.
-   - апрещены `os`, `sys`, `subprocess`, `open()`, `eval()`, `exec()`.
-   - бязательна функция `run_auto_scouts(channels_cfg: dict, seen_videos: set[str], seen_news: set[str]) -> tuple[list[dict], list[dict], dict]`.
-   - се сетевые запросы ЯТЬ с `timeout=8..10` и `try/except`, чтобы весь модуль укладывался в <25 секунд.
-   - аждый элемент `videos` должен иметь ключи: `id`, `title`, `channel`, `channel_id`, `description`, `published_at`, `region_hint` ("ru"/"en"), `source`, `thumbnail`, `url`.
-   - аждый элемент `news` должен иметь ключи: `id`, `source_name`, `text`, `image`, `url`, `region_hint`.
+   - Глобальный поиск Bluesky (`public.api.bsky.social/xrpc/app.bsky.feed.searchPosts`) по тегам и ключевым фразам.
+   - MediaWiki API (`recentchanges` / новые страницы) на фандом-вики (например, Object Show Community Wiki / РУОШ вики) для поимки только что вышедших серий и анонсов.
+   - RSS/ленты Newgrounds (тег object-show), Itch.io (фан-игры по ОШ), либо любые другие открытые источники без авторизации.
+   Ограничения для `auto_scouts.py`:
+   - Разрешённые импорты: {sorted(ALLOWED_IMPORTS)}.
+   - Запрещены `os`, `sys`, `subprocess`, `open()`, `eval()`, `exec()`.
+   - Обязательна функция `run_auto_scouts(channels_cfg: dict, seen_videos: set[str], seen_news: set[str]) -> tuple[list[dict], list[dict], dict]`.
+   - Все сетевые запросы ОБЯЗАТЕЛЬНО с `timeout=8..10` и `try/except`, чтобы весь модуль укладывался в <25 секунд.
+   - Каждый элемент `videos` должен иметь ключи: `id`, `title`, `channel`, `channel_id`, `description`, `published_at`, `region_hint` ("ru"/"en"), `source`, `thumbnail`, `url`.
+   - Каждый элемент `news` должен иметь ключи: `id`, `source_name`, `text`, `image`, `url`, `region_hint`.
 2. `update_queries` - обновить `dynamic_queries_ru` и `dynamic_queries_en` (новые свежие поисковые фразы под сезон/тренды).
 3. `propose_core_pr` - если узкое место именно в `bot.py`, предложи точечный патч `core_patch` (будет открыт как Pull Request).
 4. `observe_only` - если текущие скауты работают отлично и нужно накопить данные перед следующим изменением.
 
-равила ведения памяти (`updated_long_term_memory`):
-- иши на русском, чётко и по делу.
+Правила ведения памяти (`updated_long_term_memory`):
+- Пиши на русском, чётко и по делу.
 - Сохраняй важные уроки из прошлой памяти (не теряй их!), обновляй статус гипотез: что сработало, что стабильно блокируется (например, Reddit 403, публичные Nitter-зеркала), что пробовать дальше.
 
-=== ТЯ ШЯ ЯТЬ (из learning_report.md) ===
+=== ТВОЯ ПРОШЛАЯ ПАМЯТЬ (из learning_report.md) ===
 {prev_mem_str}
 
-=== ТТЯ СХ С (run_metrics.json) ===
+=== ТЕЛЕМЕТРИЯ ПОСЛЕДНИХ ЗАПУСКОВ (run_metrics.json) ===
 {metrics_txt}
 
-=== ТЩ auto_scouts.py ===
+=== ТЕКУЩИЙ auto_scouts.py ===
 {scouts_txt}
 
-=== ТЩ dynamic_queries.json ===
+=== ТЕКУЩИЕ dynamic_queries.json ===
 {queries_txt}
 
-=== Т Я bot.py ===
+=== КАРТА ЯДРА bot.py ===
 {bot_outline}
 """
 
 
 def run_evolution() -> None:
     if not GEMINI_API_KEY:
-        print("[EVOLVE] ет GEMINI_API_KEY, выход.")
+        print("[EVOLVE] Нет GEMINI_API_KEY, выход.")
         return
 
     client = genai.Client(api_key=GEMINI_API_KEY)
@@ -332,13 +332,13 @@ def run_evolution() -> None:
                 ),
             )
             plan = EvolutionPlan.model_validate_json(resp.text)
-            print(f"[EVOLVE] лан получен от {model}: action={plan.action}")
+            print(f"[EVOLVE] План получен от {model}: action={plan.action}")
             break
         except Exception as exc:
             print(f"[WARN] Evolve Gemini ({model}): {exc}")
 
     if plan is None:
-        print("[EVOLVE] е удалось получить план от Gemini.")
+        print("[EVOLVE] Не удалось получить план от Gemini.")
         return
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -351,7 +351,7 @@ def run_evolution() -> None:
             "en": [q.strip() for q in plan.dynamic_queries_en if q.strip()][:8],
         }
         DYNAMIC_QUERIES_FILE.write_text(json.dumps(dq, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        outcome_lines.append(f"бновлены динамические запросы: RU={len(dq['ru'])}, EN={len(dq['en'])}.")
+        outcome_lines.append(f"Обновлены динамические запросы: RU={len(dq['ru'])}, EN={len(dq['en'])}.")
 
     if plan.action == "rewrite_scouts" and plan.new_auto_scouts_code.strip():
         ok_ast, msg_ast = validate_scouts_ast(plan.new_auto_scouts_code)
@@ -372,20 +372,20 @@ def run_evolution() -> None:
     if plan.action == "propose_core_pr" and plan.core_patch is not None:
         ok_pr, msg_pr = create_core_pr(plan.core_patch)
         mark = "✅" if ok_pr else "⚠️"
-        outcome_lines.append(f"{mark} атч ядра `bot.py`: {msg_pr}")
+        outcome_lines.append(f"{mark} Патч ядра `bot.py`: {msg_pr}")
 
     if not outcome_lines:
-        outcome_lines.append("аблюдение завершено, код оставлен без изменений.")
+        outcome_lines.append("Наблюдение завершено, код оставлен без изменений.")
 
     entry_md = (
         f"### {now_str} - `{plan.action}`\n"
-        f"- **иагноз:** {plan.diagnosis}\n"
-        f"- **ассуждения:** {plan.reasoning}\n"
-        f"- **ипотеза:** {plan.hypothesis}\n"
-        f"- **тог теста и применения:** " + " | ".join(outcome_lines)
+        f"- **Диагноз:** {plan.diagnosis}\n"
+        f"- **Рассуждения:** {plan.reasoning}\n"
+        f"- **Гипотеза:** {plan.hypothesis}\n"
+        f"- **Итог теста и применения:** " + " | ".join(outcome_lines)
     )
     _save_memory_to_report(plan.updated_long_term_memory, entry_md)
-    print("[EVOLVE] амять и рассуждения сохранены в learning_report.md")
+    print("[EVOLVE] Память и рассуждения сохранены в learning_report.md")
     for ln in outcome_lines:
         print(f"[EVOLVE] {ln}")
 

@@ -2233,7 +2233,7 @@ def run(mode: str) -> None:
                     import auto_scouts
                     a_vids, a_news, a_stats = auto_scouts.run_auto_scouts(channels_cfg, seen_set, seen_news_set)
                     RUN_TELEMETRY["auto_scouts"] = a_stats
-                    print(f"[AUTO-SCOUTS] идео: {len(a_vids)} | овостей: {len(a_news)} | {a_stats}")
+                    print(f"[AUTO-SCOUTS] Видео: {len(a_vids)} | Новостей: {len(a_news)} | {a_stats}")
                 except Exception as exc:
                     RUN_TELEMETRY["errors"]["auto_scouts_crash"] += 1
                     print(f"[WARN] auto_scouts error: {exc}")
@@ -2520,7 +2520,7 @@ def run(mode: str) -> None:
                 })
                 METRICS_FILE.write_text(json.dumps(hist[-25:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             except Exception as exc:
-                print(f"[WARN] е удалось записать run_metrics.json: {exc}")
+                print(f"[WARN] Не удалось записать run_metrics.json: {exc}")
             print(
                 f"[{mode}] Завершено. Видео отправлено: {sent_videos}, новостей отправлено: {sent_news}, "
                 f"вырезок: {clips_made}, ошибок отправки: {failed_sends}"
