@@ -460,6 +460,16 @@
    "cat": "эпизод",
    "t": "BTTW 1: ''Catgirl Overture''",
    "ch": "Powered Up Studios"
+  },
+  {
+   "id": "OFZWHRwkt8U",
+   "cid": "UCR4dtN_m5gYDd2IDJxsABUg",
+   "ts": 1797105653.5361114,
+   "src": "rss",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "TGAOS (2027) Episode 0: Stop The Slop",
+   "ch": "Shape Showdown"
   }
  ],
  "sources": {
@@ -1408,6 +1418,17 @@
    "rejected": 0.0,
    "ts": 1797096946.0151532,
    "first": 1797096946.0151532
+  },
+  "yt:UCR4dtN_m5gYDd2IDJxsABUg": {
+   "kind": "yt",
+   "name": "Shape Showdown",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797105653.5360928,
+   "first": 1797105653.5360928
   }
  },
  "channel_cache": {},
@@ -1951,6 +1972,18 @@
     "анимация",
     "завершена",
     "ивкпо"
+   ]
+  },
+  {
+   "ts": 1797105653.536135,
+   "t": [
+    "0",
+    "2027",
+    "episode",
+    "slop",
+    "stop",
+    "tgaos",
+    "the"
    ]
   }
  ],
