@@ -614,16 +614,14 @@ def extract_comment_timestamp(comments: list[dict[str, Any]], duration: int) -> 
 
 _YTDLP_CLIENT_ARGS: list[list[str]] = [
     ["--extractor-args", "youtube:player_client=android"],
-    ["--extractor-args", "youtube:player_client=ios"],
     ["--extractor-args", "youtube:player_client=tv_embedded"],
-    [],
 ]
 
 
 def _inspect_video_meta_and_peak(
     video_url: str, duration: int, comments: list[dict[str, Any]]
 ) -> tuple[bool, int | None]:
-    """Проверяет ориентацию ролика и ищет примерный интересный момент."""
+    """Быстро проверяет ориентацию ролика и ищет примерный интересный момент."""
     peak_sec: int | None = None
     is_vertical = False
 
@@ -631,10 +629,19 @@ def _inspect_video_meta_and_peak(
         for client_args in _YTDLP_CLIENT_ARGS:
             try:
                 proc = subprocess.run(
-                    ["yt-dlp", *client_args, "--dump-single-json", "--no-warnings", "--skip-download", video_url],
+                    [
+                        "yt-dlp",
+                        *client_args,
+                        "--dump-single-json",
+                        "--no-warnings",
+                        "--skip-download",
+                        "--socket-timeout",
+                        "10",
+                        video_url,
+                    ],
                     capture_output=True,
                     text=True,
-                    timeout=30,
+                    timeout=14,
                     check=False,
                 )
                 if proc.returncode != 0 or not proc.stdout.strip():
@@ -661,19 +668,21 @@ def _inspect_video_meta_and_peak(
                             best_mid = mid
                     if best_mid is not None:
                         peak_sec = best_mid
-                        print(f"[CLIP] Найден пик heatmap: {peak_sec}с")
+                        print(f"[CLIP] Найден пик heatmap: {peak_sec}с", flush=True)
                 break
+            except subprocess.TimeoutExpired:
+                print(f"[CLIP] Таймаут метаданных ({client_args})", flush=True)
             except Exception as exc:
-                print(f"[CLIP] yt-dlp meta err ({client_args}): {exc}")
+                print(f"[CLIP] yt-dlp meta err ({client_args}): {exc}", flush=True)
 
     if peak_sec is None:
         peak_sec = extract_comment_timestamp(comments, duration)
         if peak_sec is not None:
-            print(f"[CLIP] Найден таймкод в комментариях: {peak_sec}с")
+            print(f"[CLIP] Найден таймкод в комментариях: {peak_sec}с", flush=True)
 
     if peak_sec is None and duration >= CLIP_MIN_VIDEO_SECONDS:
         peak_sec = max(12, min(int(duration * 0.25), int(duration * 0.75)))
-        print(f"[CLIP] Выбран примерный момент по хронометражу: {peak_sec}с")
+        print(f"[CLIP] Выбран примерный момент по хронометражу: {peak_sec}с", flush=True)
 
     return is_vertical, peak_sec
 
@@ -681,16 +690,16 @@ def _inspect_video_meta_and_peak(
 def extract_interesting_clip(
     video: dict, comments: list[dict[str, Any]], work_dir: Path
 ) -> Path | None:
-    """Вырезает 12-секундный фрагмент интересного момента в MP4 (H.264/AAC) для карусели Telegram."""
+    """Вырезает 12-секундный фрагмент интересного момента в MP4 (H.264/AAC) с жёсткими таймаутами."""
     if shutil.which("yt-dlp") is None or shutil.which("ffmpeg") is None:
-        print(f"[CLIP] Нет yt-dlp или ffmpeg для {video['id']}")
+        print(f"[CLIP] Нет yt-dlp или ffmpeg для {video['id']}", flush=True)
         return None
     if video.get("live_status") in ("upcoming", "live"):
         return None
 
     duration = int(video.get("duration") or 0)
     if duration < CLIP_MIN_VIDEO_SECONDS:
-        print(f"[CLIP] Ролик {video['id']} слишком короткий ({duration}с < {CLIP_MIN_VIDEO_SECONDS}с)")
+        print(f"[CLIP] Ролик {video['id']} слишком короткий ({duration}с < {CLIP_MIN_VIDEO_SECONDS}с)", flush=True)
         return None
 
     url = video["url"]
@@ -716,6 +725,8 @@ def extract_interesting_clip(
             *client_args,
             "--no-warnings",
             "--no-playlist",
+            "--socket-timeout",
+            "10",
             "-f",
             "bestvideo[height<=480][ext=mp4]+bestaudio[ext=m4a]/best[height<=480][ext=mp4]/best[height<=480]/best",
             "--download-sections",
@@ -724,58 +735,20 @@ def extract_interesting_clip(
             "--merge-output-format",
             "mp4",
             "--postprocessor-args",
-            "ffmpeg:-c:v libx264 -preset veryfast -crf 28 -c:a aac -b:a 96k -movflags +faststart",
+            "ffmpeg:-c:v libx264 -preset ultrafast -crf 28 -c:a aac -b:a 96k -movflags +faststart",
             "-o",
             str(out_path),
             url,
         ]
         try:
-            proc = subprocess.run(cmd1, capture_output=True, text=True, timeout=80, check=False)
+            proc = subprocess.run(cmd1, capture_output=True, text=True, timeout=30, check=False)
             if proc.returncode == 0 and out_path.exists() and 10_000 < out_path.stat().st_size < 45_000_000:
-                print(f"[CLIP] Готово (--download-sections, {client_args}) {start_sec}–{end_sec}с")
+                print(f"[CLIP] Готово (--download-sections, {client_args}) {start_sec}–{end_sec}с", flush=True)
                 return out_path
+        except subprocess.TimeoutExpired:
+            print(f"[CLIP] Таймаут резки ({video['id']}, {client_args})", flush=True)
         except Exception as exc:
-            print(f"[CLIP] section cut err ({video['id']}): {exc}")
-
-        try:
-            g_proc = subprocess.run(
-                ["yt-dlp", *client_args, "--no-warnings", "--no-playlist", "-f", "best[height<=480][ext=mp4]/best[height<=480]/best", "-g", url],
-                capture_output=True,
-                text=True,
-                timeout=35,
-                check=False,
-            )
-            stream_url = (g_proc.stdout or "").strip().splitlines()[0] if g_proc.stdout.strip() else ""
-            if g_proc.returncode == 0 and stream_url:
-                ff_cmd = [
-                    "ffmpeg",
-                    "-y",
-                    "-ss",
-                    str(start_sec),
-                    "-t",
-                    str(span_sec),
-                    "-i",
-                    stream_url,
-                    "-c:v",
-                    "libx264",
-                    "-preset",
-                    "veryfast",
-                    "-crf",
-                    "28",
-                    "-c:a",
-                    "aac",
-                    "-b:a",
-                    "96k",
-                    "-movflags",
-                    "+faststart",
-                    str(out_path),
-                ]
-                ff_proc = subprocess.run(ff_cmd, capture_output=True, text=True, timeout=80, check=False)
-                if ff_proc.returncode == 0 and out_path.exists() and 10_000 < out_path.stat().st_size < 45_000_000:
-                    print(f"[CLIP] Готово (ffmpeg -ss, {client_args}) {start_sec}–{end_sec}с")
-                    return out_path
-        except Exception as exc:
-            print(f"[CLIP] ffmpeg fallback err ({video['id']}): {exc}")
+            print(f"[CLIP] section cut err ({video['id']}): {exc}", flush=True)
 
     return None
 
