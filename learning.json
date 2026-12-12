@@ -687,12 +687,12 @@
   "tg:bbbbbrrrrrrrrrrr": {
    "kind": "tg",
    "name": "Шизофазия бутера (@bbbbbrrrrrrrrrrr)",
-   "seen": 1.0,
+   "seen": 1.9974682968092106,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797069865.1140893,
+   "ts": 1797084083.9459064,
    "first": 1797069865.1140893
   },
   "yt:UCtZRl5H54SDuU6JCa3EbIxw": {
@@ -1233,6 +1233,28 @@
    "rejected": 0.0,
    "ts": 1797078359.5611525,
    "first": 1797078359.5611525
+  },
+  "yt:UCbKWv2x9t6u8yZoB3KcPtnw": {
+   "kind": "yt",
+   "name": "Alan Becker",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797084082.6600716,
+   "first": 1797084082.6600716
+  },
+  "tg:ortex_studio": {
+   "kind": "tg",
+   "name": "ORTEX_STUDIO_TG (@ORTEX_STUDIO)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797084083.945933,
+   "first": 1797084083.945933
   }
  },
  "channel_cache": {},

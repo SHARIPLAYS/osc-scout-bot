@@ -208,7 +208,8 @@
     "v3TMZ_8ySP8",
     "n3uk7gvEboM",
     "dPjKRiky5mM",
-    "tHLDFyGbmsw"
+    "tHLDFyGbmsw",
+    "Kyhr9mNSQUk"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -252,7 +253,10 @@
     "tg:pillow_filler/1963",
     "tg:bbbbbrrrrrrrrrrr/4543",
     "tg:pillow_filler/1964",
-    "tg:BlueWorld5444/2214"
+    "tg:BlueWorld5444/2214",
+    "tg:DDKPALACE/1117",
+    "tg:bbbbbrrrrrrrrrrr/4544",
+    "tg:ORTEX_STUDIO/472"
   ],
   "premieres": {},
   "playlists": {
@@ -263,7 +267,7 @@
       "count": 513
     }
   },
-  "search_batch": 2,
+  "search_batch": 0,
   "last_audit_ts": 1797016799,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -348,12 +352,18 @@
     ],
     "oscrisesmod": [
       "shokoladnikkks"
+    ],
+    "Synthetic_Categories": [
+      "itsdot99"
+    ],
+    "HorrorSkunx_confession": [
+      "archilandu"
     ]
   },
   "tg_candidates_notified": [
     "anonaskbot",
     "osfdlv"
   ],
-  "popular_idx": 2,
+  "popular_idx": 4,
   "tg_update_offset": 244768726
 }
