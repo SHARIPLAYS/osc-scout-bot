@@ -242,5 +242,15 @@
   "bluesky_handles": [
     "jacknjellify.bsky.social",
     "inanimateinsanity.bsky.social"
+  ],
+  "twitter_handles": [
+    "jacknjellify",
+    "InanimateInsan"
+  ],
+  "nitter_instances": [
+    "https://xcancel.com",
+    "https://nitter.poast.org",
+    "https://nitter.privacyredirect.com",
+    "https://lightbrd.com"
   ]
 }
