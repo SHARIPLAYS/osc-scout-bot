@@ -470,6 +470,16 @@
    "cat": "эпизод",
    "t": "TGAOS (2027) Episode 0: Stop The Slop",
    "ch": "Shape Showdown"
+  },
+  {
+   "id": "5JNb4hGOjJQ",
+   "cid": "UCpJ2foFsnj_a82szT1lPsfQ",
+   "ts": 1797110154.6151967,
+   "src": "discord",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "BAD 6: \"A NEW WORLD\"",
+   "ch": "Foxlias show"
   }
  ],
  "sources": {
@@ -1451,6 +1461,17 @@
    "rejected": 0.0,
    "ts": 1797105706.7443728,
    "first": 1797105706.7443666
+  },
+  "yt:UCpJ2foFsnj_a82szT1lPsfQ": {
+   "kind": "yt",
+   "name": "Foxlias show",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797110154.6151767,
+   "first": 1797110154.6151767
   }
  },
  "channel_cache": {},
@@ -2016,6 +2037,15 @@
     "выхода",
     "график",
     "серий"
+   ]
+  },
+  {
+   "ts": 1797110154.6152208,
+   "t": [
+    "6",
+    "bad",
+    "new",
+    "world"
    ]
   }
  ],
