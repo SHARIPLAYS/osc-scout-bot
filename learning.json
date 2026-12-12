@@ -219,23 +219,23 @@
   "yt:UCwLSj8__U-tLuD5bI-FO-Hw": {
    "kind": "yt",
    "name": "Geobread",
-   "seen": 0.9999795249702421,
-   "picked": 0.9999795249702421,
-   "hits": 2.0,
-   "judged": 2.0,
+   "seen": 0.9998743809026608,
+   "picked": 0.9998743809026608,
+   "hits": 0.0,
+   "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797069934.6405065,
+   "ts": 1797070524.4575186,
    "first": 1797069819.7908282
   },
   "yt:UCh2u4SamMtXT6TnHrWbhvcw": {
    "kind": "yt",
    "name": "PiggyPug",
-   "seen": 1.0,
-   "picked": 1.0,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 0.9998776253143906,
+   "picked": 0.9998776253143906,
+   "hits": 2.0,
+   "judged": 2.0,
    "rejected": 0.0,
-   "ts": 1797069837.3733954,
+   "ts": 1797070523.8392801,
    "first": 1797069837.3733954
   },
   "yt:UCcuulb67ynlLR_Ir72kNHKg": {
@@ -403,7 +403,12 @@
   "specialty": 2.0,
   "juice": 2.0,
   "speed": 2.0,
-  "character": 2.0
+  "character": 2.0,
+  "sauce": 2.0,
+  "apple": 2.0,
+  "geff": 2.0,
+  "cliff": 2.0,
+  "cross": 2.0
  },
  "examples": {
   "good": [],
@@ -462,9 +467,7 @@
    "ts": 1797069753.3275287
   },
   "fKZJKkM-Cvc": {
-   "v": {
-    "1956260944": 1
-   },
+   "v": {},
    "k": "video",
    "keys": [
     "yt:UCwLSj8__U-tLuD5bI-FO-Hw"
@@ -473,7 +476,9 @@
    "ts": 1797069818.5824456
   },
   "XvqDoda0X6g": {
-   "v": {},
+   "v": {
+    "1956260944": 1
+   },
    "k": "video",
    "keys": [
     "yt:UCh2u4SamMtXT6TnHrWbhvcw"
@@ -485,7 +490,9 @@
  "callbacks": [
   "8402076778538084952",
   "8573418215318593274",
-  "8573418216172581676"
+  "8573418216172581676",
+  "8402076780765421403",
+  "8402076779651492876"
  ],
  "adapt": {
   "video_delta": 0,
