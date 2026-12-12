@@ -48,18 +48,18 @@ TG_CHANNELS_FILE = Path("telegram_channels.json")
 MSK_TZ = timezone(timedelta(hours=3))
 MAX_VIDEO_AGE_HOURS = 48
 MAX_TG_POST_AGE_HOURS = 24
-MAX_TG_BATCH_POSTS = 45          # Максимум постов в одной «редакторской планёрке»
-LONG_POST_MIN_CHARS = 600        # Порог «стены текста»
-VIEW_ANOMALY_MULTIPLIER = 2.2    # Во сколько раз просмотры выше медианы канала
-VIEW_ANOMALY_MIN_VIEWS = 100     # Минимальные просмотры для срабатывания аномалии
-ECHO_MIN_CHANNELS = 2            # Сколько разных каналов должны репостнуть/упомянуть цель
-CANDIDATE_NOTIFY_THRESHOLD = 2   # Сколько каналов должны репостнуть новый ТГК для предложения
+MAX_TG_BATCH_POSTS = 45
+LONG_POST_MIN_CHARS = 600
+VIEW_ANOMALY_MULTIPLIER = 2.2
+VIEW_ANOMALY_MIN_VIEWS = 100
+ECHO_MIN_CHANNELS = 2
+CANDIDATE_NOTIFY_THRESHOLD = 2
 
-MIN_DURATION_SECONDS = 62        # Жёстко отсекаем все Shorts (до 60–61 сек)
-CLIP_MIN_VIDEO_SECONDS = 90      # Вырезаем момент только из роликов длиннее 1.5 минут
+MIN_DURATION_SECONDS = 62        # Отсекаем Shorts и короткие ролики
+CLIP_MIN_VIDEO_SECONDS = 65      # Вырезаем фрагмент из любого полноценного видео (>65 сек)
 CLIP_DURATION_SECONDS = 12       # Длина вырезки для карусели
-MAX_CLIPS_PER_RUN = 4            # Ограничение на число вырезок за один прогон Actions
-MAX_COMMENTS_FETCH = 25          # Топ комментариев для анализа ИИ и поиска таймкодов
+MAX_CLIPS_PER_RUN = 5
+MAX_COMMENTS_FETCH = 60          # Читаем больше комментариев для поиска таймкодов и смысла
 
 AI_VIDEO_CONFIDENCE = 72
 AI_AUTODISCOVER_CONFIDENCE = 88
@@ -87,7 +87,7 @@ SEARCH_BATCHES: list[list[tuple[str, str]]] = [
         ("ru", "обджект шоу 1 серия"),
         ("ru", "обжект шоу 1 серия"),
         ("ru", "обджект шоу эпизод"),
-        ("ru", "обджект шоу эпизод"),
+        ("ru", "обжект шоу эпизод"),
         ("en", "object show episode 1"),
         ("en", "object show pilot"),
         ("en", "#objectshow episode"),
@@ -158,7 +158,6 @@ ATOM_NS = {
     "media": "http://search.yahoo.com/mrss/",
 }
 
-# Специально исключаем /shorts/ из регулярки, чтобы шортсы из соцсетей и ТГК даже не подбирались
 YOUTUBE_URL_RE = re.compile(
     r"https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?[^\s\"'<>]*v=|live/)|youtu\.be/)([A-Za-z0-9_-]{11})"
 )
@@ -466,8 +465,10 @@ def is_short_or_junk(video: dict) -> bool:
     url = (video.get("url") or "").lower()
     if "/shorts/" in url:
         return True
-    title_and_desc = f"{video.get('title', '')} {video.get('description', '')[:300]}".lower()
-    if "#shorts" in title_and_desc or "#short" in title_and_desc:
+    title_and_desc = f"{video.get('title', '')} {video.get('description', '')[:400]}".lower()
+    if "#shorts" in title_and_desc or "#short" in title_and_desc or "youtube shorts" in title_and_desc:
+        return True
+    if video.get("_is_vertical_short"):
         return True
     if video.get("live_status") in ("upcoming", "live"):
         return False
@@ -545,48 +546,58 @@ def _clean_comment_text(raw_html: str) -> str:
 
 
 def fetch_top_comments(video_id: str, limit: int = MAX_COMMENTS_FETCH) -> list[dict[str, Any]]:
-    """Забирает самые залайканные комментарии к видео (если комментарии открыты)."""
+    """Забирает комментарии к видео (сортировка по релевантности/популярности) для описания и таймкодов."""
     if not YT_API_KEY:
         return []
-    try:
-        resp = requests.get(
-            "https://www.googleapis.com/youtube/v3/commentThreads",
-            params={
-                "part": "snippet",
-                "videoId": video_id,
-                "order": "relevance",
-                "textFormat": "html",
-                "maxResults": min(50, limit),
-                "key": YT_API_KEY,
-            },
-            timeout=12,
-        )
-    except requests.RequestException:
-        return []
-    if not resp.ok:
-        return []
-
     comments: list[dict[str, Any]] = []
-    for item in resp.json().get("items", []):
-        top = item.get("snippet", {}).get("topLevelComment", {}).get("snippet", {})
-        clean = _clean_comment_text(top.get("textDisplay", ""))
-        if not clean or len(clean) < 3:
-            continue
-        comments.append(
-            {
-                "text": clean[:240],
-                "likes": int(top.get("likeCount", 0) or 0),
-            }
-        )
+    page_token = ""
+    while len(comments) < limit:
+        params: dict[str, Any] = {
+            "part": "snippet",
+            "videoId": video_id,
+            "order": "relevance",
+            "textFormat": "html",
+            "maxResults": min(50, limit - len(comments)),
+            "key": YT_API_KEY,
+        }
+        if page_token:
+            params["pageToken"] = page_token
+        try:
+            resp = requests.get(
+                "https://www.googleapis.com/youtube/v3/commentThreads",
+                params=params,
+                timeout=12,
+            )
+        except requests.RequestException:
+            break
+        if not resp.ok:
+            break
+
+        data = resp.json()
+        for item in data.get("items", []):
+            top = item.get("snippet", {}).get("topLevelComment", {}).get("snippet", {})
+            clean = _clean_comment_text(top.get("textDisplay", ""))
+            if not clean or len(clean) < 2:
+                continue
+            comments.append(
+                {
+                    "text": clean[:240],
+                    "likes": int(top.get("likeCount", 0) or 0),
+                }
+            )
+        page_token = data.get("nextPageToken", "")
+        if not page_token:
+            break
+
     comments.sort(key=lambda x: x["likes"], reverse=True)
     return comments[:limit]
 
 
 def extract_comment_timestamp(comments: list[dict[str, Any]], duration: int) -> int | None:
-    """Ищет самый популярный таймкод из комментариев в безопасной зоне (не самый финал)."""
+    """Находит примерный интересный таймкод из комментариев в безопасной зоне хронометража."""
     if duration < CLIP_MIN_VIDEO_SECONDS:
         return None
-    max_safe_sec = int(duration * 0.78)
+    max_safe_sec = max(25, int(duration * 0.80))
     best_ts: int | None = None
     best_score = -1
 
@@ -594,7 +605,7 @@ def extract_comment_timestamp(comments: list[dict[str, Any]], duration: int) -> 
         for m in TIMESTAMP_RE.finditer(c["text"]):
             h_s, m_s, s_s = m.groups()
             sec = (int(h_s) * 3600 if h_s else 0) + int(m_s) * 60 + int(s_s)
-            if 10 <= sec <= max_safe_sec:
+            if 8 <= sec <= max_safe_sec:
                 score = c["likes"] + 1
                 if score > best_score:
                     best_score = score
@@ -602,11 +613,13 @@ def extract_comment_timestamp(comments: list[dict[str, Any]], duration: int) -> 
     return best_ts
 
 
-def _find_interesting_moment_sec(
+def _inspect_video_meta_and_peak(
     video_url: str, duration: int, comments: list[dict[str, Any]]
-) -> int | None:
-    """Возвращает секунду интересного момента (по heatmap или комментариям), либо None, если явного момента нет."""
-    heatmap_peak: int | None = None
+) -> tuple[bool, int | None]:
+    """Проверяет ориентацию ролика и ищет интересный момент (heatmap или таймкод в комментариях)."""
+    peak_sec: int | None = None
+    is_vertical = False
+
     if shutil.which("yt-dlp") is not None:
         try:
             proc = subprocess.run(
@@ -618,36 +631,35 @@ def _find_interesting_moment_sec(
             )
             if proc.returncode == 0 and proc.stdout.strip():
                 info = json.loads(proc.stdout)
-                w = info.get("width") or 0
-                h = info.get("height") or 0
+                w = int(info.get("width") or 0)
+                h = int(info.get("height") or 0)
                 if w and h and h > w:
-                    return -1  # вертикальный Shorts
+                    return True, None
 
                 vid_dur = int(info.get("duration") or duration or 0)
                 if vid_dur >= CLIP_MIN_VIDEO_SECONDS:
-                    max_safe_sec = int(vid_dur * 0.80)
-                    vals: list[float] = []
+                    max_safe_sec = max(25, int(vid_dur * 0.82))
                     best_mid: int | None = None
-                    best_val = 0.0
+                    best_val = -1.0
                     for seg in info.get("heatmap") or []:
                         val = float(seg.get("value", 0))
-                        vals.append(val)
                         mid = int((float(seg.get("start_time", 0)) + float(seg.get("end_time", 0))) / 2)
-                        if 12 <= mid <= max_safe_sec and val > best_val:
+                        if 10 <= mid <= max_safe_sec and val > best_val:
                             best_val = val
                             best_mid = mid
-                    # Берём пик только если он заметно выделяется над средним удержанием
-                    if best_mid is not None and vals:
-                        avg_val = sum(vals) / len(vals)
-                        if avg_val > 0 and best_val >= avg_val * 1.25:
-                            heatmap_peak = best_mid
+                    if best_mid is not None:
+                        peak_sec = best_mid
         except Exception:
             pass
 
-    if heatmap_peak is not None:
-        return heatmap_peak
+    if peak_sec is None:
+        peak_sec = extract_comment_timestamp(comments, duration)
 
-    return extract_comment_timestamp(comments, duration)
+    if peak_sec is None and duration >= CLIP_MIN_VIDEO_SECONDS:
+        # Примерный интересный момент в первой трети хронометража (после начала)
+        peak_sec = max(12, min(int(duration * 0.28), int(duration * 0.75)))
+
+    return is_vertical, peak_sec
 
 
 def extract_interesting_clip(
@@ -664,16 +676,16 @@ def extract_interesting_clip(
         return None
 
     url = video["url"]
-    moment_sec = _find_interesting_moment_sec(url, duration, comments)
-    if moment_sec == -1:
+    is_vertical, moment_sec = _inspect_video_meta_and_peak(url, duration, comments)
+    if is_vertical:
         video["_is_vertical_short"] = True
         return None
     if moment_sec is None:
         return None
 
-    start_sec = max(0, moment_sec - 4)
+    start_sec = max(0, moment_sec - 3)
     end_sec = min(duration - 1, start_sec + CLIP_DURATION_SECONDS)
-    if end_sec - start_sec < 5:
+    if end_sec - start_sec < 4:
         return None
 
     out_path = work_dir / f"clip_{video['id']}.mp4"
@@ -683,7 +695,7 @@ def extract_interesting_clip(
         "--no-warnings",
         "--no-playlist",
         "-f",
-        "bestvideo[height<=480][ext=mp4]+bestaudio[ext=m4a]/best[height<=480][ext=mp4]/best[height<=480]",
+        "bestvideo[height<=480][ext=mp4]+bestaudio[ext=m4a]/best[height<=480][ext=mp4]/best[height<=480]/best",
         "--download-sections",
         section,
         "--force-keyframes-at-cuts",
@@ -696,7 +708,7 @@ def extract_interesting_clip(
         url,
     ]
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=75, check=False)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=80, check=False)
         if proc.returncode == 0 and out_path.exists() and 10_000 < out_path.stat().st_size < 45_000_000:
             print(f"[CLIP] Вырезан момент {start_sec}–{end_sec}с ({out_path.stat().st_size // 1024} КБ)")
             return out_path
@@ -812,14 +824,15 @@ def collect_search_candidates(state: dict, seen_set: set[str]) -> list[dict]:
                 continue
             sn = item.get("snippet", {})
             title = html.unescape(sn.get("title", ""))
-            if has_stop_word(title):
+            desc = html.unescape(sn.get("description", ""))
+            if has_stop_word(title) or "#shorts" in (title + " " + desc).lower():
                 continue
             found_by_id[vid] = {
                 "id": vid,
                 "title": title,
                 "channel": html.unescape(sn.get("channelTitle", "")),
                 "channel_id": sn.get("channelId", ""),
-                "description": sn.get("description", ""),
+                "description": desc,
                 "published_at": sn.get("publishedAt", ""),
                 "region_hint": region,
                 "source": "search",
@@ -868,14 +881,15 @@ def collect_popular_candidates(state: dict, seen_set: set[str]) -> list[dict]:
                 continue
             sn = item.get("snippet", {})
             title = html.unescape(sn.get("title", ""))
-            if has_stop_word(title):
+            desc = html.unescape(sn.get("description", ""))
+            if has_stop_word(title) or "#shorts" in (title + " " + desc).lower():
                 continue
             found[vid] = {
                 "id": vid,
                 "title": title,
                 "channel": html.unescape(sn.get("channelTitle", "")),
                 "channel_id": sn.get("channelId", ""),
-                "description": sn.get("description", ""),
+                "description": desc,
                 "published_at": sn.get("publishedAt", ""),
                 "region_hint": region,
                 "source": "popular",
@@ -1208,7 +1222,7 @@ def collect_reddit_items(channels_cfg: dict, seen_videos: set[str], seen_news: s
         return [], []
 
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_VIDEO_AGE_HOURS)
-    headers = {"User-Agent": "python:osc.scout.bot:v2.6 (by /u/osc_news_scout)"}
+    headers = {"User-Agent": "python:osc.scout.bot:v2.7 (by /u/osc_news_scout)"}
     video_candidates: dict[str, dict] = {}
     news_candidates: list[dict] = []
 
@@ -1510,12 +1524,12 @@ def evaluate_video_with_gemini(
     comments_block = ""
     if comments:
         formatted_comments = "\n".join(
-            f"- [{c['likes']}👍] {c['text']}" for c in comments[:20]
+            f"- [{c['likes']}👍] {c['text']}" for c in comments[:35]
         )
         comments_block = (
-            "\n\nТоп комментариев зрителей (используй для понимания атмосферы, качества анимации, "
-            "номера сезона/серии или популярного таймкода БЕЗ спойлеров; "
-            "КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО писать, кто победил, кто выбыл или чем закончилась серия):\n"
+            "\n\nКомментарии под видео (используй как дополнительный контекст к описанию шоу, "
+            "но НЕ своди весь текст к отзывам зрителей и КАТЕГОРИЧЕСКИ НЕ спойлери победителей, "
+            "выбывших или финал):\n"
             f"{formatted_comments}"
         )
 
@@ -1524,22 +1538,24 @@ def evaluate_video_with_gemini(
         "в стиле BFDI, Inanimate Insanity, TDOS, ИНМТ, CFMOT). "
         "Оцени видео по названию, описанию, обложке и комментариям.\n\n"
         "is_object_show = true:\n"
-        "- Свежий эпизод, мини-эпизод, пилот, ребут, трейлер, тизер, интро, анонс кемпа или "
+        "- Полноценный эпизод, мини-эпизод, пилот, ребут, трейлер, тизер, интро, анонс кемпа или "
         "официальный новостной ролик об обжект-шоу.\n\n"
         "is_object_show = false:\n"
-        "- YouTube Shorts / вертикальные короткие ролики, старые подборки, фан-эдиты, нарезки, "
-        "мемы, реакции, летсплеи (Roblox/Minecraft), Gacha, тир-листы, компиляции, FNF/Sprunki.\n\n"
-        "Текстовые поля:\n"
-        "- headline_ru: короткий заголовок КАПСОМ в стиле поста, например «TDOS BREAKDOWN 2 ТРЕЙЛЕР» "
-        "или «ИНМТ 8 ЭПИЗОД» (название шоу оставляй в оригинале, тип пиши по-русски).\n"
-        "- summary_ru: 2–3 живых предложения на русском, опирающихся на описание и реакцию зрителей "
-        "в комментариях (если они есть), но СТРОГО БЕЗ СПОЙЛЕРОВ сюжета и голосования.\n"
+        "- Любые Shorts / вертикальные видео, старые подборки, фан-эдиты, нарезки, мемы, реакции, "
+        "летсплеи (Roblox/Minecraft), Gacha, тир-листы, компиляции, FNF/Sprunki.\n\n"
+        "Правила для summary_ru:\n"
+        "- Пиши в первую очередь о САМОМ ШОУ И ВЫПУСКЕ: что это за проект, какой сезон/эпизод, "
+        "какие у него стиль, сеттинг, юмор или особенности (например: «Проект отличается...» / "
+        "«Серия сочетает...»). Комментарии используй только как дополнение к описанию шоу, "
+        "не пиши шаблонные «Зрители в восторге» / «Фандом в восторге» и не спойлери сюжет/голосование.\n"
+        "- headline_ru: короткий заголовок КАПСОМ, например «CITYWIDE OBJECT SHOW: GOOD MORNING, CITY!» "
+        "или «A SATURATED OBJECT SHOW 1 ЭПИЗОД».\n"
         "- confidence: твоя уверенность (0–100) в значении is_object_show.\n\n"
         f"Название: {video['title']}\n"
         f"Канал: {video['channel']}\n"
         f"Длительность: {format_duration(video.get('duration', 0))}\n"
         f"Статус премьеры: {video.get('live_status', 'none')}\n"
-        f"Описание: {video.get('description', '')[:800]}"
+        f"Описание: {video.get('description', '')[:900]}"
         f"{comments_block}"
         + LEARNER.examples_block("video")
     )
@@ -1849,7 +1865,7 @@ def send_video_to_telegram(
 
     cta = "ОТКРЫТЬ ПРЕМЬЕРУ" if is_premiere else "СМОТРЕТЬ"
 
-    # Если вырезан интересный момент — отправляем каруселью: сначала превью, потом видео
+    # Карусель: 1-й кадр — превью с текстом, 2-й — видео-фрагмент момента
     if clip_path is not None and clip_path.exists() and video.get("thumbnail"):
         if _send_preview_then_clip_carousel(
             headline=headline,
@@ -2106,7 +2122,7 @@ def run(mode: str) -> None:
                     print(f"[RETRY LATER] Не отправилось в Telegram, повторим в след. цикле: {video['title']}")
                 time.sleep(0.6)
 
-            # --- 2. ПАКЕТНАЯ ПЛАНЁРКА ПО TELEGRAM-КАНАЛАМ (1 ЗАПРОС В GEMINI) ---
+            # --- 2. ПАКЕТНАЯ ПЛАНЁРКА ПО TELEGRAM-КАНАЛАМ ---
             if tg_batch_posts and gemini_client:
                 digest = evaluate_tg_batch_with_gemini(gemini_client, tg_batch_posts)
                 if digest is not None:
