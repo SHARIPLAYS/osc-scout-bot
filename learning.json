@@ -1472,6 +1472,17 @@
    "rejected": 0.0,
    "ts": 1797110154.6151767,
    "first": 1797110154.6151767
+  },
+  "tg:telezhka_mafeyka": {
+   "kind": "tg",
+   "name": "Логово главного антоганиста Мафейка (@telezhka_mafeyka)",
+   "seen": 1.9999999999963871,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797111452.59956,
+   "first": 1797111452.5995398
   }
  },
  "channel_cache": {},

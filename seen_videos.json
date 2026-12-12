@@ -287,7 +287,9 @@
     "tg:sveenYT/1086",
     "tg:sveenYT/1087",
     "ytpost:UgkxbqAVZ0i28zm_Y5fyxf93WDYudy9dwSVE",
-    "discord:1581417157584228595"
+    "discord:1581417157584228595",
+    "tg:telezhka_mafeyka/487",
+    "tg:telezhka_mafeyka/486"
   ],
   "premieres": {},
   "playlists": {
@@ -298,7 +300,7 @@
       "count": 513
     }
   },
-  "search_batch": 0,
+  "search_batch": 1,
   "last_audit_ts": 1797105686,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -409,6 +411,6 @@
     "osfdlv",
     "oscrisesmod"
   ],
-  "popular_idx": 4,
+  "popular_idx": 0,
   "tg_update_offset": 244768726
 }
