@@ -616,7 +616,7 @@ def extract_comment_timestamp(comments: list[dict[str, Any]], duration: int) -> 
 def _inspect_video_meta_and_peak(
     video_url: str, duration: int, comments: list[dict[str, Any]]
 ) -> tuple[bool, int | None]:
-    """Проверяет ориентацию ролика и ищет интересный момент (heatmap или таймкод в комментариях)."""
+    """Проверяет ориентацию ролика и ищет примерный интересный момент."""
     peak_sec: int | None = None
     is_vertical = False
 
@@ -649,15 +649,20 @@ def _inspect_video_meta_and_peak(
                             best_mid = mid
                     if best_mid is not None:
                         peak_sec = best_mid
-        except Exception:
-            pass
+                        print(f"[CLIP] Найден пик heatmap: {peak_sec}с")
+            elif proc.stderr:
+                print(f"[CLIP] yt-dlp meta warn: {proc.stderr.strip().splitlines()[-1][:160]}")
+        except Exception as exc:
+            print(f"[CLIP] yt-dlp meta err: {exc}")
 
     if peak_sec is None:
         peak_sec = extract_comment_timestamp(comments, duration)
+        if peak_sec is not None:
+            print(f"[CLIP] Найден таймкод в комментариях: {peak_sec}с")
 
     if peak_sec is None and duration >= CLIP_MIN_VIDEO_SECONDS:
-        # Примерный интересный момент в первой трети хронометража (после начала)
-        peak_sec = max(12, min(int(duration * 0.28), int(duration * 0.75)))
+        peak_sec = max(12, min(int(duration * 0.25), int(duration * 0.75)))
+        print(f"[CLIP] Выбран примерный момент по хронометражу: {peak_sec}с")
 
     return is_vertical, peak_sec
 
@@ -667,12 +672,14 @@ def extract_interesting_clip(
 ) -> Path | None:
     """Вырезает 12-секундный фрагмент интересного момента в MP4 (H.264/AAC) для карусели Telegram."""
     if shutil.which("yt-dlp") is None or shutil.which("ffmpeg") is None:
+        print(f"[CLIP] Нет yt-dlp или ffmpeg для {video['id']}")
         return None
     if video.get("live_status") in ("upcoming", "live"):
         return None
 
     duration = int(video.get("duration") or 0)
     if duration < CLIP_MIN_VIDEO_SECONDS:
+        print(f"[CLIP] Ролик {video['id']} слишком короткий ({duration}с < {CLIP_MIN_VIDEO_SECONDS}с)")
         return None
 
     url = video["url"]
@@ -685,12 +692,15 @@ def extract_interesting_clip(
 
     start_sec = max(0, moment_sec - 3)
     end_sec = min(duration - 1, start_sec + CLIP_DURATION_SECONDS)
-    if end_sec - start_sec < 4:
+    span_sec = end_sec - start_sec
+    if span_sec < 4:
         return None
 
     out_path = work_dir / f"clip_{video['id']}.mp4"
+
+    # Попытка 1: через --download-sections
     section = f"*{start_sec}-{end_sec}"
-    cmd = [
+    cmd1 = [
         "yt-dlp",
         "--no-warnings",
         "--no-playlist",
@@ -702,20 +712,64 @@ def extract_interesting_clip(
         "--merge-output-format",
         "mp4",
         "--postprocessor-args",
-        "ffmpeg:-c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 96k -movflags +faststart",
+        "ffmpeg:-c:v libx264 -preset veryfast -crf 28 -c:a aac -b:a 96k -movflags +faststart",
         "-o",
         str(out_path),
         url,
     ]
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=80, check=False)
+        proc = subprocess.run(cmd1, capture_output=True, text=True, timeout=80, check=False)
         if proc.returncode == 0 and out_path.exists() and 10_000 < out_path.stat().st_size < 45_000_000:
-            print(f"[CLIP] Вырезан момент {start_sec}–{end_sec}с ({out_path.stat().st_size // 1024} КБ)")
+            print(f"[CLIP] Готово (--download-sections) {start_sec}–{end_sec}с ({out_path.stat().st_size // 1024} КБ)")
             return out_path
         if proc.stderr:
-            print(f"[WARN] yt-dlp clip ({video['id']}): {proc.stderr.strip().splitlines()[-1][:180]}")
+            print(f"[CLIP] section cut fallback ({video['id']}): {proc.stderr.strip().splitlines()[-1][:160]}")
     except Exception as exc:
-        print(f"[WARN] Ошибка вырезки фрагмента ({video['id']}): {exc}")
+        print(f"[CLIP] section cut err ({video['id']}): {exc}")
+
+    # Попытка 2: получаем прямой URL потока через yt-dlp -g и режем через ffmpeg -ss ... -t ...
+    try:
+        g_proc = subprocess.run(
+            ["yt-dlp", "--no-warnings", "--no-playlist", "-f", "best[height<=480][ext=mp4]/best[height<=480]/best", "-g", url],
+            capture_output=True,
+            text=True,
+            timeout=35,
+            check=False,
+        )
+        stream_url = (g_proc.stdout or "").strip().splitlines()[0] if g_proc.stdout.strip() else ""
+        if g_proc.returncode == 0 and stream_url:
+            ff_cmd = [
+                "ffmpeg",
+                "-y",
+                "-ss",
+                str(start_sec),
+                "-t",
+                str(span_sec),
+                "-i",
+                stream_url,
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "28",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "96k",
+                "-movflags",
+                "+faststart",
+                str(out_path),
+            ]
+            ff_proc = subprocess.run(ff_cmd, capture_output=True, text=True, timeout=80, check=False)
+            if ff_proc.returncode == 0 and out_path.exists() and 10_000 < out_path.stat().st_size < 45_000_000:
+                print(f"[CLIP] Готово (ffmpeg -ss) {start_sec}–{end_sec}с ({out_path.stat().st_size // 1024} КБ)")
+                return out_path
+            if ff_proc.stderr:
+                print(f"[CLIP] ffmpeg err ({video['id']}): {ff_proc.stderr.strip().splitlines()[-1][:160]}")
+    except Exception as exc:
+        print(f"[CLIP] ffmpeg fallback err ({video['id']}): {exc}")
+
     return None
 
 
