@@ -2206,7 +2206,7 @@ def run(mode: str) -> None:
 
                 for v in t_vids + c_vids:
                     video_candidates_map.setdefault(v["id"], v)
-                other_news_candidates.extend(c_news + b_news + d_news)
+                other_news_candidates.extend(c_news + d_news)
 
             # --- 1. ВИДЕО ---
             candidates = list(video_candidates_map.values())
