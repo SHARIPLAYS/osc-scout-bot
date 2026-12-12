@@ -121,7 +121,9 @@
     "ytpost:UgkxWf9VDI6zSqgNjphytGOX62g-0GXdFBzn",
     "tg:yoylecity/15461",
     "ytpost:Ugkxe-z5N8FzhwN1QL6mjwOshfKKSRhNwnY5",
-    "ytpost:UgkxAr2leJItlY3Vg6My90N1tOBOF-ttCGHH"
+    "ytpost:UgkxAr2leJItlY3Vg6My90N1tOBOF-ttCGHH",
+    "tg:evgeshichpillow/24095",
+    "ytpost:UgkxESyAQuIrbJz1hCV7CZkd7THUGaRYGYaC"
   ],
   "premieres": {
     "F7LpmCDzPr4": {
@@ -142,7 +144,7 @@
       "tail_token": "EAAaH1BUOkNQUURJaEJDTlRVNU9EUkdSRUkzTWtKQk9EZEQ"
     }
   },
-  "search_batch": 1,
+  "search_batch": 2,
   "last_audit_ts": 1797016799,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -211,6 +213,9 @@
     ],
     "osfdlv": [
       "susevich_org"
+    ],
+    "Il_is_in_your_walls": [
+      "yoylecity"
     ]
   },
   "tg_candidates_notified": [
