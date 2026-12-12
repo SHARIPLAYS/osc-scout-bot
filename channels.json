@@ -240,12 +240,24 @@
     "inanimateinsanity"
   ],
   "bluesky_handles": [
+    "oscnews.bsky.social",
+    "inanimateupdate.bsky.social",
+    "meestertweester.bsky.social",
     "jacknjellify.bsky.social",
-    "inanimateinsanity.bsky.social"
+    "animationepic.bsky.social",
+    "greenyguy.bsky.social",
+    "sacristuff.bsky.social",
+    "bfdibranches.com",
+    "wonderingcrew.bsky.social"
   ],
   "twitter_handles": [
     "jacknjellify",
-    "InanimateInsan"
+    "AnimationEpic",
+    "GreenyGuy2",
+    "CheesyHfj",
+    "WebzForevz",
+    "SacriStuff",
+    "BFDIBranches"
   ],
   "nitter_instances": [
     "https://xcancel.com",
