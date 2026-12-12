@@ -40,7 +40,7 @@ jobs:
           TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_preview.py
+        run: python bot.py --mode search
 
       - name: Save state and auto-discovered channels
         if: always()
