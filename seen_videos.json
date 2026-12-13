@@ -310,7 +310,25 @@
     "TRwMqCtJ6nw",
     "buOFfCqi3Ag",
     "Awab8wv8pQo",
-    "QriZceOkUss"
+    "QriZceOkUss",
+    "A89DVUHs7Zc",
+    "x5ZJBlm0LAI",
+    "MPedGz8A6wM",
+    "SAlyFLpHUY4",
+    "K-vL2ruB_9E",
+    "46ojG9DEX-s",
+    "mXDOTEAy8YA",
+    "oBMoeSD4IU0",
+    "DpQkq1iN6ec",
+    "hboczW8HF8o",
+    "ipAHoJ02pxo",
+    "cmIPkLd0_MY",
+    "lFRdDTd28aY",
+    "mlvrfaudTVA",
+    "WngGbSE1Xuo",
+    "zeL_z_T-1bA",
+    "Hfp41doRHus",
+    "MQE12Hmd3ms"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -403,7 +421,13 @@
     "tg:FildisAnimationsTG/8813",
     "tg:theoryfedya/673",
     "tg:archilandu/13692",
-    "tg:soshechko/2725"
+    "tg:soshechko/2725",
+    "discord:1581707317416820930",
+    "tg:vioderthechanel/3039",
+    "tg:zaprernichenel/347",
+    "tg:Fansoffblog/42",
+    "tg:yoylecity/15513",
+    "ytpost:UgkxV2ePKnHSCOejdh2jSkXNCsCG1qYok_GE"
   ],
   "premieres": {
     "A89DVUHs7Zc": {
@@ -422,7 +446,7 @@
       "count": 513
     }
   },
-  "search_batch": 0,
+  "search_batch": 1,
   "last_audit_ts": 1797105686,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -557,6 +581,6 @@
     "osfdlv",
     "oscrisesmod"
   ],
-  "popular_idx": 4,
+  "popular_idx": 0,
   "tg_update_offset": 244768726
 }
