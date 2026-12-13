@@ -405,7 +405,15 @@
     "tg:archilandu/13692",
     "tg:soshechko/2725"
   ],
-  "premieres": {},
+  "premieres": {
+    "A89DVUHs7Zc": {
+      "scheduled": "2026-12-13T17:00:00Z",
+      "title": "Canada's Show Episode 1: Sorry, Not Sorry",
+      "channel": "Shape Showdown",
+      "region_hint": "en",
+      "source": "rss"
+    }
+  },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
       "count": 1622
