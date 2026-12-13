@@ -50,18 +50,23 @@
 
 ## Долгосрочная память (подтверждённые факты, тупики и активные гипотезы)
 
-### Ключевые уроки и статус источников
-- **yt_html_search (работает отлично, 0 квоты):** Парсинг `ytInitialData` с жёсткими фильтрами `sp=EgQIAhAB` (Today+Video) и `EgQIAxAB` (Week+Video) + поддержка как полных, так и компактных меток времени YouTube (`7h ago`, `16h ago`, `2d ago`, `1mo ago`, различая `mo` и `m`). Подтверждено на практике при `yt_search_429=1`: 34 видео / 7 отправлено (04:25 UTC) и 9 видео / 4 отправлено (05:02 UTC), `error=""`.
-- **fandom_wiki (работает):** MediaWiki API (`battlefordreamisland.fandom.com`, `inanimateinsanity.fandom.com`) приносит 2-5 новостей при появлении новых статей.
-- **playlist_rss (работает):** 200 OK, без ошибок.
-- **Низкая отдача / кандидаты на замену:** `mastodon_tags` (200 OK, но 0 видео и 0 новостей в 3 запусках подряд) и `itch_rss` (периодические `429` по тегам `object-show` и `bfdi`, 0 находок).
-- **Стабильно заблокированы/удалены:** `public.api.bsky.social` (`SSLError` в GitHub Actions), `objectshows.fandom.com` (HTTP 404), `newgrounds` (HTTP 403 Cloudflare/WAF).
+### Уроки и статус источников
+- **Работает отлично:** `yt_html_search` (YouTube Search HTML с `sp=EgQIAhAB`/`EgQIAxAB` и парсингом `ytInitialData`, включая компактные даты `7h ago` и русские сокращения) — стабильно находит 9–34 свежих видео за 48ч даже при `yt_search_429=1`. `fandom_wiki` (BFDI Wiki, II Wiki через MediaWiki API) — работает, иногда даёт новости о новых статьях.
+- **Стабильно не работает / заблокировано:** `public.api.bsky.social` (`SSLError` в GitHub Actions), `newgrounds` (`HTTP 403` Cloudflare), `objectshows.fandom.com` (`404`), прямой Reddit (`403`), публичные Nitter-зеркала.
+- **Удалено как неэффективное:** `itch_rss` (`429` и нерелевантные фан-игры), `mastodon_tags` (стабильно 0 видео и 0 новостей).
 
-### Цикл 5 (активная гипотеза)
-1. Заполнение пустого `dynamic_queries.json` актуальными RU/EN-запросами (TPOT, BFDIA, Animatic Battle, ITFT, Inanimate Insanity, ИНМТ, КФМОТ, РУОШ) улучшит отдачу штатного поиска после сброса квоты без риска для стабильного `auto_scouts.py`.
-2. Следующий шаг при сохранении нулевой отдачи от `itch_rss` и `mastodon_tags` — заменить их на новые бесплатные источники новостей/RU-вики и расширить RU-покрытие в `yt_html_search`.
+### Журнал циклов
+- **2026-12-13 05:03 UTC (`update_queries`):** Обновлены RU (5) и EN (5) фразы в `dynamic_queries.json` под тренды OSC/РУОШ.
+- **2026-12-13 02:02 UTC (`rewrite_scouts`):** Исправлен `AGE_RE` под компактный формат YouTube (`7h ago`), удалён `newgrounds` (403) — `yt_html_search` сразу дал 21 видео в тесте, затем 34 (7 отправлено) и 9 (4 отправлено) в проде.
+- **Текущий цикл (`rewrite_scouts`):** Удалены `itch_rss` и `mastodon_tags`, усилен `yt_html_search` (добавлен вариант "обджект шоу" и пилоты/серии, улучшен парсер `ytInitialData`), добавлены `_scout_yt_hashtags` и экспериментальный `_scout_pullpush_reddit` (сабреддиты `BattleForDreamIsland` и `ObjectShows`). Проверить в следующей телеметрии отдачу и отсутствие ошибок у хештегов YouTube и pullpush.io.
 
 ## Журнал экспериментов
+
+### 2026-12-13 08:02 UTC - `rewrite_scouts`
+- **Диагноз:** После исправления парсера дат yt_html_search стал главным рабочим каналом поиска без квоты YouTube API (34 найденных / 7 отправленных видео в 04:25 UTC и 9 найденных / 4 отправленных в 05:02 UTC при yt_search_429=1). При этом itch_rss (429 rate limit и 0 находок) и mastodon_tags (стабильно 0 находок) впустую тратят время выполнения, а в yt_html_search иногда проскакивает no_ytInitialData и не охвачено написание 'обджект шоу' (через 'д') и YouTube-хештеги.
+- **Рассуждения:** 1) Удаляем неэффективные источники itch_rss и mastodon_tags, как и планировали. 2) Усиливаем yt_html_search: расширяем regex извлечения ytInitialData (поддержка window['ytInitialData']), добавляем запросы на 'обджект шоу' и свежие пилоты/1-2 серии инди-ОШ, а также отфильтровываем явные Shorts по тегу #shorts в заголовке. 3) Добавляем бесплатный скаут YouTube Hashtags (/hashtag/objectshow, /hashtag/bfdi, /hashtag/руош) через тот же ytInitialData и фильтр <=48ч — это позволит ловить новые шоу, не попавшие в текстовый поиск. 4) Вместо заблокированного Reddit и мёртвого Mastodon тестируем открытый API pullpush.io по сабреддитам BattleForDreamIsland и ObjectShows (с жёстким timeout=6), чтобы получать свежие посты и ссылки на серии с Reddit без 403.
+- **Гипотеза:** Очистка от мёртвых источников (itch_rss, mastodon_tags), расширение RU/EN-запросов в yt_html_search, добавление скаута YouTube-хештегов и pullpush.io увеличат поток свежих инди-шоу и новостей OSC без расхода квоты YouTube API и без ошибок 429.
+- **Итог теста и применения:** ✅ `auto_scouts.py` обновлён и прошёл живой тест: видео=47, новостей=2, статистика={"yt_html_search": {"videos": 46, "news": 0, "error": ""}, "yt_hashtags": {"videos": 1, "news": 0, "error": ""}, "playlist_rss": {"videos": 0, "news": 0, "error": ""}, "fandom_wiki": {"videos": 0, "news": 2, "error": ""}, "pullpush_reddit": {"videos": 0, "news": 0, "error": ""}}
 
 ### 2026-12-13 05:03 UTC - `update_queries`
 - **Диагноз:** Гипотеза Цикла 4 полностью подтвердилась в продакшене: после исправления парсинга компактных меток времени ('7h ago' и др.) yt_html_search при полном исчерпании квоты YouTube API (yt_search_429=1, yt_popular_429=1) нашёл 34 видео в 04:25 UTC (отправлено 7) и 9 видео в 05:02 UTC (отправлено 4) без единой ошибки. При этом dynamic_queries.json сейчас пуст ({}), а itch_rss (429) и mastodon_tags (0 находок в 3 запусках подряд) пока не дают отдачи.
