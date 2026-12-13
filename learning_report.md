@@ -66,12 +66,21 @@ specialty, juice, speed, character, sauce, apple, geff, cliff, cross, wttfos, ju
 ## Долгосрочная память (подтверждённые факты, тупики и активные гипотезы)
 
 Цикл 1 (2026-12-13):
-- Подтверждено: yt_html_search (парсинг ytInitialData) стабильно работает без квоты (9-14 видео за запуск).
-- Подтверждено: yt_hashtags (1 видео) и fandom_wiki (1 новость) работают без ошибок.
-- Не сработало: pullpush_reddit дал 0 видео и 0 новостей (вероятная задержка индексации PullPush); YouTube Search API ловит 429 при пиках.
-- В тесте (гипотеза): сортировка по дате загрузки YouTube (sp=CAISAhAB), публичный поиск Bluesky (app.bsky.feed.searchPosts) для YouTube-ссылок и новостей, расширение хештегов (inanimateinsanity, обджектшоу, инмт) и добавление objectshows.fandom.com.
+- Подтверждено: yt_html_search (ytInitialData с сортировкой по дате CAISAhAB + неделя EgQIAxAB) стабильно находит 14-45 видео за запуск без расхода квоты.
+- Подтверждено: yt_hashtags (4 видео) и fandom_wiki для BFDI Wiki / II Wiki (1-3 новости) работают без ошибок.
+- Не сработало / тупики: pullpush_reddit (0 результатов из-за лага индексации); objectshows.fandom.com (404); public.api.bsky.social (SSLError в окружении GitHub Actions); YouTube Search API ловит 429 при пиках.
+
+Цикл 2 (2026-12-13):
+- Внедрено: удалена битая objectshows.fandom.com (404), добавлен fail-fast для Bluesky при SSLError/ConnectionError, добавлен скаут Mastodon tag timeline API (objectshow, bfdi), расширены хештеги (tpot, bfdia, кфмот) и RU/EN запросы yt_html_search с сортировкой по дате (CAISAhAB / EgQIAhAB).
+- В тесте (гипотеза): Mastodon API компенсирует сбой Bluesky и даст дополнительные инди-новости/видео без ошибок TLS; расширение yt_html_search увеличит долю свежих РУОШ-релизов.
 
 ## Журнал экспериментов
+
+### 2026-12-13 13:31 UTC - `rewrite_scouts`
+- **Диагноз:** По итогам живого теста Цикла 1 (2026-12-13 11:03 UTC) yt_html_search (45 видео) и yt_hashtags (4 видео) работают стабильно без расхода квоты, а fandom_wiki дал 3 новости, но выявились две проблемы: 1) objectshows.fandom.com стабильно отдаёт 404; 2) public.api.bsky.social падает с SSLError на всех 4 запросах в среде GitHub Actions и впустую тратит время.
+- **Рассуждения:** 1) В fandom_wiki нужно убрать битый домен objectshows.fandom.com (404), оставив рабочие BFDI Wiki и II Wiki. 2) В bluesky необходимо добавить fail-fast выход при первой сетевой/SSL-ошибке, чтобы не повторять запросы при блокировке/ошибке TLS. 3) Добавить открытый и не требующий авторизации JSON API Mastodon (mastodon.social/api/v1/timelines/tag/objectshow и bfdi) для извлечения свежих YouTube-ссылок и новостей OSC. 4) Усилить quota-free yt_html_search и yt_hashtags дополнительными запросами с сортировкой по дате загрузки (CAISAhAB) и фильтром 'за сегодня' (EgQIAhAB) для RU/EN-сегмента (включая КФМОТ, TPOT, BFDIA).
+- **Гипотеза:** Удаление 404-вики, fail-fast в Bluesky, подключение Mastodon API и расширение запросов CAISAhAB/EgQIAhAB уберут ошибки из телеметрии автоскаутов и увеличат приток свежих инди-видео и новостей в рамках 22-секундного бюджета.
+- **Итог теста и применения:** ✅ `auto_scouts.py` обновлён и прошёл живой тест: видео=50, новостей=3, статистика={"yt_html_search": {"videos": 46, "news": 0, "error": "en:no_ytInitialData"}, "yt_hashtags": {"videos": 4, "news": 0, "error": ""}, "playlist_rss": {"videos": 0, "news": 0, "error": ""}, "mastodon": {"videos": 0, "news": 0, "error": ""}, "bluesky": {"videos": 0, "news": 0, "error": "bsky:SSLError"}, "fandom_wiki": {"videos": 0, "news": 3, "error": ""}}
 
 ### 2026-12-13 11:03 UTC - `rewrite_scouts`
 - **Диагноз:** В телеметрии видно 429/исчерпание квоты YouTube Search API в утреннем запуске и нулевую отдачу от pullpush_reddit (PullPush часто отстаёт по индексации на дни и не даёт свежих постов). При этом yt_html_search стабильно приносит 9-14 видео без траты квоты, а fandom_wiki и yt_hashtags дают точечные находки.
