@@ -630,6 +630,46 @@
    "cat": "эпизод",
    "t": "BFDIA: HUSS HUSS HUSS PT 3",
    "ch": "nta • 276B views • 21 years ago"
+  },
+  {
+   "id": "-AUjjOWNFZQ",
+   "cid": "UCCPwsYFHV-8p1dyZBgXVcBQ",
+   "ts": 1797159723.1639712,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "Object Zinglet 3: Do You Like Five Dozen Eggs",
+   "ch": "Puddle The Potion"
+  },
+  {
+   "id": "YNbZ5err7NE",
+   "cid": "UCfV9JrMvbb2oGqN5sCPLsPQ",
+   "ts": 1797159731.8883524,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "OHNT: 1 That's wild",
+   "ch": "Estevis Day"
+  },
+  {
+   "id": "J9BtGr2bOBQ",
+   "cid": "UC02SP68ZnmGvqRYglhOOwiw",
+   "ts": 1797159747.2148523,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "новость",
+   "t": "ОБДЖЕКТАЛЬНЫЕ НОВОСТИ - 1 ВЫПУСК | ПРЕМЬЕРА! | ОБДЖЕКТ ШОУ (OBJECT SHOW)",
+   "ch": "Обджектальные новости"
+  },
+  {
+   "id": "YHBag95zs2o",
+   "cid": "UCbWRI2Yy-Uk85SeNwCe8C-w",
+   "ts": 1797159752.7905593,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "Б.О.Б 3Б | Эверест кор | обджект шоу",
+   "ch": "мастар працассар"
   }
  ],
  "sources": {
@@ -823,12 +863,12 @@
   "tg:blackholedear": {
    "kind": "tg",
    "name": "𝐍𝐢𝗉𝖺𝗁 ♡'𝗌 𝗕𝗛𝅄 (@blackholedear)",
-   "seen": 1.0,
-   "picked": 0.0,
-   "hits": 0.0,
+   "seen": 1.9841015297312687,
+   "picked": 1.0,
+   "hits": 1.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797069865.1140542,
+   "ts": 1797159759.2852767,
    "first": 1797069865.1140542
   },
   "tg:qkyutsii": {
@@ -845,12 +885,12 @@
   "tg:kniverv1914": {
    "kind": "tg",
    "name": "⛤Кнафовые арты⛤ ^𖥦^ (@kniverv1914)",
-   "seen": 1.0,
+   "seen": 1.9841015297508422,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797069865.1140788,
+   "ts": 1797159759.2852638,
    "first": 1797069865.1140788
   },
   "tg:pillow_filler": {
@@ -1472,12 +1512,12 @@
   "tg:evgeshichpillow": {
    "kind": "tg",
    "name": "evgeshichpillow :D (@evgeshichpillow)",
-   "seen": 1.992703931877894,
+   "seen": 2.981197805144225,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797127277.1900475,
+   "ts": 1797159759.2851577,
    "first": 1797086202.0706882
   },
   "tg:verycoolchannel368": {
@@ -1494,12 +1534,12 @@
   "tg:bntrchannel": {
    "kind": "tg",
    "name": "Халупа им. \"МНОЖИКА\" 🥶 (@bntrchannel)",
-   "seen": 0.9999999999978323,
-   "picked": 1.0,
+   "seen": 1.9869719327174287,
+   "picked": 0.9869719327195683,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797086202.0707164,
+   "ts": 1797159759.2852175,
    "first": 1797086202.0707042
   },
   "n:inanimate insanity updates": {
@@ -1681,12 +1721,12 @@
   "n:bfdi wiki": {
    "kind": "n",
    "name": "BFDI Wiki",
-   "seen": 1.9999996371392657,
+   "seen": 2.988454120115681,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797127286.7860272,
+   "ts": 1797159761.163072,
    "first": 1797127284.750669
   },
   "yt:UC2omV81i92sAMrB_sCwVt9w": {
@@ -1963,11 +2003,190 @@
    "rejected": 1.0,
    "ts": 1797138157.8249073,
    "first": 1797138157.8249073
+  },
+  "yt:UCK8tjp1vZGo34yGAMrHe3Hg": {
+   "kind": "yt",
+   "name": "CyGuyOSC",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797159708.6232352,
+   "first": 1797159708.6232352
+  },
+  "yt:UCtlps6rOE7plD161TNXeTFA": {
+   "kind": "yt",
+   "name": "Foreinster",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797159711.4150808,
+   "first": 1797159711.4150808
+  },
+  "yt:UCdvXAamBYSOYIA534EHv1tA": {
+   "kind": "yt",
+   "name": "Miglele",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797159714.6430573,
+   "first": 1797159714.6430573
+  },
+  "yt:UCCPwsYFHV-8p1dyZBgXVcBQ": {
+   "kind": "yt",
+   "name": "Puddle The Potion",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797159723.1639447,
+   "first": 1797159723.1639447
+  },
+  "yt:UCfV9JrMvbb2oGqN5sCPLsPQ": {
+   "kind": "yt",
+   "name": "Estevis Day",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797159731.8883276,
+   "first": 1797159731.8883276
+  },
+  "yt:UCzefS8-JXRhB6PaA2fkRnUg": {
+   "kind": "yt",
+   "name": "Megatheobjectshowguy1",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797159735.8610845,
+   "first": 1797159735.8610845
+  },
+  "yt:UCSd446ub0C0qXA58xhmbmvQ": {
+   "kind": "yt",
+   "name": "MsBonnieArt",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797159738.6881516,
+   "first": 1797159738.6881516
+  },
+  "yt:UC02SP68ZnmGvqRYglhOOwiw": {
+   "kind": "yt",
+   "name": "Обджектальные новости",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797159747.2148256,
+   "first": 1797159747.2148256
+  },
+  "yt:UCbWRI2Yy-Uk85SeNwCe8C-w": {
+   "kind": "yt",
+   "name": "мастар працассар",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797159752.7905362,
+   "first": 1797159752.7905362
+  },
+  "yt:UCTXzsOTQBFArkd5P6gIpCZg": {
+   "kind": "yt",
+   "name": "Yummy Fun",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797159755.9924974,
+   "first": 1797159755.9924974
+  },
+  "tg:fourxtysas": {
+   "kind": "tg",
+   "name": "✧͙͘͡˖⁺𝑺𝑻𝑨𝑹𝑩𝑼𝑳𝑩⋆.˚💎 (@FOURxTYSAS)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797159759.2852292,
+   "first": 1797159759.2852292
+  },
+  "tg:archilandu": {
+   "kind": "tg",
+   "name": "🎩 АРЧИ-ЛЕНД 🎩 (@archilandu)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797159759.2852361,
+   "first": 1797159759.2852361
+  },
+  "tg:bubulhabdudubeepboop": {
+   "kind": "tg",
+   "name": "Bubulhabdudubeepboop окунь каляки маляки (@Bubulhabdudubeepb",
+   "seen": 0.9999999999927741,
+   "picked": 1.0,
+   "hits": 1.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797159759.285284,
+   "first": 1797159759.2852435
+  },
+  "tg:fansoffblog": {
+   "kind": "tg",
+   "name": "Незаконный склад Фана (@Fansoffblog)",
+   "seen": 0.9999999999929442,
+   "picked": 1.0,
+   "hits": 1.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797159759.2852921,
+   "first": 1797159759.2852526
+  },
+  "tg:gl1tchwtfuck": {
+   "kind": "tg",
+   "name": "🎄наркоцентр❄️ (@gl1tchwtfuck)",
+   "seen": 0.9999999999929442,
+   "picked": 1.0,
+   "hits": 1.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797159759.285298,
+   "first": 1797159759.2852585
+  },
+  "tg:lapissomg": {
+   "kind": "tg",
+   "name": "lapis (@lapissomg)",
+   "seen": 0.9999999999943469,
+   "picked": 1.0,
+   "hits": 1.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797159759.285303,
+   "first": 1797159759.2852714
   }
  },
  "channel_cache": {},
  "queue": {},
- "blocked": {},
+ "blocked": {
+  "UCTIWxRUuxGLOifPHxpntLzQ": 1802343761.1631591,
+  "UCrqCHliKF905v9apGZ61C0w": 1802343761.1631591
+ },
  "headlines": [
   {
    "ts": 1797069697.1527798,
@@ -2729,31 +2948,90 @@
     "bfdia",
     "huss"
    ]
+  },
+  {
+   "ts": 1797159723.1640024,
+   "t": [
+    "3",
+    "dozen",
+    "eggs",
+    "five",
+    "like",
+    "object",
+    "you",
+    "zinglet"
+   ]
+  },
+  {
+   "ts": 1797159731.8883793,
+   "t": [
+    "1",
+    "ohnt",
+    "that",
+    "wild"
+   ]
+  },
+  {
+   "ts": 1797159747.2148836,
+   "t": [
+    "1",
+    "object",
+    "show",
+    "выпуск",
+    "новости",
+    "обджект",
+    "обджектальные",
+    "премьера",
+    "шоу"
+   ]
+  },
+  {
+   "ts": 1797159752.7905898,
+   "t": [
+    "кор",
+    "обджект",
+    "шоу",
+    "эверест"
+   ]
+  },
+  {
+   "ts": 1797159758.6849892,
+   "t": [
+    "выход",
+    "новой",
+    "серии"
+   ]
   }
  ],
  "terms": {
-  "specialty": 2.0,
-  "juice": 2.0,
-  "speed": 2.0,
-  "character": 2.0,
-  "sauce": 2.0,
-  "apple": 2.0,
-  "geff": 2.0,
-  "cliff": 2.0,
-  "cross": 2.0,
-  "wttfos": 2.0,
-  "just": 2.0,
-  "school": 2.0,
-  "like": 2.0,
-  "vanilla": 2.0,
-  "high": 2.0,
-  "annihilation": 2.0,
-  "firestarter": 2.0
+  "specialty": 1.9,
+  "juice": 1.9,
+  "speed": 1.9,
+  "character": 1.9,
+  "sauce": 1.9,
+  "apple": 1.9,
+  "geff": 1.9,
+  "cliff": 1.9,
+  "cross": 1.9,
+  "wttfos": 1.9,
+  "just": 1.9,
+  "school": 1.9,
+  "like": 1.9,
+  "vanilla": 1.9,
+  "high": 1.9,
+  "annihilation": 1.9,
+  "firestarter": 1.9,
+  "новой": 1.9,
+  "выход": 1.9
  },
  "examples": {
   "good": [],
   "bad": [],
-  "news_good": []
+  "news_good": [
+   {
+    "t": "ВЫХОД НОВОЙ СЕРИИ «ИИ»"
+   }
+  ]
  },
  "tg_trials": {
   "osfdlv": {
@@ -2865,7 +3143,7 @@
   "news_delta": 0
  },
  "meta": {
-  "last_daily": 1797069865.1141458,
+  "last_daily": 1797159761.1631567,
   "graph_cursor": 0,
   "adds": {
    "day": "2026-12-13",
@@ -2897,6 +3175,14 @@
   {
    "t": "2026-12-12 14:36",
    "msg": "Telegram: @oscrisesmod → испытательный срок"
+  },
+  {
+   "t": "2026-12-13 11:02",
+   "msg": "YouTube: ValdeirPlays7 [auto] удалён по итогам пробы (рейтинг 0.17)"
+  },
+  {
+   "t": "2026-12-13 11:02",
+   "msg": "YouTube: Then-ish [auto] удалён по итогам пробы (рейтинг 0.17)"
   }
  ]
 }
