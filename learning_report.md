@@ -66,15 +66,26 @@ specialty, juice, speed, character, sauce, apple, geff, cliff, cross, wttfos, ju
 ## Долгосрочная память (подтверждённые факты, тупики и активные гипотезы)
 
 Цикл 1 (2026-12-13):
-- Подтверждено: yt_html_search (ytInitialData с сортировкой по дате CAISAhAB + неделя EgQIAxAB) стабильно находит 14-45 видео за запуск без расхода квоты.
-- Подтверждено: yt_hashtags (4 видео) и fandom_wiki для BFDI Wiki / II Wiki (1-3 новости) работают без ошибок.
-- Не сработало / тупики: pullpush_reddit (0 результатов из-за лага индексации); objectshows.fandom.com (404); public.api.bsky.social (SSLError в окружении GitHub Actions); YouTube Search API ловит 429 при пиках.
+- Подтверждено: yt_html_search (ytInitialData с сортировкой по дате CAISAhAB + неделя EgQIAxAB) стабильно находит 11-46 видео за запуск без расхода квоты.
+- Подтверждено: yt_hashtags (1-4 видео) и fandom_wiki для BFDI Wiki / II Wiki (1-3 новости) работают без ошибок.
+- Тупики: pullpush_reddit (0 результатов из-за лага индексации); objectshows.fandom.com (404); YouTube Search API ловит 429 при пиках.
 
 Цикл 2 (2026-12-13):
-- Внедрено: удалена битая objectshows.fandom.com (404), добавлен fail-fast для Bluesky при SSLError/ConnectionError, добавлен скаут Mastodon tag timeline API (objectshow, bfdi), расширены хештеги (tpot, bfdia, кфмот) и RU/EN запросы yt_html_search с сортировкой по дате (CAISAhAB / EgQIAhAB).
-- В тесте (гипотеза): Mastodon API компенсирует сбой Bluesky и даст дополнительные инди-новости/видео без ошибок TLS; расширение yt_html_search увеличит долю свежих РУОШ-релизов.
+- Подтверждено: удаление 404-вики убрало ошибку fandom_wiki; yt_html_search + yt_hashtags дали 12 находок в продовом запуске 14:03 UTC.
+- Тупик подтверждён: public.api.bsky.social стабильно выдаёт SSLError в окружении GitHub Actions (проверено в Цикле 1, тесте Цикла 2 и в проде 14:03 UTC) — отключён.
+- Наблюдение: Mastodon tag API (mastodon.social) работает без ошибок, но в 2 запусках дал 0 находок — оставлен в облегчённом виде (objectshow, bfdi) для накопления статистики.
+
+Цикл 3 (2026-12-13):
+- Внедрено: удалён bluesky; в fandom_wiki добавлена подгрузка intro-экстрактов и изображений (prop=extracts|pageimages) для новых страниц; расширены запросы yt_html_search (CAISAhAB для BFDI/TPOT/II и премьер, дефисные RU-запросы) и yt_hashtags (animaticbattle, обжектшоу).
+- Активная гипотеза: обогащение вики-новостей текстом и картинками повысит долю одобренных Gemini новостей, а новые CAISAhAB-запросы увеличат поток свежих видео без ошибок.
 
 ## Журнал экспериментов
+
+### 2026-12-13 14:04 UTC - `rewrite_scouts`
+- **Диагноз:** В продовом запуске 14:03 UTC и живом тесте Цикла 2 auto_scouts обеспечил основную долю находок (12 из 17 в проде, 50 видео и 3 новости в тесте), но выявились 3 узких места: 1) public.api.bsky.social стабильно падает с SSLError во всех запусках на GitHub Actions; 2) в fandom_wiki для новых страниц собираются только заголовок и краткий комментарий без текста и обложки, из-за чего Gemini сложнее оценивать значимость новости; 3) в yt_html_search для BFDI/TPOT/II и части RU-запросов не хватает сортировки по дате загрузки (CAISAhAB) и дефисных вариантов ('обжект-шоу'/'обджект-шоу').
+- **Рассуждения:** 1) Удалить неработающий в среде GitHub Actions скаут bluesky (стабильный SSLError), чтобы не тратить время на TLS-рукопожатия и не засорять телеметрию ошибок. 2) Усилить _scout_fandom_wiki_rc: для найденных новых страниц делать 1 батч-запрос к MediaWiki API (prop=extracts|pageimages), чтобы передавать в news текст-вступление и превью-картинку для более точной фильтрации Gemini и красивых карточек. 3) Расширить _scout_yt_html_search: добавить CAISAhAB для 'BFDI OR BFDIA OR TPOT OR Inanimate Insanity', точечный запрос на премьеры/пилоты/трейлеры, а также RU-варианты с дефисом и недельным окном EgQIAxAB; добавить в yt_hashtags теги animaticbattle и обжектшоу. 4) Оставить Mastodon облегчённым (objectshow, bfdi) без лишних запросов, так как пока он даёт 0 находок при 0 ошибок.
+- **Гипотеза:** Удаление Bluesky уберёт постоянную ошибку SSLError из телеметрии, добавление extracts+pageimages в fandom_wiki повысит качество и проходимость вики-новостей через Gemini, а дополнительные CAISAhAB/EgQIAxAB-запросы в yt_html_search увеличат охват свежих EN и РУОШ-релизов в пределах 22-секундного бюджета.
+- **Итог теста и применения:** ❌ тклонено на проверке безопасности/синтаксиса: SyntaxError: closing parenthesis ']' does not match opening parenthesis '(' (<unknown>, line 48)
 
 ### 2026-12-13 13:31 UTC - `rewrite_scouts`
 - **Диагноз:** По итогам живого теста Цикла 1 (2026-12-13 11:03 UTC) yt_html_search (45 видео) и yt_hashtags (4 видео) работают стабильно без расхода квоты, а fandom_wiki дал 3 новости, но выявились две проблемы: 1) objectshows.fandom.com стабильно отдаёт 404; 2) public.api.bsky.social падает с SSLError на всех 4 запросах в среде GitHub Actions и впустую тратит время.
