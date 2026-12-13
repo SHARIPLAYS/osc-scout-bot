@@ -590,6 +590,46 @@
    "cat": "новость",
    "t": "AVISO IMPORTANTE",
    "ch": "LUKE STUDIO"
+  },
+  {
+   "id": "HLUOrrsa5BI",
+   "cid": "UCq3jqf1axnQ67oxmDvM9SwQ",
+   "ts": 1797138116.1038527,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "Luciano's Object Show and Video Game Voting Part 167",
+   "ch": "Luci The Video Game Master"
+  },
+  {
+   "id": "J3aplh91NcU",
+   "cid": "UCHsWV-XbQ43OWp1rrxxurIQ",
+   "ts": 1797138121.5197487,
+   "src": "auto_yt_html_search",
+   "conf": 90,
+   "cat": "эпизод",
+   "t": "Object show band 10-11",
+   "ch": "Augusto"
+  },
+  {
+   "id": "flrMOKynfBI",
+   "cid": "UC4FdEy1jxcQnO20DBWEuRTQ",
+   "ts": 1797138132.2078252,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "Flower Power 13: there’s only two more after this",
+   "ch": "Mewbie"
+  },
+  {
+   "id": "vpQB1w7U5gg",
+   "cid": "UCbAyt2JM52fz4_vSo61OGeQ",
+   "ts": 1797138153.5918453,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "BFDIA: HUSS HUSS HUSS PT 3",
+   "ch": "nta • 276B views • 21 years ago"
   }
  ],
  "sources": {
@@ -1857,6 +1897,72 @@
    "rejected": 0.0,
    "ts": 1797136270.9394221,
    "first": 1797136270.9394221
+  },
+  "yt:UCVsdKnZnXxWXeXJ3eHE9nhA": {
+   "kind": "yt",
+   "name": "Inanimate_Adventures",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797138106.3763754,
+   "first": 1797138106.3763754
+  },
+  "yt:UCq3jqf1axnQ67oxmDvM9SwQ": {
+   "kind": "yt",
+   "name": "Luci The Video Game Master",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797138116.1038299,
+   "first": 1797138116.1038299
+  },
+  "yt:UCHsWV-XbQ43OWp1rrxxurIQ": {
+   "kind": "yt",
+   "name": "Augusto",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797138121.51973,
+   "first": 1797138121.51973
+  },
+  "yt:UC4FdEy1jxcQnO20DBWEuRTQ": {
+   "kind": "yt",
+   "name": "Mewbie",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797138132.2078078,
+   "first": 1797138132.2078078
+  },
+  "yt:UCbAyt2JM52fz4_vSo61OGeQ": {
+   "kind": "yt",
+   "name": "nta • 276B views • 21 years ago",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797138153.5918198,
+   "first": 1797138153.5918198
+  },
+  "yt:UC9uHo5y5m1P0zF203-_pwNg": {
+   "kind": "yt",
+   "name": "FabTor Animations",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797138157.8249073,
+   "first": 1797138157.8249073
   }
  },
  "channel_cache": {},
@@ -2576,6 +2682,52 @@
    "t": [
     "aviso",
     "importante"
+   ]
+  },
+  {
+   "ts": 1797138116.1038802,
+   "t": [
+    "167",
+    "and",
+    "game",
+    "luciano",
+    "object",
+    "part",
+    "show",
+    "video",
+    "voting"
+   ]
+  },
+  {
+   "ts": 1797138121.5197742,
+   "t": [
+    "10",
+    "11",
+    "band",
+    "object",
+    "show"
+   ]
+  },
+  {
+   "ts": 1797138132.2078514,
+   "t": [
+    "13",
+    "after",
+    "flower",
+    "more",
+    "only",
+    "power",
+    "there",
+    "this",
+    "two"
+   ]
+  },
+  {
+   "ts": 1797138153.5918667,
+   "t": [
+    "3",
+    "bfdia",
+    "huss"
    ]
   }
  ],

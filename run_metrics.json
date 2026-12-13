@@ -1,14 +1,5 @@
 [
   {
-    "ts": "2026-12-12 23:15 UTC",
-    "mode": "rss",
-    "sent_videos": 0,
-    "sent_news": 0,
-    "errors": {},
-    "yields": {},
-    "auto_scouts": {}
-  },
-  {
     "ts": "2026-12-12 23:30 UTC",
     "mode": "rss",
     "sent_videos": 0,
@@ -298,5 +289,49 @@
     "errors": {},
     "yields": {},
     "auto_scouts": {}
+  },
+  {
+    "ts": "2026-12-13 05:02 UTC",
+    "mode": "search",
+    "sent_videos": 4,
+    "sent_news": 0,
+    "errors": {
+      "yt_search_429": 1,
+      "yt_popular_429": 1
+    },
+    "yields": {
+      "tg_vids": 0,
+      "tg_posts": 0,
+      "yt_community": 0,
+      "discord": 0,
+      "auto_scouts": 9
+    },
+    "auto_scouts": {
+      "yt_html_search": {
+        "videos": 9,
+        "news": 0,
+        "error": ""
+      },
+      "playlist_rss": {
+        "videos": 0,
+        "news": 0,
+        "error": ""
+      },
+      "mastodon_tags": {
+        "videos": 0,
+        "news": 0,
+        "error": ""
+      },
+      "fandom_wiki": {
+        "videos": 0,
+        "news": 0,
+        "error": ""
+      },
+      "itch_rss": {
+        "videos": 0,
+        "news": 0,
+        "error": ""
+      }
+    }
   }
 ]
