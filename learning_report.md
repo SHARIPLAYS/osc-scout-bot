@@ -65,20 +65,18 @@ specialty, juice, speed, character, sauce, apple, geff, cliff, cross, wttfos, ju
 
 ## Долгосрочная память (подтверждённые факты, тупики и активные гипотезы)
 
-Важные уроки и статус источников:
-- yt_html_search (ytInitialData с sp=CAISAhAB / EgQIAhAB / EgQIAxAB) — главный бесплатный источник свежих видео (0 квоты, стабильно 12 в проде и 45-55 в тесте).
-- yt_hashtags (/hashtag/...) — стабильный доп. источник инди-видео (3-4 видео в тесте, 0 ошибок).
-- fandom_wiki (MediaWiki API recentchanges + prop=extracts|pageimages на BFDI Wiki и II Wiki) — стабильно приносит 2-3 новости, в Цикле 4 добавлено обогащение экстрактом и обложкой. Домен objectshows.fandom.com отдаёт 404 (исключён).
-- public.api.bsky.social (Bluesky) стабильно падает с SSLError в GitHub Actions (удалён в Цикле 4).
-- pullpush_reddit отстаёт по индексации на дни и давал 0 находок (удалён); прямой Reddit даёт 403; публичные Nitter-зеркала ненадёжны.
-- mastodon (mastodon.social tag objectshow, bfdi) работает без ошибок, но пока даёт 0 находок — кандидат на замену или доработку после оценки Цикла 4.
-
-Цикл 4 (2026-12-13 17:05 UTC -> наблюдение в 20:00+ UTC):
-- Внедрено в auto_scouts.py: удаление bluesky, батч-обогащение fandom_wiki через prop=extracts|pageimages, расширение yt_html_search (CAISAhAB для BFDI/TPOT/II и дефисные RU-запросы) и yt_hashtags (animaticbattle, обжектшоу).
-- Живой тест пройден (58 видео, 2 новости, 0 ошибок). Боевых запусков режима search после 17:05 UTC ещё не было.
-- Активная гипотеза (observe_only): дождаться боевой телеметрии режима search для оценки проходимости обогащённых вики-новостей через Gemini, расхода 22-секундного бюджета и подтверждения отсутствия SSLError, после чего решить судьбу mastodon и протестировать новые источники (РУОШ-вики / Itch.io / Newgrounds).
+### Уроки и статус источников
+- **Стабильно работает:** `yt_html_search` (0 квоты, главный источник 9-15 видео в проде и ~55 в тесте), `yt_hashtags` (0-3 видео), `fandom_wiki` (`battlefordreamisland.fandom.com` и `inanimateinsanity.fandom.com` с батч-запросом `extracts|pageimages`, 0-3 новости), `playlist_rss` (0 ошибок).
+- **Отключено / не работает в GitHub Actions:** Reddit (403), PullPush (сильное отставание индексации), публичные Nitter-зеркала, `objectshows.fandom.com` (404), `public.api.bsky.social` (стабильный `SSLError` на GitHub Actions), `mastodon.social` (0 находок по тегам OSC во всех тестах и проде — удалён).
+- **Текущий эксперимент (Цикл 5, `rewrite_scouts`):** Внедрены `requests.Session()` для ускорения YouTube/Fandom-запросов, кап 12с для `yt_html_search` чтобы не голодали `fandom_wiki` и `playlist_rss`, поддержка `compactVideoRenderer`, дефисный запрос `обджект-шоу` и `CAISAhAB` для популярных инди-шоу; вместо `mastodon` подключён тестовый RSS-скаут `itch_io` (фан-игры OSC/BFDI) с fail-fast при 403/429. Наблюдать в ближайших search-запусках за скоростью, статусом `itch_io` и стабильностью `yt_hashtags`.
 
 ## Журнал экспериментов
+
+### 2026-12-13 23:04 UTC - `rewrite_scouts`
+- **Диагноз:** По телеметрии запусков 21:33 UTC и 23:02 UTC (режим search) связка yt_html_search + fandom_wiki работает стабильно без расхода квоты YouTube API (auto_scouts дал 15 кандидатов в 21:33 UTC и 9 в 23:02 UTC), однако выявились три проблемы: 1) mastodon стабильно даёт 0 видео и 0 новостей во всех продовых запусках и тестах, впустую расходуя время; 2) yt_html_search и yt_hashtags создают 22+ отдельных TCP/TLS-соединения к youtube.com последовательно без keep-alive, рискуя исчерпать 22-секундный бюджет до запуска fandom_wiki, а #inanimateinsanity дал единичный сбой no_ytInitialData; 3) в РУОШ-поиске отсутствует дефисный вариант 'обджект-шоу' и не задействованы дополнительные инди-запросы с сортировкой по дате.
+- **Рассуждения:** 1) Заменить нулевой по отдаче скаут mastodon на проверку открытых RSS-лент фан-игр по ОШ на Itch.io (tag-object-show.xml, tag-bfdi.xml) с fail-fast при 403/429 и разбором pubDate через email.utils.parsedate_to_datetime. 2) Внедрить requests.Session() для переиспользования TLS-соединений в yt_html_search, yt_hashtags и fandom_wiki, что сократит задержку на серии запросов к youtube.com и fandom.com. 3) Изменить порядок запуска в run_auto_scouts и ограничить бюджет yt_html_search (12с), чтобы playlist_rss и fandom_wiki никогда не голодали по бюджету; сократить список хештегов до 9 наиболее результативных. 4) Добавить в yt_html_search запрос с 'обджект-шоу' и CAISAhAB для инди-хитов (Animatic Battle, It's Time For The, Bean's Show, Love of the S*n), а в _iter_video_renderers — поддержку compactVideoRenderer.
+- **Гипотеза:** Переход на requests.Session(), приоритизация бюджета для fandom_wiki/playlist_rss, расширение РУОШ/инди-запросов и замена бесполезного mastodon на RSS Itch.io ускорят выполнение автоскаутов и увеличат число находок инди-релизов и новостей без расхода квоты YouTube API. Живой тест также сразу покажет, доступен ли Itch.io RSS с IP GitHub Actions.
+- **Итог теста и применения:** ✅ `auto_scouts.py` обновлён и прошёл живой тест: видео=59, новостей=4, статистика={"yt_html_search": {"videos": 56, "news": 0, "error": ""}, "playlist_rss": {"videos": 0, "news": 0, "error": ""}, "fandom_wiki": {"videos": 0, "news": 4, "error": ""}, "itch_io": {"videos": 0, "news": 0, "error": "itch:429"}, "yt_hashtags": {"videos": 3, "news": 0, "error": ""}}
 
 ### 2026-12-13 20:01 UTC - `observe_only`
 - **Диагноз:** Код auto_scouts.py из Цикла 4 был успешно развёрнут в 17:05 UTC (58 видео и 2 новости в живом тесте, 0 ошибок), однако с момента деплоя в run_metrics.json фиксировались только запуски режима rss (с 17:16 по 20:00 UTC), в которых auto_scouts не вызывается. Боевая телеметрия по работе обновлённых скаутов в режиме search ещё не накоплена.
