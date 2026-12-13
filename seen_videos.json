@@ -288,7 +288,29 @@
     "YHBag95zs2o",
     "k-mWW1sFUiY",
     "7XwgSu0SPSQ",
-    "--3br1wWx1U"
+    "--3br1wWx1U",
+    "Z5TeyeIVYbM",
+    "9wiSTE2JkWo",
+    "LZAQrU1CcGg",
+    "axuabBF84lI",
+    "fK1IR73G8YU",
+    "E-t4qT4kP90",
+    "Kgvkgz2CFV4",
+    "lCvvdxhCbCU",
+    "IS4gfv_o5AY",
+    "-IHqhc7UxdI",
+    "9jpiPq9Tv1o",
+    "HpTm6TQV8-4",
+    "gWl4C1DywTw",
+    "aNJYyldjgjI",
+    "BYrJV2I4bwU",
+    "d0RK7QRjers",
+    "p31-0CQtxck",
+    "yygT2LjxXhA",
+    "TRwMqCtJ6nw",
+    "buOFfCqi3Ag",
+    "Awab8wv8pQo",
+    "QriZceOkUss"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -376,7 +398,12 @@
     "tg:gl1tchwtfuck/2330",
     "tg:kniverv1914/2359",
     "tg:lapissomg/886",
-    "wiki:BFDI Wiki:3899811"
+    "wiki:BFDI Wiki:3899811",
+    "tg:twiksixi/1570",
+    "tg:FildisAnimationsTG/8813",
+    "tg:theoryfedya/673",
+    "tg:archilandu/13692",
+    "tg:soshechko/2725"
   ],
   "premieres": {},
   "playlists": {
@@ -387,7 +414,7 @@
       "count": 513
     }
   },
-  "search_batch": 2,
+  "search_batch": 0,
   "last_audit_ts": 1797105686,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -500,6 +527,21 @@
     ],
     "Perec8642": [
       "oscrisesmod"
+    ],
+    "tupaius": [
+      "archilandu"
+    ],
+    "ItsIvan7": [
+      "sveenYT"
+    ],
+    "TFaoru": [
+      "TFaoruChannel"
+    ],
+    "bztjcf": [
+      "osfdlv"
+    ],
+    "highlightsteamm": [
+      "osfdlv"
     ]
   },
   "tg_candidates_notified": [
@@ -507,6 +549,6 @@
     "osfdlv",
     "oscrisesmod"
   ],
-  "popular_idx": 2,
+  "popular_idx": 4,
   "tg_update_offset": 244768726
 }

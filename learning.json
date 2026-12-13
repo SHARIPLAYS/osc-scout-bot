@@ -670,6 +670,66 @@
    "cat": "эпизод",
    "t": "Б.О.Б 3Б | Эверест кор | обджект шоу",
    "ch": "мастар працассар"
+  },
+  {
+   "id": "axuabBF84lI",
+   "cid": "UCWyOCnn8TwJipOjZJVcJlxQ",
+   "ts": 1797170526.7510262,
+   "src": "search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "it's time for the (3:00) no to oh my time!!!",
+   "ch": "the luster stalker"
+  },
+  {
+   "id": "fK1IR73G8YU",
+   "cid": "UCWyOCnn8TwJipOjZJVcJlxQ",
+   "ts": 1797170536.4118538,
+   "src": "search",
+   "conf": 95,
+   "cat": "эпизод",
+   "t": "it's time for the (4:00) wow cool",
+   "ch": "the luster stalker"
+  },
+  {
+   "id": "E-t4qT4kP90",
+   "cid": "UCWyOCnn8TwJipOjZJVcJlxQ",
+   "ts": 1797170545.7853103,
+   "src": "search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "it's time for the (2:00) games play",
+   "ch": "the luster stalker"
+  },
+  {
+   "id": "Kgvkgz2CFV4",
+   "cid": "UCWyOCnn8TwJipOjZJVcJlxQ",
+   "ts": 1797170555.0316632,
+   "src": "search",
+   "conf": 95,
+   "cat": "эпизод",
+   "t": "it's time for the (1:00) who's Jason?",
+   "ch": "the luster stalker"
+  },
+  {
+   "id": "HpTm6TQV8-4",
+   "cid": "UCrPlWfbZyj4mLoaqCkuEs-g",
+   "ts": 1797170574.0610452,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "OBJECT BATTLE 5: finally bro, your so lazy this show insnt that hard to make",
+   "ch": "NOVASPECTRAL ^_^"
+  },
+  {
+   "id": "buOFfCqi3Ag",
+   "cid": "UCy45olYwurEXOGNWCC5H4ng",
+   "ts": 1797170599.0402126,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "ГЕННАДИЙ. Серия 1 - Компуктер (Отмененный сериал)",
+   "ch": "Амамчес"
   }
  ],
  "sources": {
@@ -2128,12 +2188,12 @@
   "tg:archilandu": {
    "kind": "tg",
    "name": "🎩 АРЧИ-ЛЕНД 🎩 (@archilandu)",
-   "seen": 1.0,
+   "seen": 1.9980686409024369,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797159759.2852361,
+   "ts": 1797170603.136499,
    "first": 1797159759.2852361
   },
   "tg:bubulhabdudubeepboop": {
@@ -2179,6 +2239,171 @@
    "rejected": 0.0,
    "ts": 1797159759.285303,
    "first": 1797159759.2852714
+  },
+  "yt:UCLpm040rHymD2-wkCBgFX5Q": {
+   "kind": "yt",
+   "name": "DeRZek - MineToday",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797170511.3713307,
+   "first": 1797170511.3713307
+  },
+  "yt:UCJ5nZiZeD02YBcSrVznJChg": {
+   "kind": "yt",
+   "name": "blue Knight daylight",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797170514.9049318,
+   "first": 1797170514.9049318
+  },
+  "yt:UC3HQfNhTSUyl0OEO4ZApHQQ": {
+   "kind": "yt",
+   "name": "PitchiboisuAnimaticbattlefan",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797170518.409442,
+   "first": 1797170518.409442
+  },
+  "yt:UCWyOCnn8TwJipOjZJVcJlxQ": {
+   "kind": "yt",
+   "name": "the luster stalker",
+   "seen": 3.999989990246779,
+   "picked": 3.999989990246779,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797170555.0316372,
+   "first": 1797170526.7510035
+  },
+  "yt:UCkTlT08O1-yoEglbgb3x0Lg": {
+   "kind": "yt",
+   "name": "Islanders Daily",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797170559.028747,
+   "first": 1797170559.028747
+  },
+  "yt:UCuJwVTswcUMB6ySjJsEoNPw": {
+   "kind": "yt",
+   "name": "Твикси Микси",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797170561.9550335,
+   "first": 1797170561.9550335
+  },
+  "yt:UC9nG7lF_O8iqVhDJW3d5LSg": {
+   "kind": "yt",
+   "name": "13 Карт",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797170565.7532985,
+   "first": 1797170565.7532985
+  },
+  "yt:UCrPlWfbZyj4mLoaqCkuEs-g": {
+   "kind": "yt",
+   "name": "NOVASPECTRAL ^_^",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797170574.061023,
+   "first": 1797170574.061023
+  },
+  "yt:UCtqLKSdgMoQ92APoAq4neiw": {
+   "kind": "yt",
+   "name": "LuisTheNS5",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797170578.1613576,
+   "first": 1797170578.1613576
+  },
+  "yt:UCjhHx3z95kW8-oH5dNRSvCg": {
+   "kind": "yt",
+   "name": "XpeHLandia",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797170581.6577377,
+   "first": 1797170581.6577377
+  },
+  "yt:UCnzBgh9sPklvj1lFO4IB-RA": {
+   "kind": "yt",
+   "name": "ЛераРолл",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797170584.2200181,
+   "first": 1797170584.2200181
+  },
+  "yt:UCuqCJFXwune3eLkd2jgRjDA": {
+   "kind": "yt",
+   "name": "тикток подборки по разным фд",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797170590.877474,
+   "first": 1797170590.877474
+  },
+  "yt:UCy45olYwurEXOGNWCC5H4ng": {
+   "kind": "yt",
+   "name": "Амамчес",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797170599.0401971,
+   "first": 1797170599.0401971
+  },
+  "tg:theoryfedya": {
+   "kind": "tg",
+   "name": "theoryfedya (@theoryfedya)",
+   "seen": 0.9999999999876311,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797170603.136531,
+   "first": 1797170603.1364617
+  },
+  "tg:soshechko": {
+   "kind": "tg",
+   "name": "Сошечк channel 🫐 (@soshechko)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797170603.1365216,
+   "first": 1797170603.1365216
   }
  },
  "channel_cache": {},
@@ -3000,6 +3225,89 @@
     "выход",
     "новой",
     "серии"
+   ]
+  },
+  {
+   "ts": 1797170526.7510576,
+   "t": [
+    "00",
+    "3",
+    "for",
+    "the",
+    "time"
+   ]
+  },
+  {
+   "ts": 1797170536.4118817,
+   "t": [
+    "00",
+    "4",
+    "cool",
+    "for",
+    "the",
+    "time",
+    "wow"
+   ]
+  },
+  {
+   "ts": 1797170545.7853355,
+   "t": [
+    "00",
+    "2",
+    "for",
+    "games",
+    "play",
+    "the",
+    "time"
+   ]
+  },
+  {
+   "ts": 1797170555.0316894,
+   "t": [
+    "00",
+    "1",
+    "for",
+    "jason",
+    "the",
+    "time",
+    "who"
+   ]
+  },
+  {
+   "ts": 1797170574.061076,
+   "t": [
+    "5",
+    "battle",
+    "bro",
+    "finally",
+    "hard",
+    "insnt",
+    "lazy",
+    "make",
+    "object",
+    "show",
+    "that",
+    "this",
+    "your"
+   ]
+  },
+  {
+   "ts": 1797170599.0402398,
+   "t": [
+    "1",
+    "геннадий",
+    "компуктер",
+    "отмененный",
+    "сериал",
+    "серия"
+   ]
+  },
+  {
+   "ts": 1797170602.536313,
+   "t": [
+    "зином",
+    "инмт",
+    "скандал"
    ]
   }
  ],
