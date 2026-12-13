@@ -23,7 +23,7 @@ YOUTUBE_URL_RE = re.compile(
     r"https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?[^\s\"'<>]*v=|live/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})"
 )
 AGE_RE = re.compile(
-    r"(\d+)\s+(second|minute|hour|day|week|month|year|секунд|минут|час|дн|ден)",
+    r"(\d+)\s*(mo|months?|weeks?|years?|days?|hours?|minutes?|seconds?|мес|нед|год|лет|дн(?:я|ей)?|день|час(?:а|ов)?|минут[уы]?|секунд[уы]?|[smhdwy]|ч|м|д|с)(?=\b|\s|\.|,|$)",
     re.IGNORECASE,
 )
 MAX_AGE_HOURS = 48
@@ -80,19 +80,19 @@ def _parse_relative_published(pub_text: str, now_utc: datetime) -> str | None:
         return None
     val = int(m.group(1))
     unit = m.group(2).lower()
-    if unit.startswith(("week", "month", "year")):
+    if unit in ("w", "mo", "y") or unit.startswith(("week", "month", "year", "нед", "мес", "год", "лет")):
         return None
-    if unit.startswith(("day", "дн", "ден")):
+    if unit in ("d", "д") or unit.startswith(("day", "дн", "ден")):
         if val > 2:
             return None
         delta = timedelta(days=val)
-    elif unit.startswith(("hour", "час")):
+    elif unit in ("h", "ч") or unit.startswith(("hour", "час")):
         if val > MAX_AGE_HOURS:
             return None
         delta = timedelta(hours=val)
-    elif unit.startswith(("minute", "минут")):
+    elif unit in ("m", "м") or unit.startswith(("minute", "минут")):
         delta = timedelta(minutes=val)
-    elif unit.startswith(("second", "секунд")):
+    elif unit in ("s", "с") or unit.startswith(("second", "секунд")):
         delta = timedelta(seconds=val)
     else:
         return None
@@ -110,12 +110,11 @@ def _runs_text(node: dict | None) -> str:
 
 def _scout_yt_html_search(seen_videos: set[str]) -> tuple[list[dict], str]:
     """Бесплатный поиск YouTube через ytInitialData с фильтрами Today/Week + Video (0 квоты)."""
-    # EgQIAhAB = Upload date: Today + Type: Video
-    # EgQIAxAB = Upload date: This week + Type: Video
     queries = [
         ("en", "object show", "EgQIAhAB"),
-        ("en", "object show episode OR trailer", "EgQIAxAB"),
-        ("en", "BFDI OR \"Inanimate Insanity\" episode", "EgQIAxAB"),
+        ("en", "object show episode OR trailer OR teaser", "EgQIAxAB"),
+        ("en", "BFDI OR BFDIA OR TPOT OR \"Inanimate Insanity\"", "EgQIAxAB"),
+        ("en", "\"Animatic Battle\" OR \"It's Time For The\" OR \"Object Cringe\"", "EgQIAxAB"),
         ("ru", "обжект шоу", "EgQIAxAB"),
         ("ru", "руош OR ИНМТ OR КФМОТ", "EgQIAxAB"),
     ]
@@ -158,11 +157,10 @@ def _scout_yt_html_search(seen_videos: set[str]) -> tuple[list[dict], str]:
                 skipped_seen += 1
                 continue
 
-            web_type = (
-                ((vr.get("navigationEndpoint") or {}).get("commandMetadata") or {})
-                .get("webCommandMetadata") or {}
-            ).get("webPageType", "")
-            if web_type == "WEB_PAGE_TYPE_SHORTS":
+            web_meta = ((vr.get("navigationEndpoint") or {}).get("commandMetadata") or {}).get("webCommandMetadata") or {}
+            web_type = web_meta.get("webPageType", "")
+            web_url = str(web_meta.get("url", ""))
+            if web_type == "WEB_PAGE_TYPE_SHORTS" or "/shorts/" in web_url:
                 skipped_shorts += 1
                 continue
 
@@ -279,7 +277,7 @@ def _scout_playlist_rss(channels_cfg: dict, seen_videos: set[str]) -> tuple[list
 def _scout_mastodon_tags(seen_videos: set[str], seen_news: set[str]) -> tuple[list[dict], list[dict], str]:
     """Публичная лента тегов Mastodon (без авторизации и квот)."""
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
-    tags = [("en", "objectshow"), ("en", "bfdi"), ("en", "inanimateinsanity")]
+    tags = [("en", "objectshow"), ("en", "bfdi"), ("en", "inanimateinsanity"), ("en", "tpot")]
     videos: dict[str, dict] = {}
     news: list[dict] = []
     seen_local: set[str] = set()
@@ -496,55 +494,6 @@ def _scout_itch_rss(seen_news: set[str]) -> tuple[list[dict], str]:
     return news[:5], ", ".join(errors[:5])
 
 
-def _scout_newgrounds(seen_news: set[str]) -> tuple[list[dict], str]:
-    """Мониторинг новых анимаций по тегу object-show на Newgrounds."""
-    url = "https://www.newgrounds.com/movies/browse/tag/object-show"
-    news: list[dict] = []
-    try:
-        resp = requests.get(
-            url,
-            params={"sort": "date"},
-            headers=BROWSER_HEADERS,
-            timeout=7,
-        )
-        if not resp.ok:
-            return [], f"ng:{resp.status_code}"
-    except Exception as exc:
-        return [], f"ng:{type(exc).__name__}"
-
-    soup = BeautifulSoup(resp.text, "html.parser")
-    seen_local: set[str] = set()
-    for a in soup.select("a[href*='/portal/view/']"):
-        href = (a.get("href") or "").strip()
-        if not href:
-            continue
-        if href.startswith("/"):
-            href = f"https://www.newgrounds.com{href}"
-        m = re.search(r"/portal/view/(\d+)", href)
-        if not m:
-            continue
-        nid = f"ng:{m.group(1)}"
-        if nid in seen_news or nid in seen_local:
-            continue
-        title = (a.get("title") or a.get_text(" ", strip=True) or "").strip()
-        if len(title) < 3:
-            continue
-        seen_local.add(nid)
-        news.append(
-            {
-                "id": nid,
-                "source_name": "Newgrounds (object-show)",
-                "text": f"Новая анимация на Newgrounds (тег object-show): {html.unescape(title)}"[:1200],
-                "image": "",
-                "url": href,
-                "region_hint": "en",
-            }
-        )
-        if len(news) >= 5:
-            break
-    return news, ""
-
-
 def run_auto_scouts(
     channels_cfg: dict, seen_videos: set[str], seen_news: set[str]
 ) -> tuple[list[dict], list[dict], dict]:
@@ -591,12 +540,5 @@ def run_auto_scouts(
         stats["itch_rss"] = {"videos": 0, "news": len(itch_news), "error": itch_err}
     except Exception as exc:
         stats["itch_rss"] = {"videos": 0, "news": 0, "error": str(exc)[:120]}
-
-    try:
-        ng_news, ng_err = _scout_newgrounds(seen_news)
-        all_news.extend(ng_news)
-        stats["newgrounds"] = {"videos": 0, "news": len(ng_news), "error": ng_err}
-    except Exception as exc:
-        stats["newgrounds"] = {"videos": 0, "news": 0, "error": str(exc)[:120]}
 
     return list(all_videos.values()), all_news[:15], stats
