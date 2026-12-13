@@ -328,7 +328,8 @@
     "WngGbSE1Xuo",
     "zeL_z_T-1bA",
     "Hfp41doRHus",
-    "MQE12Hmd3ms"
+    "MQE12Hmd3ms",
+    "A89DVUHs7Zc"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -429,15 +430,7 @@
     "tg:yoylecity/15513",
     "ytpost:UgkxV2ePKnHSCOejdh2jSkXNCsCG1qYok_GE"
   ],
-  "premieres": {
-    "A89DVUHs7Zc": {
-      "scheduled": "2026-12-13T17:00:00Z",
-      "title": "Canada's Show Episode 1: Sorry, Not Sorry",
-      "channel": "Shape Showdown",
-      "region_hint": "en",
-      "source": "rss"
-    }
-  },
+  "premieres": {},
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
       "count": 1622

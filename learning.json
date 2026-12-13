@@ -810,6 +810,16 @@
    "cat": "эпизод",
    "t": "Б.З.Ф. 2 серия|анимация Flipaclip|обджект шоу",
    "ch": "omg 2027"
+  },
+  {
+   "id": "A89DVUHs7Zc",
+   "cid": "UCR4dtN_m5gYDd2IDJxsABUg",
+   "ts": 1797182162.6783783,
+   "src": "rss",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "Canada's Show Episode 1: Sorry, Not Sorry",
+   "ch": "Shape Showdown"
   }
  ],
  "sources": {
@@ -1762,12 +1772,12 @@
   "yt:UCR4dtN_m5gYDd2IDJxsABUg": {
    "kind": "yt",
    "name": "Shape Showdown",
-   "seen": 1.9865997758040153,
-   "picked": 1.9865997758040153,
+   "seen": 2.9863035461508334,
+   "picked": 2.9863035461508334,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797181326.2065065,
+   "ts": 1797182162.6783464,
    "first": 1797105653.5360928
   },
   "tg:tokenaiiii": {
@@ -3656,6 +3666,17 @@
     "видео",
     "выход",
     "нового"
+   ]
+  },
+  {
+   "ts": 1797182162.6784108,
+   "t": [
+    "1",
+    "canada",
+    "episode",
+    "not",
+    "show",
+    "sorry"
    ]
   }
  ],

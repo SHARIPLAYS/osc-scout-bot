@@ -1,14 +1,5 @@
 [
   {
-    "ts": "2026-12-13 11:15 UTC",
-    "mode": "rss",
-    "sent_videos": 0,
-    "sent_news": 0,
-    "errors": {},
-    "yields": {},
-    "auto_scouts": {}
-  },
-  {
     "ts": "2026-12-13 11:30 UTC",
     "mode": "rss",
     "sent_videos": 0,
@@ -297,5 +288,14 @@
         "error": ""
       }
     }
+  },
+  {
+    "ts": "2026-12-13 17:16 UTC",
+    "mode": "rss",
+    "sent_videos": 0,
+    "sent_news": 0,
+    "errors": {},
+    "yields": {},
+    "auto_scouts": {}
   }
 ]
