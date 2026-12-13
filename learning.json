@@ -580,6 +580,16 @@
    "cat": "эпизод",
    "t": "The most epic epic object show ep3: false friends.",
    "ch": "PokeDrew"
+  },
+  {
+   "id": "qzzDdRjtd-A",
+   "cid": "UCkoYu6m94IwY8MrH41tiPUw",
+   "ts": 1797136270.9394412,
+   "src": "rss",
+   "conf": 90,
+   "cat": "новость",
+   "t": "AVISO IMPORTANTE",
+   "ch": "LUKE STUDIO"
   }
  ],
  "sources": {
@@ -1836,6 +1846,17 @@
    "rejected": 0.0,
    "ts": 1797135946.6007986,
    "first": 1797135946.6007986
+  },
+  "yt:UCkoYu6m94IwY8MrH41tiPUw": {
+   "kind": "yt",
+   "name": "LUKE STUDIO",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797136270.9394221,
+   "first": 1797136270.9394221
   }
  },
  "channel_cache": {},
@@ -2548,6 +2569,13 @@
     "insanity",
     "вышла",
     "серия"
+   ]
+  },
+  {
+   "ts": 1797136270.9394627,
+   "t": [
+    "aviso",
+    "importante"
    ]
   }
  ],
