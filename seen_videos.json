@@ -294,7 +294,11 @@
     "ytpost:UgkxbqAVZ0i28zm_Y5fyxf93WDYudy9dwSVE",
     "discord:1581417157584228595",
     "tg:telezhka_mafeyka/487",
-    "tg:telezhka_mafeyka/486"
+    "tg:telezhka_mafeyka/486",
+    "tg:evgeshichpillow/24099",
+    "ytpost:UgkxeVE9oNe4OEGA7qjhSF0I5nqNURL9RM1t",
+    "wiki:BFDI Wiki:3899321",
+    "wiki:BFDI Wiki:3898929"
   ],
   "premieres": {},
   "playlists": {
@@ -305,7 +309,7 @@
       "count": 513
     }
   },
-  "search_batch": 1,
+  "search_batch": 2,
   "last_audit_ts": 1797105686,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -416,6 +420,6 @@
     "osfdlv",
     "oscrisesmod"
   ],
-  "popular_idx": 0,
+  "popular_idx": 2,
   "tg_update_offset": 244768726
 }

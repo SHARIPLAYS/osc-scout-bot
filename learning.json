@@ -1352,12 +1352,12 @@
   "tg:evgeshichpillow": {
    "kind": "tg",
    "name": "evgeshichpillow :D (@evgeshichpillow)",
-   "seen": 1.0,
+   "seen": 1.992703931877894,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797086202.0706882,
+   "ts": 1797127277.1900475,
    "first": 1797086202.0706882
   },
   "tg:verycoolchannel368": {
@@ -1546,6 +1546,28 @@
    "rejected": 0.0,
    "ts": 1797126349.1196222,
    "first": 1797126349.1196222
+  },
+  "n:jacknjellify": {
+   "kind": "n",
+   "name": "jacknjellify",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797127282.285299,
+   "first": 1797127282.285299
+  },
+  "n:bfdi wiki": {
+   "kind": "n",
+   "name": "BFDI Wiki",
+   "seen": 1.9999996371392657,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797127286.7860272,
+   "first": 1797127284.750669
   }
  },
  "channel_cache": {},
@@ -2156,6 +2178,16 @@
     "s4e9",
     "the",
     "vacation"
+   ]
+  },
+  {
+   "ts": 1797127282.2852793,
+   "t": [
+    "jacknjellify",
+    "анонс",
+    "игрушки",
+    "новой",
+    "плюшевой"
    ]
   }
  ],
