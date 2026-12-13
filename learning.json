@@ -890,6 +890,26 @@
    "cat": "эпизод",
    "t": "TDOS: Breakdown 6 - “Jellyous!”",
    "ch": "FusionAnimations"
+  },
+  {
+   "id": "KuEq3XKUMwM",
+   "cid": "UCfgH_bgwZEZg8_Ed5YCxSZQ",
+   "ts": 1797202920.9057515,
+   "src": "search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "Object show 2: the get to the finish line",
+   "ch": "French toast yt"
+  },
+  {
+   "id": "f55N9i2AeB8",
+   "cid": "UCVrnFsAfLHJdTKJ0HC-BG2Q",
+   "ts": 1797202930.1701152,
+   "src": "search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "YABOTC 18 - \"ONLY 1 CAN WIN IT ALL\" | BOTC S5 E18",
+   "ch": "Ezyl?"
   }
  ],
  "sources": {
@@ -1655,12 +1675,12 @@
   "yt:UCa7ljCBdKT29hJH2I-iMaWQ": {
    "kind": "yt",
    "name": "Leafy_OSC",
-   "seen": 1.0,
-   "picked": 1.0,
+   "seen": 1.9780308494516121,
+   "picked": 0.9780308494516121,
    "hits": 0.0,
    "judged": 0.0,
-   "rejected": 0.0,
-   "ts": 1797078349.926904,
+   "rejected": 1.0,
+   "ts": 1797202953.0287833,
    "first": 1797078349.926904
   },
   "yt:UCB0qw5mvGTLKB6iNBpnMDrw": {
@@ -2381,12 +2401,12 @@
   "tg:gl1tchwtfuck": {
    "kind": "tg",
    "name": "🎄наркоцентр❄️ (@gl1tchwtfuck)",
-   "seen": 0.9999999999929442,
-   "picked": 1.0,
-   "hits": 1.0,
+   "seen": 1.9923266857999578,
+   "picked": 0.9923266858069594,
+   "hits": 0.9923266858069594,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797159759.285298,
+   "ts": 1797202966.4101121,
    "first": 1797159759.2852585
   },
   "tg:lapissomg": {
@@ -2425,12 +2445,12 @@
   "yt:UC3HQfNhTSUyl0OEO4ZApHQQ": {
    "kind": "yt",
    "name": "PitchiboisuAnimaticbattlefan",
-   "seen": 1.0,
+   "seen": 1.9942377480291138,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
-   "rejected": 1.0,
-   "ts": 1797170518.409442,
+   "rejected": 1.9942377480291138,
+   "ts": 1797202933.5054367,
    "first": 1797170518.409442
   },
   "yt:UCWyOCnn8TwJipOjZJVcJlxQ": {
@@ -2810,12 +2830,12 @@
   "tg:yeah_this_shitposts": {
    "kind": "tg",
    "name": "YEAH_THIS_SHITPOSTS (@YEAH_THIS_SHITPOSTS)",
-   "seen": 1.0,
-   "picked": 0.0,
+   "seen": 1.9990409327626812,
+   "picked": 1.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797197584.2304852,
+   "ts": 1797202966.4101286,
    "first": 1797197584.2304852
   },
   "tg:just_elm1ra": {
@@ -2839,6 +2859,83 @@
    "rejected": 0.0,
    "ts": 1797197600.311952,
    "first": 1797197587.7004251
+  },
+  "yt:UCfgH_bgwZEZg8_Ed5YCxSZQ": {
+   "kind": "yt",
+   "name": "French toast yt",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797202920.9057283,
+   "first": 1797202920.9057283
+  },
+  "yt:UCVrnFsAfLHJdTKJ0HC-BG2Q": {
+   "kind": "yt",
+   "name": "Ezyl?",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797202930.1700964,
+   "first": 1797202930.1700964
+  },
+  "yt:UCdQbs1cMseQPy1KHT5D6AUw": {
+   "kind": "yt",
+   "name": "He Restores the Ruins",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797202936.2482514,
+   "first": 1797202936.2482514
+  },
+  "yt:UCoYNBrwgW55miXnTukNY5bQ": {
+   "kind": "yt",
+   "name": "TheEdgiestTaco",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797202939.3075867,
+   "first": 1797202939.3075867
+  },
+  "yt:UCs7Q_bZHelDSS3GQS9c_j_g": {
+   "kind": "yt",
+   "name": "☆!!!ɪɴᴠᴇʀᴛʏ!!!☆",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797202955.6788604,
+   "first": 1797202955.6788604
+  },
+  "yt:UC6Jq1m9PEEjCbH62vww12Lg": {
+   "kind": "yt",
+   "name": "Emily Cruz",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797202958.957605,
+   "first": 1797202958.957605
+  },
+  "tg:renzi_mix": {
+   "kind": "tg",
+   "name": "renzi_mix (@renzi_mix)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797202966.4101222,
+   "first": 1797202966.4101222
   }
  },
  "channel_cache": {},
@@ -3984,6 +4081,41 @@
     "breakdown",
     "jellyous",
     "tdos"
+   ]
+  },
+  {
+   "ts": 1797202920.9057815,
+   "t": [
+    "2",
+    "finish",
+    "get",
+    "line",
+    "object",
+    "show",
+    "the"
+   ]
+  },
+  {
+   "ts": 1797202930.1701455,
+   "t": [
+    "1",
+    "18",
+    "all",
+    "botc",
+    "can",
+    "e18",
+    "only",
+    "win",
+    "yabotc"
+   ]
+  },
+  {
+   "ts": 1797202965.8095875,
+   "t": [
+    "4",
+    "альбом",
+    "летию",
+    "трибьют"
    ]
   }
  ],

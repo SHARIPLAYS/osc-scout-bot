@@ -350,7 +350,20 @@
     "_QqG5iRmkG0",
     "-2EM3ByFG6c",
     "s3P4S3WjTlA",
-    "5X60LqsU8OY"
+    "5X60LqsU8OY",
+    "KuEq3XKUMwM",
+    "f55N9i2AeB8",
+    "0qyjNxWGYXg",
+    "06DAPbFxn3k",
+    "sVEz1bmqHdE",
+    "VQyMDJ8HhqM",
+    "Pj8ECtyK-UE",
+    "FKGZGSYoemY",
+    "WLjfsWVXQMk",
+    "SgqJGMGADoc",
+    "oCxwQk0y18c",
+    "3P8hcLCM8jo",
+    "1bDNpcoEaho"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -460,7 +473,10 @@
     "tg:JUST_ELM1RA/636",
     "tg:Fansoffblog/44",
     "wiki:II Wiki:289245",
-    "wiki:II Wiki:289231"
+    "wiki:II Wiki:289231",
+    "tg:YEAH_THIS_SHITPOSTS/4006",
+    "tg:gl1tchwtfuck/2331",
+    "tg:renzi_mix/1225"
   ],
   "premieres": {},
   "playlists": {
@@ -471,7 +487,7 @@
       "count": 513
     }
   },
-  "search_batch": 2,
+  "search_batch": 0,
   "last_audit_ts": 1797197429,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -599,6 +615,9 @@
     ],
     "highlightsteamm": [
       "osfdlv"
+    ],
+    "europestepan": [
+      "YEAH_THIS_SHITPOSTS"
     ]
   },
   "tg_candidates_notified": [
@@ -606,6 +625,6 @@
     "osfdlv",
     "oscrisesmod"
   ],
-  "popular_idx": 2,
+  "popular_idx": 4,
   "tg_update_offset": 244768726
 }
