@@ -510,6 +510,76 @@
    "cat": "эпизод",
    "t": "\"The Most Relaxing Vacation Ever!\" | Inanimate Insanity S4E9",
    "ch": "AnimationEpic"
+  },
+  {
+   "id": "HIUxYQ1nJ9c",
+   "cid": "UCyttD18y7UT11u5SFhNX5zw",
+   "ts": 1797135865.6886902,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "CONCEPT Episode 16: Independence Day",
+   "ch": "quonndog"
+  },
+  {
+   "id": "2P20PeyTF68",
+   "cid": "UCfgrTojLzqav9SuZ45X2z0g",
+   "ts": 1797135874.1850343,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "мини-эпизод",
+   "t": "Space Show Short: This Christmas All Have Seen",
+   "ch": "SpaceShow"
+  },
+  {
+   "id": "4xDCkITaFes",
+   "cid": "UCgRYVIIHOMGFwyQvZMp_LbA",
+   "ts": 1797135885.6917112,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "EZO 1: No To Szukajmy!",
+   "ch": "Furuk"
+  },
+  {
+   "id": "4XOcXA3Cxtk",
+   "cid": "UCaY4CwhkkH40oCpyk8qaPIg",
+   "ts": 1797135894.1659484,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "The Classic Object Show 1: IMGAMING!!!",
+   "ch": "Checkmark"
+  },
+  {
+   "id": "lhXtkbtv1Ig",
+   "cid": "UCPu43Ix4tqD1HvZAAKJw4PA",
+   "ts": 1797135905.1535218,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "Battle for GARRY 4: The words... I've been waiting to hear.",
+   "ch": "IHasAnkles"
+  },
+  {
+   "id": "KWQkjma-8fA",
+   "cid": "UCgL0fp1n1sl3ZpKqBDd5ILQ",
+   "ts": 1797135914.1403239,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "Battle For Powers 23 Highest In The Room!",
+   "ch": "Yourboitayy"
+  },
+  {
+   "id": "NdbKL1TVm1A",
+   "cid": "UCrkptw6MiToJtorbuvBKfHQ",
+   "ts": 1797135922.135477,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "The most epic epic object show ep3: false friends.",
+   "ch": "PokeDrew"
   }
  ],
  "sources": {
@@ -1568,6 +1638,204 @@
    "rejected": 0.0,
    "ts": 1797127286.7860272,
    "first": 1797127284.750669
+  },
+  "yt:UC2omV81i92sAMrB_sCwVt9w": {
+   "kind": "yt",
+   "name": "💛•YellowCoin•💛",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797135857.287101,
+   "first": 1797135857.287101
+  },
+  "yt:UCyttD18y7UT11u5SFhNX5zw": {
+   "kind": "yt",
+   "name": "quonndog",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797135865.6886706,
+   "first": 1797135865.6886706
+  },
+  "yt:UCfgrTojLzqav9SuZ45X2z0g": {
+   "kind": "yt",
+   "name": "SpaceShow",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797135874.1850152,
+   "first": 1797135874.1850152
+  },
+  "yt:UCEhiX8cfslxdEciK0Rj7LuA": {
+   "kind": "yt",
+   "name": "Acon",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797135877.8449268,
+   "first": 1797135877.8449268
+  },
+  "yt:UCgRYVIIHOMGFwyQvZMp_LbA": {
+   "kind": "yt",
+   "name": "Furuk",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797135885.6916938,
+   "first": 1797135885.6916938
+  },
+  "yt:UCaY4CwhkkH40oCpyk8qaPIg": {
+   "kind": "yt",
+   "name": "Checkmark",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797135894.1659296,
+   "first": 1797135894.1659296
+  },
+  "yt:UCk3krQxmW1YMiHUT25otaZQ": {
+   "kind": "yt",
+   "name": "BunnyPlayzBP",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797135897.715945,
+   "first": 1797135897.715945
+  },
+  "yt:UCPu43Ix4tqD1HvZAAKJw4PA": {
+   "kind": "yt",
+   "name": "IHasAnkles",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797135905.153502,
+   "first": 1797135905.153502
+  },
+  "yt:UCgL0fp1n1sl3ZpKqBDd5ILQ": {
+   "kind": "yt",
+   "name": "Yourboitayy",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797135914.140302,
+   "first": 1797135914.140302
+  },
+  "yt:UCrkptw6MiToJtorbuvBKfHQ": {
+   "kind": "yt",
+   "name": "PokeDrew",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797135922.1354597,
+   "first": 1797135922.1354597
+  },
+  "yt:UCIp02vhje4CiOlgs4BT2dtg": {
+   "kind": "yt",
+   "name": "Aryzoun",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797135926.4014466,
+   "first": 1797135926.4014466
+  },
+  "yt:UC44Ud-SttguB2uqqGkfbv-w": {
+   "kind": "yt",
+   "name": "BFDI BLACKHOLE",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797135929.1803007,
+   "first": 1797135929.1803007
+  },
+  "yt:UCCdfudfTapU1A2krV2s6ETA": {
+   "kind": "yt",
+   "name": "That Guy Zynt",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797135932.1426992,
+   "first": 1797135932.1426992
+  },
+  "yt:UCey_mCTMtMzKYkxnG9Bqivw": {
+   "kind": "yt",
+   "name": "James Kelly",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797135935.0827217,
+   "first": 1797135935.0827217
+  },
+  "yt:UCw8h_jH2gB20wcZTJiaQNCA": {
+   "kind": "yt",
+   "name": "Hoops Tonight",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797135938.0358584,
+   "first": 1797135938.0358584
+  },
+  "yt:UCTS4ER-lUSPCTj8JR2saR7g": {
+   "kind": "yt",
+   "name": "Scatterbrained",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797135940.960907,
+   "first": 1797135940.960907
+  },
+  "tg:that228": {
+   "kind": "tg",
+   "name": "Хата Хета (@That228)",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797135941.6100893,
+   "first": 1797135941.6100893
+  },
+  "n:animationepic": {
+   "kind": "n",
+   "name": "AnimationEpic",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797135946.6007986,
+   "first": 1797135946.6007986
   }
  },
  "channel_cache": {},
@@ -2189,6 +2457,98 @@
     "новой",
     "плюшевой"
    ]
+  },
+  {
+   "ts": 1797135865.6887133,
+   "t": [
+    "16",
+    "concept",
+    "day",
+    "episode",
+    "independence"
+   ]
+  },
+  {
+   "ts": 1797135874.1850562,
+   "t": [
+    "all",
+    "christmas",
+    "have",
+    "seen",
+    "short",
+    "show",
+    "space",
+    "this"
+   ]
+  },
+  {
+   "ts": 1797135885.6917326,
+   "t": [
+    "1",
+    "ezo",
+    "szukajmy"
+   ]
+  },
+  {
+   "ts": 1797135894.1659725,
+   "t": [
+    "1",
+    "classic",
+    "imgaming",
+    "object",
+    "show",
+    "the"
+   ]
+  },
+  {
+   "ts": 1797135905.1535473,
+   "t": [
+    "4",
+    "battle",
+    "been",
+    "for",
+    "garry",
+    "hear",
+    "the",
+    "waiting",
+    "words"
+   ]
+  },
+  {
+   "ts": 1797135914.1403475,
+   "t": [
+    "23",
+    "battle",
+    "for",
+    "highest",
+    "powers",
+    "room",
+    "the"
+   ]
+  },
+  {
+   "ts": 1797135922.135499,
+   "t": [
+    "ep3",
+    "epic",
+    "false",
+    "friends",
+    "most",
+    "object",
+    "show",
+    "the"
+   ]
+  },
+  {
+   "ts": 1797135946.6007764,
+   "t": [
+    "4",
+    "9",
+    "inanimate",
+    "insanity",
+    "вышла",
+    "серия"
+   ]
   }
  ],
  "terms": {
@@ -2328,9 +2688,9 @@
   "last_daily": 1797069865.1141458,
   "graph_cursor": 0,
   "adds": {
-   "day": "2026-12-12",
-   "yt": 4,
-   "tg": 2
+   "day": "2026-12-13",
+   "yt": 0,
+   "tg": 0
   }
  },
  "events": [
