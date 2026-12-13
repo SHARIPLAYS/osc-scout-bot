@@ -24,7 +24,13 @@ AGE_RE = re.compile(
     r"(\d+)\s*(mo|months?|weeks?|years?|days?|hours?|minutes?|seconds?|мес|нед|год|лет|дн(?:я|ей)?|день|час(?:а|ов)?|минут[уы]?|секунд[уы]?|[smhdwy]|ч|м|д|с)(?=\b|\s|\.|,|$)",
     re.IGNORECASE,
 )
+BSKY_NEWS_KW_RE = re.compile(
+    r"\b(object\s*show|bfdi|tpot|bfdia|inanimate\s*insanity|animatic\s*battle|episode|pilot|trailer|teaser|premiere|release|out\s+now|обжект\s*шоу|обджект\s*шоу|руош|инмт|кфмот|серия|эпизод|трейлер|тизер|анонс|премьера|вышла|вышел)\b",
+    re.IGNORECASE,
+)
 MAX_AGE_HOURS = 48
+REQUEST_TIMEOUT = 8
+TOTAL_BUDGET_SEC = 22.0
 
 BROWSER_HEADERS = {
     "User-Agent": (
@@ -184,15 +190,15 @@ def _collect_videos_from_yt_data(
         }
 
 
-def _scout_yt_html_search(seen_videos: set[str]) -> tuple[list[dict], str]:
-    """Бесплатный поиск YouTube через ytInitialData с фильтрами Today/Week + Video (0 квоты)."""
+def _scout_yt_html_search(seen_videos: set[str], deadline: float) -> tuple[list[dict], str]:
+    """Бесплатный поиск YouTube через ytInitialData: Today, Upload Date и This Week (0 квоты)."""
     queries = [
+        ("en", "object show", "CAISAhAB"),
         ("en", "object show", "EgQIAhAB"),
         ("en", "object show episode OR pilot OR trailer OR teaser", "EgQIAxAB"),
-        ("en", "\"object show\" \"episode 1\" OR \"episode 2\" OR \"official trailer\"", "EgQIAxAB"),
         ("en", "BFDI OR BFDIA OR TPOT OR \"Inanimate Insanity\"", "EgQIAxAB"),
         ("en", "\"Animatic Battle\" OR \"It's Time For The\" OR \"Object Cringe\"", "EgQIAxAB"),
-        ("ru", "\"обжект шоу\" OR \"обджект шоу\"", "EgQIAxAB"),
+        ("ru", "\"обжект шоу\" OR \"обджект шоу\"", "CAISAhAB"),
         ("ru", "\"обжект шоу\" OR \"обджект шоу\" серия OR трейлер OR тизер", "EgQIAxAB"),
         ("ru", "руош OR ИНМТ OR \"И.Н.М.Т.\" OR КФМОТ", "EgQIAxAB"),
     ]
@@ -202,15 +208,18 @@ def _scout_yt_html_search(seen_videos: set[str]) -> tuple[list[dict], str]:
     counters = {"vrs": 0, "sh": 0, "nopub": 0, "old": 0, "seen": 0, "pubs": []}
 
     for idx, (region, query, sp_code) in enumerate(queries):
+        if time.monotonic() > deadline:
+            errors.append("budget")
+            break
         if idx > 0:
-            time.sleep(0.12)
+            time.sleep(0.08)
         try:
             resp = requests.get(
                 "https://www.youtube.com/results",
                 params={"search_query": query, "sp": sp_code, "hl": "en", "gl": "US"},
                 headers=BROWSER_HEADERS,
                 cookies=YT_COOKIES,
-                timeout=6,
+                timeout=REQUEST_TIMEOUT,
             )
             if not resp.ok:
                 errors.append(f"{region}:{resp.status_code}")
@@ -232,12 +241,15 @@ def _scout_yt_html_search(seen_videos: set[str]) -> tuple[list[dict], str]:
     return list(found.values()), ", ".join(errors[:5])
 
 
-def _scout_yt_hashtags(seen_videos: set[str]) -> tuple[list[dict], str]:
+def _scout_yt_hashtags(seen_videos: set[str], deadline: float) -> tuple[list[dict], str]:
     """Бесплатный сбор свежих видео со страниц хештегов YouTube (0 квоты)."""
     tags = [
         ("en", "objectshow"),
         ("en", "bfdi"),
+        ("en", "inanimateinsanity"),
         ("ru", "руош"),
+        ("ru", "обджектшоу"),
+        ("ru", "инмт"),
     ]
     now_utc = datetime.now(timezone.utc)
     found: dict[str, dict] = {}
@@ -245,8 +257,11 @@ def _scout_yt_hashtags(seen_videos: set[str]) -> tuple[list[dict], str]:
     counters = {"vrs": 0, "sh": 0, "nopub": 0, "old": 0, "seen": 0, "pubs": []}
 
     for idx, (region, tag) in enumerate(tags):
+        if time.monotonic() > deadline:
+            errors.append("budget")
+            break
         if idx > 0:
-            time.sleep(0.1)
+            time.sleep(0.06)
         try:
             url = f"https://www.youtube.com/hashtag/{urllib.parse.quote(tag)}"
             resp = requests.get(
@@ -254,7 +269,7 @@ def _scout_yt_hashtags(seen_videos: set[str]) -> tuple[list[dict], str]:
                 params={"hl": "en", "gl": "US"},
                 headers=BROWSER_HEADERS,
                 cookies=YT_COOKIES,
-                timeout=6,
+                timeout=REQUEST_TIMEOUT,
             )
             if not resp.ok:
                 errors.append(f"#{tag}:{resp.status_code}")
@@ -272,18 +287,21 @@ def _scout_yt_hashtags(seen_videos: set[str]) -> tuple[list[dict], str]:
     return list(found.values()), ", ".join(errors[:5])
 
 
-def _scout_playlist_rss(channels_cfg: dict, seen_videos: set[str]) -> tuple[list[dict], str]:
+def _scout_playlist_rss(channels_cfg: dict, seen_videos: set[str], deadline: float) -> tuple[list[dict], str]:
     """Бесплатный RSS-мониторинг архивных плейлистов (0 единиц квоты YouTube API)."""
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
     found: dict[str, dict] = {}
     errors: list[str] = []
     for pl in channels_cfg.get("playlists", []):
+        if time.monotonic() > deadline:
+            errors.append("budget")
+            break
         pl_id = (pl.get("id") or "").strip()
         if not pl_id:
             continue
         url = f"https://www.youtube.com/feeds/videos.xml?playlist_id={pl_id}"
         try:
-            resp = requests.get(url, timeout=6)
+            resp = requests.get(url, timeout=REQUEST_TIMEOUT)
             if not resp.ok:
                 errors.append(f"{pl_id[:8]}:{resp.status_code}")
                 continue
@@ -324,17 +342,144 @@ def _scout_playlist_rss(channels_cfg: dict, seen_videos: set[str]) -> tuple[list
     return list(found.values()), ", ".join(errors[:5])
 
 
-def _scout_fandom_wiki_rc(seen_news: set[str]) -> tuple[list[dict], str]:
+def _scout_bluesky(seen_videos: set[str], seen_news: set[str], deadline: float) -> tuple[list[dict], list[dict], str]:
+    """Реальновременный поиск по публичному API Bluesky (YouTube-премьеры и новости OSC)."""
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
+    queries = [
+        ("en", "#objectshow"),
+        ("en", "\"object show\" episode OR trailer OR teaser"),
+        ("en", "BFDI OR TPOT OR \"Inanimate Insanity\""),
+        ("ru", "обжект шоу OR руош OR ИНМТ"),
+    ]
+    videos: dict[str, dict] = {}
+    news: list[dict] = []
+    seen_local: set[str] = set()
+    errors: list[str] = []
+
+    for region, q in queries:
+        if time.monotonic() > deadline:
+            errors.append("budget")
+            break
+        try:
+            resp = requests.get(
+                "https://public.api.bsky.social/xrpc/app.bsky.feed.searchPosts",
+                params={"q": q, "limit": 20, "sort": "latest"},
+                headers={"User-Agent": BROWSER_HEADERS["User-Agent"]},
+                timeout=REQUEST_TIMEOUT,
+            )
+            if not resp.ok:
+                errors.append(f"bsky:{resp.status_code}")
+                continue
+            posts = (resp.json() or {}).get("posts") or []
+        except Exception as exc:
+            errors.append(f"bsky:{type(exc).__name__}")
+            continue
+
+        for post in posts:
+            if not isinstance(post, dict):
+                continue
+            record = post.get("record") or {}
+            if record.get("reply"):
+                continue
+            text = str(record.get("text") or "").strip()
+            created_at = str(record.get("createdAt") or post.get("indexedAt") or "")
+            if created_at:
+                try:
+                    dt = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+                    if dt < cutoff:
+                        continue
+                    pub_iso = dt.isoformat()
+                except ValueError:
+                    pub_iso = datetime.now(timezone.utc).isoformat()
+            else:
+                pub_iso = datetime.now(timezone.utc).isoformat()
+
+            author = post.get("author") or {}
+            handle = str(author.get("handle") or "bsky.social")
+            display_name = str(author.get("displayName") or handle)
+            uri = str(post.get("uri") or "")
+            rkey = uri.rsplit("/", 1)[-1] if "/" in uri else ""
+            if not rkey:
+                continue
+            post_url = f"https://bsky.app/profile/{handle}/post/{rkey}"
+
+            embed = post.get("embed") or {}
+            media = embed.get("media") if isinstance(embed.get("media"), dict) else embed
+            ext = media.get("external") if isinstance(media.get("external"), dict) else {}
+            ext_uri = str(ext.get("uri") or "")
+            ext_title = str(ext.get("title") or "").strip()
+            imgs = media.get("images") if isinstance(media.get("images"), list) else []
+            img_url = ""
+            if imgs and isinstance(imgs[0], dict):
+                img_url = str(imgs[0].get("fullsize") or imgs[0].get("thumb") or "")
+            elif ext.get("thumb"):
+                img_url = str(ext.get("thumb") or "")
+
+            facet_urls: list[str] = []
+            for facet in record.get("facets") or []:
+                if not isinstance(facet, dict):
+                    continue
+                for feat in facet.get("features") or []:
+                    if isinstance(feat, dict) and feat.get("uri"):
+                        facet_urls.append(str(feat.get("uri")))
+
+            blob = f"{text} {ext_uri} {' '.join(facet_urls)}"
+            yt_m = YOUTUBE_URL_RE.search(blob)
+            if yt_m:
+                vid = yt_m.group(1)
+                if vid not in seen_videos and vid not in videos:
+                    first_line = text.splitlines()[0] if text else ""
+                    v_title = ext_title or first_line or f"Bluesky: {display_name}"
+                    videos[vid] = {
+                        "id": vid,
+                        "title": html.unescape(v_title)[:200],
+                        "channel": html.unescape(f"@{handle}")[:120],
+                        "channel_id": "",
+                        "description": html.unescape(text)[:800],
+                        "published_at": pub_iso,
+                        "region_hint": region,
+                        "source": "auto_bluesky",
+                        "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                        "url": f"https://www.youtube.com/watch?v={vid}",
+                    }
+                continue
+
+            nid = f"bsky:{handle}:{rkey}"
+            if nid in seen_news or nid in seen_local:
+                continue
+            has_media = bool(img_url or ext_uri)
+            if not ((has_media and len(text) >= 40) or (len(text) >= 85 and BSKY_NEWS_KW_RE.search(text))):
+                continue
+            seen_local.add(nid)
+            news.append(
+                {
+                    "id": nid,
+                    "source_name": f"Bluesky @{handle}",
+                    "text": html.unescape(text)[:1200],
+                    "image": img_url,
+                    "url": post_url,
+                    "region_hint": region,
+                }
+            )
+
+    return list(videos.values()), news[:8], ", ".join(errors[:5])
+
+
+def _scout_fandom_wiki_rc(seen_news: set[str], deadline: float) -> tuple[list[dict], str]:
     """Мониторинг новых статей на OSC-вики через MediaWiki API."""
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
     wikis = [
         ("BFDI Wiki", "https://battlefordreamisland.fandom.com/api.php", "en"),
         ("II Wiki", "https://inanimateinsanity.fandom.com/api.php", "en"),
+        ("OSC Wiki", "https://objectshows.fandom.com/api.php", "en"),
     ]
     news: list[dict] = []
     errors: list[str] = []
 
     for wiki_name, api_url, region in wikis:
+        if time.monotonic() > deadline:
+            errors.append("budget")
+            break
         try:
             resp = requests.get(
                 api_url,
@@ -349,7 +494,7 @@ def _scout_fandom_wiki_rc(seen_news: set[str]) -> tuple[list[dict], str]:
                     "format": "json",
                 },
                 headers={"User-Agent": BROWSER_HEADERS["User-Agent"]},
-                timeout=6,
+                timeout=REQUEST_TIMEOUT,
             )
             if not resp.ok:
                 errors.append(f"{wiki_name[:8]}:{resp.status_code}")
@@ -394,118 +539,17 @@ def _scout_fandom_wiki_rc(seen_news: set[str]) -> tuple[list[dict], str]:
     return news[:6], ", ".join(errors[:5])
 
 
-def _scout_pullpush_reddit(seen_videos: set[str], seen_news: set[str]) -> tuple[list[dict], list[dict], str]:
-    """Поиск свежих постов и YouTube-релизов из OSC-сабреддитов через открытый PullPush API."""
-    cutoff_ts = int((datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)).timestamp())
-    subreddits = ["ObjectShows", "BattleForDreamIsland"]
-    videos: dict[str, dict] = {}
-    news: list[dict] = []
-    seen_local: set[str] = set()
-    errors: list[str] = []
-
-    for sub in subreddits:
-        try:
-            resp = requests.get(
-                "https://api.pullpush.io/reddit/search/submission/",
-                params={
-                    "subreddit": sub,
-                    "sort": "desc",
-                    "sort_type": "created_utc",
-                    "size": 12,
-                    "after": cutoff_ts,
-                },
-                headers={"User-Agent": BROWSER_HEADERS["User-Agent"]},
-                timeout=6,
-            )
-            if not resp.ok:
-                errors.append(f"r/{sub}:{resp.status_code}")
-                continue
-            payload = resp.json()
-            posts = payload.get("data") if isinstance(payload, dict) else None
-            if not isinstance(posts, list):
-                errors.append(f"r/{sub}:bad_json")
-                continue
-        except Exception as exc:
-            errors.append(f"r/{sub}:{type(exc).__name__}")
-            continue
-
-        for post in posts:
-            if not isinstance(post, dict) or post.get("over_18"):
-                continue
-            pid = str(post.get("id") or "").strip()
-            title = html.unescape(str(post.get("title") or "")).strip()
-            if not pid or len(title) < 12:
-                continue
-
-            created_utc = post.get("created_utc")
-            try:
-                pub_iso = datetime.fromtimestamp(float(created_utc), tz=timezone.utc).isoformat()
-            except Exception:
-                pub_iso = datetime.now(timezone.utc).isoformat()
-
-            ext_url = str(post.get("url") or "")
-            selftext = html.unescape(str(post.get("selftext") or "")).strip()
-            if selftext in ("[deleted]", "[removed]"):
-                selftext = ""
-            blob = f"{ext_url} {selftext}"
-
-            yt_m = YOUTUBE_URL_RE.search(blob)
-            if yt_m:
-                vid = yt_m.group(1)
-                if vid not in seen_videos and vid not in videos:
-                    author = str(post.get("author") or "reddit")
-                    videos[vid] = {
-                        "id": vid,
-                        "title": title[:200],
-                        "channel": f"r/{sub} (u/{author})"[:120],
-                        "channel_id": "",
-                        "description": selftext[:800],
-                        "published_at": pub_iso,
-                        "region_hint": "en",
-                        "source": "auto_pullpush_reddit",
-                        "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
-                        "url": f"https://www.youtube.com/watch?v={vid}",
-                    }
-                continue
-
-            nid = f"reddit:{pid}"
-            if nid in seen_news or nid in seen_local:
-                continue
-            seen_local.add(nid)
-
-            img_url = ""
-            if ext_url.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
-                img_url = ext_url
-            elif len(selftext) < 40:
-                continue
-
-            permalink = str(post.get("permalink") or f"/r/{sub}/comments/{pid}/")
-            full_url = permalink if permalink.startswith("http") else f"https://www.reddit.com{permalink}"
-            text = title if not selftext else f"{title}\n\n{selftext}"
-            news.append(
-                {
-                    "id": nid,
-                    "source_name": f"r/{sub}",
-                    "text": text[:1200],
-                    "image": img_url,
-                    "url": full_url,
-                    "region_hint": "en",
-                }
-            )
-
-    return list(videos.values()), news[:6], ", ".join(errors[:5])
-
-
 def run_auto_scouts(
     channels_cfg: dict, seen_videos: set[str], seen_news: set[str]
 ) -> tuple[list[dict], list[dict], dict]:
     """Точка входа для bot.py. Возвращает (video_candidates, news_candidates, stats)."""
+    deadline = time.monotonic() + TOTAL_BUDGET_SEC
     stats: dict[str, dict] = {}
     all_videos: dict[str, dict] = {}
     all_news: list[dict] = []
 
     try:
-        yt_vids, yt_err = _scout_yt_html_search(seen_videos)
+        yt_vids, yt_err = _scout_yt_html_search(seen_videos, deadline)
         for v in yt_vids:
             all_videos.setdefault(v["id"], v)
         stats["yt_html_search"] = {"videos": len(yt_vids), "news": 0, "error": yt_err}
@@ -513,7 +557,7 @@ def run_auto_scouts(
         stats["yt_html_search"] = {"videos": 0, "news": 0, "error": str(exc)[:120]}
 
     try:
-        ht_vids, ht_err = _scout_yt_hashtags(seen_videos)
+        ht_vids, ht_err = _scout_yt_hashtags(seen_videos, deadline)
         for v in ht_vids:
             all_videos.setdefault(v["id"], v)
         stats["yt_hashtags"] = {"videos": len(ht_vids), "news": 0, "error": ht_err}
@@ -521,7 +565,7 @@ def run_auto_scouts(
         stats["yt_hashtags"] = {"videos": 0, "news": 0, "error": str(exc)[:120]}
 
     try:
-        pl_vids, pl_err = _scout_playlist_rss(channels_cfg, seen_videos)
+        pl_vids, pl_err = _scout_playlist_rss(channels_cfg, seen_videos, deadline)
         for v in pl_vids:
             all_videos.setdefault(v["id"], v)
         stats["playlist_rss"] = {"videos": len(pl_vids), "news": 0, "error": pl_err}
@@ -529,19 +573,19 @@ def run_auto_scouts(
         stats["playlist_rss"] = {"videos": 0, "news": 0, "error": str(exc)[:120]}
 
     try:
-        wk_news, wk_err = _scout_fandom_wiki_rc(seen_news)
+        bs_vids, bs_news, bs_err = _scout_bluesky(seen_videos, seen_news, deadline)
+        for v in bs_vids:
+            all_videos.setdefault(v["id"], v)
+        all_news.extend(bs_news)
+        stats["bluesky"] = {"videos": len(bs_vids), "news": len(bs_news), "error": bs_err}
+    except Exception as exc:
+        stats["bluesky"] = {"videos": 0, "news": 0, "error": str(exc)[:120]}
+
+    try:
+        wk_news, wk_err = _scout_fandom_wiki_rc(seen_news, deadline)
         all_news.extend(wk_news)
         stats["fandom_wiki"] = {"videos": 0, "news": len(wk_news), "error": wk_err}
     except Exception as exc:
         stats["fandom_wiki"] = {"videos": 0, "news": 0, "error": str(exc)[:120]}
-
-    try:
-        pp_vids, pp_news, pp_err = _scout_pullpush_reddit(seen_videos, seen_news)
-        for v in pp_vids:
-            all_videos.setdefault(v["id"], v)
-        all_news.extend(pp_news)
-        stats["pullpush_reddit"] = {"videos": len(pp_vids), "news": len(pp_news), "error": pp_err}
-    except Exception as exc:
-        stats["pullpush_reddit"] = {"videos": 0, "news": 0, "error": str(exc)[:120]}
 
     return list(all_videos.values()), all_news[:15], stats
