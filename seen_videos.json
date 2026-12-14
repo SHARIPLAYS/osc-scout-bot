@@ -396,7 +396,9 @@
     "KIUtaifmPjc",
     "6TEH8mgvwms",
     "h1JL6EOex7U",
-    "sZ50H-zJRZo"
+    "sZ50H-zJRZo",
+    "ixnh3QHs2yE",
+    "jv8t1PCNBKU"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -559,7 +561,10 @@
     "tg:marutyankanews/1144",
     "tg:CIDIILMFAO/81",
     "tg:ftfcc_show/153",
-    "ytpost:UgkxXDOx61-CFLg6mx2xzCsrd9ALSGJAJjVB"
+    "ytpost:UgkxXDOx61-CFLg6mx2xzCsrd9ALSGJAJjVB",
+    "tg:susevich_org/461",
+    "tg:evgeshichpillow/24110",
+    "tg:telezhka_mafeyka/494"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -578,7 +583,7 @@
       "count": 513
     }
   },
-  "search_batch": 4,
+  "search_batch": 5,
   "last_audit_ts": 1797197429,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -815,6 +820,18 @@
     ],
     "KaemiDeMi": [
       "sveenYT"
+    ],
+    "polmamki": [
+      "evgeshichpillow"
+    ],
+    "onesbeloved": [
+      "jacknjellifyRUS"
+    ],
+    "pillowbfdicf": [
+      "jacknjellifyRUS"
+    ],
+    "reiseam": [
+      "susevich_org"
     ]
   },
   "tg_candidates_notified": [
@@ -832,12 +849,13 @@
     "mrpad_news",
     "melonix19"
   ],
-  "popular_idx": 12,
+  "popular_idx": 14,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
     "МЕЛОНИКС: ПЕСНЯ КЕЙНА, НО ЭТО ИНМТ",
     "СКОРО ОТКРЫТИЕ НАБОРА СУБТИТРЕРОВ В ИНИК",
-    "THE DAILY OBJECT SHOW: BREAKDOWN — STORY TWO"
+    "THE DAILY OBJECT SHOW: BREAKDOWN — STORY TWO",
+    "БЗТЗ LIVE 2026"
   ]
 }
