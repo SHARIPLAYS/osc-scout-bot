@@ -6,29 +6,31 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: osc-scout-state
+  group: osc-scout-search
   cancel-in-progress: false
 
 jobs:
   search-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     permissions:
       contents: write
 
     steps:
       - uses: actions/checkout@v4
         with:
-          # Свежий коммит ветки на момент СТАРТА задачи, а не на момент постановки в очередь:
-          # иначе запуск из очереди видит устаревший seen_videos.json и дублирует посты.
           ref: ${{ github.event.repository.default_branch }}
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: 'pip'
 
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -44,28 +46,46 @@ jobs:
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
         run: python bot.py --mode search
 
-      - name: Save state and auto-discovered channels
+      - name: Save state
         if: always()
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name "osc-scout-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add seen_videos.json channels.json
-          for f in learning.json learning_report.md run_metrics.json; do [ -f "$f" ] && git add "$f" || true; done
-          if ! git diff --staged --quiet; then
-            git commit -m "chore: update state and channels (search)"
-            pushed=0
-            for attempt in 1 2 3 4; do
-              if git pull --rebase -X theirs origin "$BRANCH" && git push; then
-                pushed=1
-                break
-              fi
-              git rebase --abort 2>/dev/null || true
-              sleep $((attempt * 3))
-            done
-            if [ "$pushed" != "1" ]; then
-              echo "::error::Не удалось отправить состояние в репозиторий"
-              exit 1
+          if [ -z "$(git status --porcelain seen_videos.json channels.json)" ]; then
+            echo "Нет изменений состояния."
+            exit 0
+          fi
+          [ -f seen_videos.json ] && cp seen_videos.json /tmp/local_state.json
+          CHANNELS_CHANGED=0
+          if [ -n "$(git status --porcelain channels.json)" ]; then
+            cp channels.json /tmp/local_channels.json
+            CHANNELS_CHANGED=1
+          fi
+          pushed=0
+          for attempt in 1 2 3 4; do
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/$BRANCH"
+            if [ -f /tmp/local_state.json ]; then
+              python bot.py --merge-state /tmp/local_state.json
             fi
+            if [ "$CHANNELS_CHANGED" = "1" ]; then
+              cp /tmp/local_channels.json channels.json
+            fi
+            git add seen_videos.json channels.json
+            if git diff --staged --quiet; then
+              pushed=1
+              break
+            fi
+            git commit -m "chore: update state (search)"
+            if git push origin HEAD:"$BRANCH"; then
+              pushed=1
+              break
+            fi
+            sleep $((attempt * 3))
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::Не удалось отправить состояние в репозиторий"
+            exit 1
           fi
