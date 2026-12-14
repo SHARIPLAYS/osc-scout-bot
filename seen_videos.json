@@ -371,7 +371,23 @@
     "jV-CXTZ-Hdc",
     "aR7XwGBStOc",
     "_m3BFQCZ_ZE",
-    "iz1Y2c6Tqew"
+    "iz1Y2c6Tqew",
+    "_K_XPGni_Q8",
+    "CRWONt89YHY",
+    "UCssMnvAKg0",
+    "tt22gdVm3-w",
+    "t11i-Jsi4S0",
+    "Kt-Vl7g7bTc",
+    "g2YuWOItRgk",
+    "VcaZ5IhShLo",
+    "4USjHfhfVMU",
+    "l6sxqmct_9s",
+    "wsJ9wgMsVuA",
+    "rPMR_4bfT6Q",
+    "6-H47AaKwN0",
+    "gFOfxRhAtRs",
+    "equRDMto2pg",
+    "bflzRXvgrP8"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -485,7 +501,30 @@
     "tg:YEAH_THIS_SHITPOSTS/4006",
     "tg:gl1tchwtfuck/2331",
     "tg:renzi_mix/1225",
-    "wiki:II Wiki:289356"
+    "wiki:II Wiki:289356",
+    "tg:twiksixi/1573",
+    "tg:jacknjellifyRUS/2180",
+    "tg:TFaoruChannel/2236",
+    "tg:TheBestChannelInTheWorld3/3033",
+    "tg:tpotrussn/1258",
+    "tg:vechernyobjectyshow/225",
+    "tg:soshechko/2726",
+    "tg:jacknjellifyRUS/2173",
+    "tg:vechernyobjectyshow/224",
+    "tg:jacknjellifyRUS/2171",
+    "tg:ORTEX_STUDIO/480",
+    "tg:yoylecity/15533",
+    "tg:podvalDangery/86",
+    "tg:wwftdefender/184",
+    "tg:TFaoruChannel/2234",
+    "tg:evgeshichpillow/24106",
+    "tg:blackholedear/1425",
+    "tg:kaiqxxart/853",
+    "tg:sveenYT/1105",
+    "tg:podvalDangery/93",
+    "tg:podvalDangery/90",
+    "tg:podvalDangery/87",
+    "tg:objecthub/1691"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -504,7 +543,7 @@
       "count": 513
     }
   },
-  "search_batch": 1,
+  "search_batch": 2,
   "last_audit_ts": 1797197429,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -579,7 +618,8 @@
       "yoylecity"
     ],
     "Apteka_Ricka": [
-      "sveenYT"
+      "sveenYT",
+      "susevich_org"
     ],
     "iris_cm_bot": [
       "sveenYT"
@@ -628,20 +668,68 @@
       "TFaoruChannel"
     ],
     "bztjcf": [
-      "osfdlv"
+      "osfdlv",
+      "jacknjellifyRUS"
     ],
     "highlightsteamm": [
       "osfdlv"
     ],
     "europestepan": [
       "YEAH_THIS_SHITPOSTS"
+    ],
+    "sevashka2": [
+      "meren_yayaaa"
+    ],
+    "dedo_015art": [
+      "blackholedear"
+    ],
+    "oscommisions59": [
+      "jacknjellifyRUS"
+    ],
+    "Fiveconfession": [
+      "jacknjellifyRUS"
+    ],
+    "bztzconf": [
+      "jacknjellifyRUS"
+    ],
+    "objectiffoconf": [
+      "jacknjellifyRUS"
+    ],
+    "object_occonf": [
+      "jacknjellifyRUS"
+    ],
+    "fansymbolarconfa": [
+      "jacknjellifyRUS"
+    ],
+    "MrPad_News": [
+      "jacknjellifyRUS"
+    ],
+    "sacr_i": [
+      "jacknjellifyRUS"
+    ],
+    "kratkiii": [
+      "jacknjellifyRUS"
+    ],
+    "hydromycin_news": [
+      "ORTEX_STUDIO"
+    ],
+    "objectShowPodslushano": [
+      "vechernyobjectyshow"
+    ],
+    "bfdiconfessions": [
+      "vechernyobjectyshow"
+    ],
+    "objectshowconfessional": [
+      "vechernyobjectyshow"
     ]
   },
   "tg_candidates_notified": [
     "anonaskbot",
     "osfdlv",
-    "oscrisesmod"
+    "oscrisesmod",
+    "bztjcf",
+    "apteka_ricka"
   ],
-  "popular_idx": 0,
+  "popular_idx": 2,
   "tg_update_offset": 244768726
 }
