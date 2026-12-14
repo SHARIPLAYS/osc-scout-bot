@@ -394,7 +394,8 @@
     "kkRZmjsEQlQ",
     "kSpZnhEs0a4",
     "KIUtaifmPjc",
-    "6TEH8mgvwms"
+    "6TEH8mgvwms",
+    "h1JL6EOex7U"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -550,7 +551,14 @@
     "discord:1582050680758345851",
     "tg:jacknjellifyRUS/2190",
     "tg:jacknjellifyRUS/2192",
-    "tg:rainbowflagOsc/226"
+    "tg:rainbowflagOsc/226",
+    "tg:CIDIILMFAO/80",
+    "tg:sveenYT/1119",
+    "tg:evgeshichpillow/24107",
+    "tg:marutyankanews/1144",
+    "tg:CIDIILMFAO/81",
+    "tg:ftfcc_show/153",
+    "ytpost:UgkxXDOx61-CFLg6mx2xzCsrd9ALSGJAJjVB"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -569,7 +577,7 @@
       "count": 513
     }
   },
-  "search_batch": 2,
+  "search_batch": 3,
   "last_audit_ts": 1797197429,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -732,7 +740,8 @@
       "jacknjellifyRUS"
     ],
     "MrPad_News": [
-      "jacknjellifyRUS"
+      "jacknjellifyRUS",
+      "bedaroscnews"
     ],
     "sacr_i": [
       "jacknjellifyRUS"
@@ -798,6 +807,13 @@
     ],
     "Krytoe_mango": [
       "krytoe_mango_art"
+    ],
+    "melonix19": [
+      "CIDIILMFAO",
+      "theoryfedya"
+    ],
+    "KaemiDeMi": [
+      "sveenYT"
     ]
   },
   "tg_candidates_notified": [
@@ -811,11 +827,15 @@
     "lotsconfess",
     "paperpuppets",
     "cfmotconfession",
-    "wannatalkcf"
+    "wannatalkcf",
+    "mrpad_news",
+    "melonix19"
   ],
-  "popular_idx": 8,
+  "popular_idx": 10,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
-    "ЭРФ УХОДИТ ИЗ РУОШФД"
+    "ЭРФ УХОДИТ ИЗ РУОШФД",
+    "МЕЛОНИКС: ПЕСНЯ КЕЙНА, НО ЭТО ИНМТ",
+    "СКОРО ОТКРЫТИЕ НАБОРА СУБТИТРЕРОВ В ИНИК"
   ]
 }
