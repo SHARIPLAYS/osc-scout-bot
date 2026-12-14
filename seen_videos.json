@@ -387,7 +387,14 @@
     "6-H47AaKwN0",
     "gFOfxRhAtRs",
     "equRDMto2pg",
-    "bflzRXvgrP8"
+    "bflzRXvgrP8",
+    "bJY4IKu07KE",
+    "CJyqimoa6t0",
+    "a_-n13Wwk-Y",
+    "rwzNOobkQv4",
+    "EeYK9w6_YmA",
+    "kkRZmjsEQlQ",
+    "kSpZnhEs0a4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -524,7 +531,22 @@
     "tg:podvalDangery/93",
     "tg:podvalDangery/90",
     "tg:podvalDangery/87",
-    "tg:objecthub/1691"
+    "tg:objecthub/1691",
+    "tg:jacknjellifyRUS/2188",
+    "tg:jacknjellifyRUS/2185",
+    "tg:jacknjellifyRUS/2183",
+    "tg:bztjcf/3605",
+    "tg:bztjcf/3593",
+    "tg:vechernyobjectyshow/223",
+    "tg:Apteka_Ricka/3999",
+    "tg:Apteka_Ricka/3981",
+    "tg:Apteka_Ricka/3986",
+    "tg:bztjcf/3601",
+    "tg:wwftdefender/188",
+    "tg:TheAnarchyOfLopatos/13170",
+    "tg:TFaoruChannel/2240",
+    "tg:TFaoruChannel/2239",
+    "tg:bztjcf/3603"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -543,7 +565,7 @@
       "count": 513
     }
   },
-  "search_batch": 2,
+  "search_batch": 0,
   "last_audit_ts": 1797197429,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -584,19 +606,23 @@
       "korkiobject"
     ],
     "cfmotConfession": [
-      "AnimationEpicRus"
+      "AnimationEpicRus",
+      "bztjcf"
     ],
     "sevenXFOHVconfessions": [
-      "AnimationEpicRus"
+      "AnimationEpicRus",
+      "jacknjellifyRUS"
     ],
     "lotsconfess": [
-      "AnimationEpicRus"
+      "AnimationEpicRus",
+      "jacknjellifyRUS"
     ],
     "pifourteencf": [
       "AnimationEpicRus"
     ],
     "wannatalkcf": [
-      "AnimationEpicRus"
+      "AnimationEpicRus",
+      "bztjcf"
     ],
     "ZZaZZZao": [
       "bl4ck_FlowDrawing"
@@ -714,13 +740,57 @@
       "ORTEX_STUDIO"
     ],
     "objectShowPodslushano": [
-      "vechernyobjectyshow"
+      "vechernyobjectyshow",
+      "jacknjellifyRUS"
     ],
     "bfdiconfessions": [
       "vechernyobjectyshow"
     ],
     "objectshowconfessional": [
       "vechernyobjectyshow"
+    ],
+    "code55music": [
+      "shokoladnikkks"
+    ],
+    "pesniosyo": [
+      "jacknjellifyRUS"
+    ],
+    "astrobiologydaily": [
+      "jacknjellifyRUS"
+    ],
+    "paperpuppets": [
+      "jacknjellifyRUS",
+      "bztjcf"
+    ],
+    "Eightconfession": [
+      "jacknjellifyRUS"
+    ],
+    "hfjoneconfession": [
+      "jacknjellifyRUS"
+    ],
+    "Ghost_is_my_husband": [
+      "balconysanely"
+    ],
+    "CHARM666777": [
+      "balconysanely"
+    ],
+    "wasuremonoiyowa": [
+      "balconysanely"
+    ],
+    "RTFORK": [
+      "balconysanely"
+    ],
+    "Tsotskatsotso": [
+      "Tokenaiiii"
+    ],
+    "ybg_conf": [
+      "bztjcf"
+    ],
+    "objectocconfession": [
+      "bztjcf"
+    ],
+    "CallingAllVillainsCF": [
+      "bztjcf"
     ]
   },
   "tg_candidates_notified": [
@@ -728,8 +798,14 @@
     "osfdlv",
     "oscrisesmod",
     "bztjcf",
-    "apteka_ricka"
+    "apteka_ricka",
+    "objectshowpodslushano",
+    "sevenxfohvconfessions",
+    "lotsconfess",
+    "paperpuppets",
+    "cfmotconfession",
+    "wannatalkcf"
   ],
-  "popular_idx": 2,
+  "popular_idx": 4,
   "tg_update_offset": 244768726
 }

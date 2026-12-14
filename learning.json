@@ -219,7 +219,11 @@
    "conf": 100,
    "cat": "эпизод",
    "t": "TCOYL 0: Сквозь землю провалились Down the Forest",
-   "ch": "Glitch Studio"
+   "ch": "Glitch Studio",
+   "done": true,
+   "score": 0.98,
+   "views": 17320,
+   "hit": true
   },
   {
    "id": "v6YEVcEPBGc",
@@ -229,7 +233,11 @@
    "conf": 100,
    "cat": "эпизод",
    "t": "И.Н.М.Т. - Первая серия(.НЕКАНОНИЧНАЯ)",
-   "ch": "Zack Main"
+   "ch": "Zack Main",
+   "done": true,
+   "score": 0.95,
+   "views": 1442564,
+   "hit": true
   },
   {
    "id": "6f1gsziQVzQ",
@@ -239,7 +247,11 @@
    "conf": 100,
    "cat": "эпизод",
    "t": "БЗЛМ 1: Поедание Сосисок",
-   "ch": "Dimas AnAnAs"
+   "ch": "Dimas AnAnAs",
+   "done": true,
+   "score": 0.94,
+   "views": 1881,
+   "hit": true
   },
   {
    "id": "MyUJnxbBeWk",
@@ -249,7 +261,11 @@
    "conf": 95,
    "cat": "эпизод",
    "t": "BFT 1 - Мясо котлет",
-   "ch": "зок"
+   "ch": "зок",
+   "done": true,
+   "score": 0.99,
+   "views": 214192,
+   "hit": true
   },
   {
    "id": "LXR4TNE9eXI",
@@ -259,7 +275,11 @@
    "conf": 95,
    "cat": "эпизод",
    "t": "БЗОФ:1 Начало",
-   "ch": "этот канал заброшен"
+   "ch": "этот канал заброшен",
+   "done": true,
+   "score": 0.91,
+   "views": 2034,
+   "hit": true
   },
   {
    "id": "KsD5FyGgLDk",
@@ -269,7 +289,11 @@
    "conf": 100,
    "cat": "пилот",
    "t": "Object Competition: episode 1 pilot (eng subtitles)",
-   "ch": "Salty Cube"
+   "ch": "Salty Cube",
+   "done": true,
+   "score": 0.91,
+   "views": 7032,
+   "hit": true
   },
   {
    "id": "bpha2igp9Ks",
@@ -279,7 +303,11 @@
    "conf": 100,
    "cat": "эпизод",
    "t": "СВС - Испытание 1",
-   "ch": "зок"
+   "ch": "зок",
+   "done": true,
+   "score": 0.6,
+   "views": 56662,
+   "hit": true
   },
   {
    "id": "3jYb72wA5Xs",
@@ -289,7 +317,11 @@
    "conf": 100,
    "cat": "эпизод",
    "t": "Шоу Объекты Серия 1:",
-   "ch": "Матвей Ивашкевич"
+   "ch": "Матвей Ивашкевич",
+   "done": true,
+   "score": 0.89,
+   "views": 4478,
+   "hit": true
   },
   {
    "id": "DpY8tzSNYBQ",
@@ -299,7 +331,11 @@
    "conf": 95,
    "cat": "эпизод",
    "t": "Битва за страну мечты 1 серия:легендарная возрождение",
-   "ch": "cава и гари в одном целое"
+   "ch": "cава и гари в одном целое",
+   "done": true,
+   "score": 1.0,
+   "views": 2203,
+   "hit": true
   },
   {
    "id": "rZtVVDmBHO4",
@@ -309,7 +345,11 @@
    "conf": 100,
    "cat": "кемп",
    "t": "FILTHY FIGHT FOR FAME - Долгожданное начало (1А)",
-   "ch": "3.11 Productions | THREE POINT ELEVEN"
+   "ch": "3.11 Productions | THREE POINT ELEVEN",
+   "done": true,
+   "score": 0.97,
+   "views": 481,
+   "hit": true
   },
   {
    "id": "o1YB8IkoLqw",
@@ -319,7 +359,11 @@
    "conf": 100,
    "cat": "эпизод",
    "t": "ЧЗОФ 1 - О чём думает Гранат?",
-   "ch": "этот канал заброшен"
+   "ch": "этот канал заброшен",
+   "done": true,
+   "score": 0.87,
+   "views": 283,
+   "hit": true
   },
   {
    "id": "SBJ6mNhBveE",
@@ -329,7 +373,11 @@
    "conf": 100,
    "cat": "эпизод",
    "t": "Бзбб 1 эпизод знакомство!",
-   "ch": "𝑴𝒊𝒔𝒕𝒆𝒓 𝑮𝒉𝒐𝒖𝒍"
+   "ch": "𝑴𝒊𝒔𝒕𝒆𝒓 𝑮𝒉𝒐𝒖𝒍",
+   "done": true,
+   "score": 1.0,
+   "views": 338,
+   "hit": true
   },
   {
    "id": "rIm6I2y1yCc",
@@ -339,7 +387,11 @@
    "conf": 95,
    "cat": "эпизод",
    "t": "Бзббо 1 возвращение",
-   "ch": "𝑴𝒊𝒔𝒕𝒆𝒓 𝑮𝒉𝒐𝒖𝒍"
+   "ch": "𝑴𝒊𝒔𝒕𝒆𝒓 𝑮𝒉𝒐𝒖𝒍",
+   "done": true,
+   "score": 0.94,
+   "views": 169,
+   "hit": true
   },
   {
    "id": "hcvF0Y753Qw",
@@ -349,7 +401,11 @@
    "conf": 100,
    "cat": "эпизод",
    "t": "СЗЧТ 1 - Я кто.",
-   "ch": "Spinat"
+   "ch": "Spinat",
+   "done": true,
+   "score": 1.0,
+   "views": 93441,
+   "hit": true
   },
   {
    "id": "YU4ij35OriA",
@@ -359,7 +415,25 @@
    "conf": 100,
    "cat": "эпизод",
    "t": "Игра За Вечную Свободу - Кубарыч (Эпизод 1)",
-   "ch": "Muyb Moon"
+   "ch": "Muyb Moon",
+   "done": true,
+   "score": 1.0,
+   "views": 7241,
+   "hit": true
+  },
+  {
+   "id": "QOTjYjo49kc",
+   "cid": "UCC6Df2n5LFgEx6PJCBF5FgA",
+   "ts": 1797071939.7509623,
+   "src": "playlist",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "БФИ 1 - КАРТУ НЕ ЗАБИРАТЬ!",
+   "ch": "Zack Main",
+   "done": true,
+   "score": 0.8,
+   "views": 1046571,
+   "hit": true
   },
   {
    "id": "npn79Np3Hcw",
@@ -380,16 +454,6 @@
    "cat": "пилот",
    "t": "О. Ш. Б. Н. (теперь это И.н.ж.ж.)обджект шоу. пЕл0тНоЯ сИрИя))",
    "ch": "т0релка"
-  },
-  {
-   "id": "QOTjYjo49kc",
-   "cid": "UCC6Df2n5LFgEx6PJCBF5FgA",
-   "ts": 1797071939.7509623,
-   "src": "playlist",
-   "conf": 100,
-   "cat": "эпизод",
-   "t": "БФИ 1 - КАРТУ НЕ ЗАБИРАТЬ!",
-   "ch": "Zack Main"
   },
   {
    "id": "BrBDgx0ztBM",
@@ -1040,6 +1104,16 @@
    "cat": "новость",
    "t": "BFDI SEASON 7 NEW SNEAK PEEK REVEALED BY JACKNJELLIFY!",
    "ch": "Blocky's Channel"
+  },
+  {
+   "id": "a_-n13Wwk-Y",
+   "cid": "UC3HQfNhTSUyl0OEO4ZApHQQ",
+   "ts": 1797257264.7909431,
+   "src": "search",
+   "conf": 95,
+   "cat": "эпизод",
+   "t": "You're not alone (Bob-Omb cheers Patchello) (audio only) (animatic battle)",
+   "ch": "PitchiboisuAnimaticbattlefan"
   }
  ],
  "sources": {
@@ -1387,133 +1461,133 @@
   "yt:UCfkT4LsomYcbWhRtp79LBXA": {
    "kind": "yt",
    "name": "Glitch Studio",
-   "seen": 1.0,
-   "picked": 1.0,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 0.9673882757368926,
+   "picked": 0.9673882757368926,
+   "hits": 1.0,
+   "judged": 1.0,
    "rejected": 0.0,
-   "ts": 1797071832.855728,
+   "ts": 1797257807.722019,
    "first": 1797071832.855728
   },
   "yt:UCC6Df2n5LFgEx6PJCBF5FgA": {
    "kind": "yt",
    "name": "Zack Main",
-   "seen": 1.9999818012101849,
-   "picked": 1.9999818012101849,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 1.9347939510603198,
+   "picked": 1.9347939510603198,
+   "hits": 1.9999991266610309,
+   "judged": 1.9999991266610309,
    "rejected": 0.0,
-   "ts": 1797071939.750932,
+   "ts": 1797257813.1329777,
    "first": 1797071837.6693819
   },
   "yt:UC8FxHOQ08ZhU7ZR17D6TscQ": {
    "kind": "yt",
    "name": "Dimas AnAnAs",
-   "seen": 1.0,
-   "picked": 1.0,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 0.9673912447917605,
+   "picked": 0.9673912447917605,
+   "hits": 1.0,
+   "judged": 1.0,
    "rejected": 0.0,
-   "ts": 1797071851.0449905,
+   "ts": 1797257808.6958652,
    "first": 1797071851.0449905
   },
   "yt:UC6M_gtrzZd4TVEQ2IzuqrJQ": {
    "kind": "yt",
    "name": "зок",
-   "seen": 1.9999964016207097,
-   "picked": 1.9999964016207097,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 1.934789271924316,
+   "picked": 1.934789271924316,
+   "hits": 1.9999998072748473,
+   "judged": 1.9999998072748473,
    "rejected": 0.0,
-   "ts": 1797071882.3077416,
+   "ts": 1797257810.203699,
    "first": 1797071862.1236823
   },
   "yt:UC11MuF8LDVmJzeEsBLY5fOg": {
    "kind": "yt",
    "name": "этот канал заброшен",
-   "seen": 1.9999939240426263,
-   "picked": 1.9999939240426263,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 1.934792960435275,
+   "picked": 1.934792960435275,
+   "hits": 1.9999996464763625,
+   "judged": 1.9999996464763625,
    "rejected": 0.0,
-   "ts": 1797071901.419526,
+   "ts": 1797257811.6734047,
    "first": 1797071867.3381727
   },
   "yt:UCwDna1e_lYkhV3HtFh_CdCw": {
    "kind": "yt",
    "name": "Salty Cube",
-   "seen": 1.0,
-   "picked": 1.0,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 0.9673954388765427,
+   "picked": 0.9673954388765427,
+   "hits": 1.0,
+   "judged": 1.0,
    "rejected": 0.0,
-   "ts": 1797071876.8711438,
+   "ts": 1797257810.2036235,
    "first": 1797071876.8711438
   },
   "yt:UC1EPE0xb-deESAOmhKnpVXA": {
    "kind": "yt",
    "name": "Матвей Ивашкевич",
-   "seen": 1.0,
-   "picked": 1.0,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 0.9673970698725214,
+   "picked": 0.9673970698725214,
+   "hits": 1.0,
+   "judged": 1.0,
    "rejected": 0.0,
-   "ts": 1797071886.8141763,
+   "ts": 1797257810.6897454,
    "first": 1797071886.8141763
   },
   "yt:UC1-iPK8MLmuqoSwyQtg0KLg": {
    "kind": "yt",
    "name": "cава и гари в одном целое",
-   "seen": 1.0,
-   "picked": 1.0,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 0.9673978594966,
+   "picked": 0.9673978594966,
+   "hits": 1.0,
+   "judged": 1.0,
    "rejected": 0.0,
-   "ts": 1797071891.7840264,
+   "ts": 1797257811.0811691,
    "first": 1797071891.7840264
   },
   "yt:UCyeyQAH4XJ3ZAtypATkV6tg": {
    "kind": "yt",
    "name": "3.11 Productions | THREE POINT ELEVEN",
-   "seen": 1.0,
-   "picked": 1.0,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 0.9673985315325158,
+   "picked": 0.9673985315325158,
+   "hits": 1.0,
+   "judged": 1.0,
    "rejected": 0.0,
-   "ts": 1797071896.272796,
+   "ts": 1797257811.673319,
    "first": 1797071896.272796
   },
   "yt:UCcX8eO9Fqem0a6NIevySOeA": {
    "kind": "yt",
    "name": "𝑴𝒊𝒔𝒕𝒆𝒓 𝑮𝒉𝒐𝒖𝒍",
-   "seen": 1.9999985441170716,
-   "picked": 1.9999985441170716,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 1.9348017245493743,
+   "picked": 1.9348017245493743,
+   "hits": 1.9999999999867386,
+   "judged": 1.9999999999867386,
    "rejected": 0.0,
-   "ts": 1797071914.3731637,
+   "ts": 1797257812.1763566,
    "first": 1797071906.2068217
   },
   "yt:UCK1Msg9hg3VfS10jGdYC8tw": {
    "kind": "yt",
    "name": "Spinat",
-   "seen": 1.0,
-   "picked": 1.0,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 0.967402221760033,
+   "picked": 0.967402221760033,
+   "hits": 1.0,
+   "judged": 1.0,
    "rejected": 0.0,
-   "ts": 1797071918.6178718,
+   "ts": 1797257812.6216512,
    "first": 1797071918.6178718
   },
   "yt:UCGFm4PZNjmQl49A-OnWE0FA": {
    "kind": "yt",
    "name": "Muyb Moon",
-   "seen": 1.0,
-   "picked": 1.0,
-   "hits": 0.0,
-   "judged": 0.0,
+   "seen": 0.9674029297581759,
+   "picked": 0.9674029297581759,
+   "hits": 1.0,
+   "judged": 1.0,
    "rejected": 0.0,
-   "ts": 1797071923.234213,
+   "ts": 1797257813.1328743,
    "first": 1797071923.234213
   },
   "yt:UC8163iqTtdmUAMmDCOHGwjA": {
@@ -2432,12 +2506,12 @@
   "yt:UCzefS8-JXRhB6PaA2fkRnUg": {
    "kind": "yt",
    "name": "Megatheobjectshowguy1",
-   "seen": 1.0,
+   "seen": 1.98276231116638,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
-   "rejected": 1.0,
-   "ts": 1797159735.8610845,
+   "rejected": 1.98276231116638,
+   "ts": 1797257268.531323,
    "first": 1797159735.8610845
   },
   "yt:UCSd446ub0C0qXA58xhmbmvQ": {
@@ -2575,12 +2649,12 @@
   "yt:UC3HQfNhTSUyl0OEO4ZApHQQ": {
    "kind": "yt",
    "name": "PitchiboisuAnimaticbattlefan",
-   "seen": 1.9942377480291138,
-   "picked": 0.0,
+   "seen": 2.9750146002490077,
+   "picked": 1.0,
    "hits": 0.0,
    "judged": 0.0,
-   "rejected": 1.9942377480291138,
-   "ts": 1797202933.5054367,
+   "rejected": 1.9750146002490074,
+   "ts": 1797257264.790918,
    "first": 1797170518.409442
   },
   "yt:UCWyOCnn8TwJipOjZJVcJlxQ": {
@@ -3224,23 +3298,23 @@
   "tg:jacknjellifyrus": {
    "kind": "tg",
    "name": "Jacknjellify RUS (@jacknjellifyRUS)",
-   "seen": 2.999999999930972,
-   "picked": 1.0,
-   "hits": 1.0,
+   "seen": 5.993924956235385,
+   "picked": 0.9979749854383706,
+   "hits": 0.9979749854383706,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797246436.8731482,
+   "ts": 1797257807.0977478,
    "first": 1797246436.8729362
   },
   "tg:tfaoruchannel": {
    "kind": "tg",
    "name": "ФаоруБирюзФлак • 🚩🩵 (@TFaoruChannel)",
-   "seen": 1.9999999999845706,
+   "seen": 3.9959499708123034,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797246436.8730917,
+   "ts": 1797257807.0978243,
    "first": 1797246436.8730052
   },
   "tg:thebestchannelintheworld3": {
@@ -3268,12 +3342,12 @@
   "tg:vechernyobjectyshow": {
    "kind": "tg",
    "name": "ВЕЧЕРНИЕ ОБДЖЕКТЫ | Вечернее Шоу (@vechernyobjectyshow)",
-   "seen": 1.9999999999946019,
+   "seen": 2.9959499708333466,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797246436.873061,
+   "ts": 1797257807.0977674,
    "first": 1797246436.8730307
   },
   "tg:podvaldangery": {
@@ -3290,12 +3364,12 @@
   "tg:wwftdefender": {
    "kind": "tg",
    "name": "29rainbow and sunshine (@wwftdefender)",
-   "seen": 0.9999999999807878,
-   "picked": 1.0,
+   "seen": 1.9979749854182216,
+   "picked": 0.9979749854373949,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797246436.8731952,
+   "ts": 1797257807.0978003,
    "first": 1797246436.8730874
   },
   "tg:kaiqxxart": {
@@ -3319,6 +3393,72 @@
    "rejected": 0.0,
    "ts": 1797246436.8732092,
    "first": 1797246436.8731306
+  },
+  "yt:UCBwQCnZX7VYvGqYhIANsoXg": {
+   "kind": "yt",
+   "name": "Mediachi",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797257219.9717999,
+   "first": 1797257219.9717999
+  },
+  "yt:UCYchz46RFr4c9pCLSNoTUxg": {
+   "kind": "yt",
+   "name": "Braves Daily",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797257231.9179919,
+   "first": 1797257231.9179919
+  },
+  "yt:UCu0txB1PU8XMKRCraxyFpvQ": {
+   "kind": "yt",
+   "name": "Bellamations",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797257273.091015,
+   "first": 1797257273.091015
+  },
+  "tg:bztjcf": {
+   "kind": "tg",
+   "name": "bztjcf (@bztjcf)",
+   "seen": 3.999999999967909,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797257807.0978298,
+   "first": 1797257807.0977535
+  },
+  "tg:apteka_ricka": {
+   "kind": "tg",
+   "name": "Apteka_Ricka (@Apteka_Ricka)",
+   "seen": 2.999999999974284,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797257807.0978346,
+   "first": 1797257807.0977814
+  },
+  "tg:theanarchyoflopatos": {
+   "kind": "tg",
+   "name": "Детский Садик Зе Сеши #45 (@TheAnarchyOfLopatos)",
+   "seen": 0.9999999999930292,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797257807.0978458,
+   "first": 1797257807.0978067
   }
  },
  "channel_cache": {
@@ -3381,6 +3521,66 @@
    "ts": 1797246441.0322073,
    "median": 98.0,
    "subs": 137
+  },
+  "UCfkT4LsomYcbWhRtp79LBXA": {
+   "ts": 1797257807.2711232,
+   "median": 2044.0,
+   "subs": 420
+  },
+  "UCC6Df2n5LFgEx6PJCBF5FgA": {
+   "ts": 1797257807.722079,
+   "median": 962168.0,
+   "subs": 558000
+  },
+  "UC8FxHOQ08ZhU7ZR17D6TscQ": {
+   "ts": 1797257808.2342966,
+   "median": 85.0,
+   "subs": 94
+  },
+  "UC6M_gtrzZd4TVEQ2IzuqrJQ": {
+   "ts": 1797257808.6959484,
+   "median": 112342.0,
+   "subs": 103000
+  },
+  "UC11MuF8LDVmJzeEsBLY5fOg": {
+   "ts": 1797257809.1227376,
+   "median": 99.0,
+   "subs": 190
+  },
+  "UCwDna1e_lYkhV3HtFh_CdCw": {
+   "ts": 1797257809.6904933,
+   "median": 315.5,
+   "subs": 11300
+  },
+  "UC1EPE0xb-deESAOmhKnpVXA": {
+   "ts": 1797257810.2037249,
+   "median": 293.5,
+   "subs": 401
+  },
+  "UC1-iPK8MLmuqoSwyQtg0KLg": {
+   "ts": 1797257810.6898181,
+   "median": 179.5,
+   "subs": 228
+  },
+  "UCyeyQAH4XJ3ZAtypATkV6tg": {
+   "ts": 1797257811.0812452,
+   "median": 96.5,
+   "subs": 217
+  },
+  "UCcX8eO9Fqem0a6NIevySOeA": {
+   "ts": 1797257811.6734324,
+   "median": 98.5,
+   "subs": 876
+  },
+  "UCK1Msg9hg3VfS10jGdYC8tw": {
+   "ts": 1797257812.1763802,
+   "median": 558.5,
+   "subs": 33400
+  },
+  "UCGFm4PZNjmQl49A-OnWE0FA": {
+   "ts": 1797257812.6217163,
+   "median": 1677.0,
+   "subs": 422
   }
  },
  "queue": {},
@@ -4697,13 +4897,50 @@
     "переезд",
     "технический"
    ]
+  },
+  {
+   "ts": 1797257264.7909734,
+   "t": [
+    "alone",
+    "animatic",
+    "audio",
+    "battle",
+    "bob",
+    "cheers",
+    "not",
+    "omb",
+    "only",
+    "patchello",
+    "you"
+   ]
+  },
+  {
+   "ts": 1797257803.368939,
+   "t": [
+    "второй",
+    "голосования",
+    "стартовал",
+    "тур"
+   ]
+  },
+  {
+   "ts": 1797257806.49754,
+   "t": [
+    "аннонсирована",
+    "выхода",
+    "дата",
+    "серии"
+   ]
   }
  ],
  "terms": {
+  "начало": 4.85,
+  "битва": 4.8,
+  "мечты": 3.85,
+  "character": 3.7,
   "specialty": 2.75,
   "juice": 2.75,
   "speed": 2.75,
-  "character": 3.7,
   "sauce": 2.75,
   "apple": 2.75,
   "geff": 2.75,
@@ -4715,89 +4952,98 @@
   "like": 2.75,
   "vanilla": 2.75,
   "high": 2.75,
+  "снипкеп": 1.9,
+  "jacknjellify": 1.9,
+  "пляж": 1.9,
   "annihilation": 1.8,
   "firestarter": 1.8,
   "новой": 1.8,
   "выход": 1.8,
-  "снипкеп": 1.9,
-  "jacknjellify": 1.9,
-  "bfdi": 0.95,
-  "reveal": 0.95,
-  "animationepic": 0.95,
-  "wish": 0.95,
-  "battle": 0.95,
-  "objectshow": 0.95,
-  "idfb": 0.95,
-  "happen": 0.95,
-  "мечты": 2.85,
-  "планету": 0.95,
-  "битва": 3.8,
-  "основа": 0.95,
-  "начало": 2.85,
-  "пляж": 1.9,
-  "бзкм": 0.95,
-  "корабль": 0.95,
-  "новички": 0.95,
-  "дуэль": 0.95,
-  "бзгм": 0.95,
-  "какое": 0.95,
-  "старое": 0.95,
-  "город": 0.95,
-  "капец": 0.95,
-  "объекта": 0.95,
-  "ярость": 0.95,
-  "космосе": 0.95,
-  "выживание": 0.95
+  "провалились": 1.0,
+  "tcoyl": 1.0,
+  "землю": 1.0,
+  "forest": 1.0,
+  "down": 1.0,
+  "сквозь": 1.0,
+  "первая": 1.0,
+  "неканоничная": 1.0,
+  "бзлм": 1.0,
+  "сосисок": 1.0,
+  "поедание": 1.0,
+  "мясо": 1.0,
+  "котлет": 1.0,
+  "бзоф": 1.0,
+  "subtitles": 1.0,
+  "pilot": 1.0,
+  "competition": 1.0,
+  "испытание": 1.0,
+  "объекты": 1.0,
+  "возрождение": 1.0,
+  "страну": 1.0,
+  "легендарная": 1.0,
+  "долгожданное": 1.0,
+  "filthy": 1.0,
+  "fight": 1.0,
+  "fame": 1.0,
+  "думает": 1.0,
+  "чзоф": 1.0,
+  "гранат": 1.0,
+  "бзбб": 1.0,
+  "знакомство": 1.0,
+  "возвращение": 1.0,
+  "бзббо": 1.0,
+  "сзчт": 1.0,
+  "игра": 1.0
  },
  "examples": {
   "good": [
    {
-    "t": "Battle for Wish character reveal! #objectshow #osc #bfdi @BFDI @AnimationEpic",
-    "c": "Then-ish"
+    "t": "БЗОФ:1 Начало",
+    "c": "этот канал заброшен"
    },
    {
-    "t": "Vanilla 1: Just Like High School",
-    "c": "Zombie Turtle17"
+    "t": "Object Competition: episode 1 pilot (eng subtitles)",
+    "c": "Salty Cube"
    },
    {
-    "t": "WTTFOS teaser",
-    "c": "XGloriouz"
+    "t": "СВС - Испытание 1",
+    "c": "зок"
    },
    {
-    "t": "The 300 Character Object Show 3: Speed Juice's Specialty",
-    "c": "Geobread"
+    "t": "Шоу Объекты Серия 1:",
+    "c": "Матвей Ивашкевич"
    },
    {
-    "t": "GEFF 1: Cliff Cross Apple Sauce",
-    "c": "PiggyPug"
+    "t": "Битва за страну мечты 1 серия:легендарная возрождение",
+    "c": "cава и гари в одном целое"
    },
    {
-    "t": "Why IDFB 2 WON’T Happen..",
-    "c": "Cheesy Mayo 102"
+    "t": "FILTHY FIGHT FOR FAME - Долгожданное начало (1А)",
+    "c": "3.11 Productions | THREE POINT ELEVEN"
    },
    {
-    "t": "Битва за планету мечты. 1: основа.",
-    "c": "FNATI Fan"
+    "t": "ЧЗОФ 1 - О чём думает Гранат?",
+    "c": "этот канал заброшен"
    },
    {
-    "t": "Битва за пляж. 1: начало шоу!",
-    "c": "FNATI Fan"
+    "t": "Бзбб 1 эпизод знакомство!",
+    "c": "𝑴𝒊𝒔𝒕𝒆𝒓 𝑮𝒉𝒐𝒖𝒍"
    },
    {
-    "t": "БЗКМ БИТВА ЗА КОРАБЛЬ МЕЧТЫ 1.Начало",
-    "c": "Misha Flash"
+    "t": "Бзббо 1 возвращение",
+    "c": "𝑴𝒊𝒔𝒕𝒆𝒓 𝑮𝒉𝒐𝒖𝒍"
    },
    {
-    "t": "Дуэль за пляж. 1: новички и...",
-    "c": "FNATI Fan"
+    "t": "СЗЧТ 1 - Я кто.",
+    "c": "Spinat"
    },
    {
-    "t": "Битва За Город Мечты (БЗГМ) 1 серия 1 сезон начало капец какое старое",
-    "c": "Dobri Shubin"
+    "t": "Игра За Вечную Свободу - Кубарыч (Эпизод 1)",
+    "c": "Muyb Moon"
    },
    {
-    "t": "Ярость Объекта эп. 1 : выживание в космосе",
-    "c": "FNATI Fan"
+    "t": "БФИ 1 - КАРТУ НЕ ЗАБИРАТЬ!",
+    "c": "Zack Main"
    }
   ],
   "bad": [
