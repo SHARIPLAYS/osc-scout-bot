@@ -393,7 +393,8 @@
     "EeYK9w6_YmA",
     "kkRZmjsEQlQ",
     "kSpZnhEs0a4",
-    "KIUtaifmPjc"
+    "KIUtaifmPjc",
+    "6TEH8mgvwms"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -545,7 +546,11 @@
     "tg:TheAnarchyOfLopatos/13170",
     "tg:TFaoruChannel/2240",
     "tg:TFaoruChannel/2239",
-    "tg:bztjcf/3603"
+    "tg:bztjcf/3603",
+    "discord:1582050680758345851",
+    "tg:jacknjellifyRUS/2190",
+    "tg:jacknjellifyRUS/2192",
+    "tg:rainbowflagOsc/226"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -564,7 +569,7 @@
       "count": 513
     }
   },
-  "search_batch": 1,
+  "search_batch": 2,
   "last_audit_ts": 1797197429,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -790,6 +795,9 @@
     ],
     "CallingAllVillainsCF": [
       "bztjcf"
+    ],
+    "Krytoe_mango": [
+      "krytoe_mango_art"
     ]
   },
   "tg_candidates_notified": [
@@ -805,6 +813,9 @@
     "cfmotconfession",
     "wannatalkcf"
   ],
-  "popular_idx": 6,
-  "recent_headlines": []
+  "popular_idx": 8,
+  "recent_headlines": [
+    "BFW 14: NO TURNING BACK",
+    "ЭРФ УХОДИТ ИЗ РУОШФД"
+  ]
 }
