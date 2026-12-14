@@ -192,18 +192,18 @@ def _collect_videos_from_yt_data(
 def _scout_yt_html_search(seen_videos: set[str], deadline: float) -> tuple[list[dict], str]:
     """Бесплатный поиск YouTube через ytInitialData: Upload Date, Today и This Week (0 квоты)."""
     queries = [
-        ("en", "object show", "CAISAhAB"),
-        ("en", "object show", "EgQIAhAB"),
-        ("en", '"object show" episode OR pilot OR trailer OR teaser', "CAISAhAB"),
-        ("en", "object show episode OR pilot OR trailer OR teaser", "EgQIAxAB"),
-        ("en", 'BFDI OR BFDIA OR TPOT OR "Inanimate Insanity"', "CAISAhAB"),
+        ("en", '"object show"', "CAISAhAB"),
+        ("en", '"object show"', "EgQIAhAB"),
+        ("en", '"object show" (episode OR pilot OR trailer OR teaser)', "CAISAhAB"),
+        ("en", '"object show" (episode OR pilot OR trailer OR teaser)', "EgQIAxAB"),
+        ("en", '(BFDI OR BFDIA OR TPOT OR "Inanimate Insanity") (episode OR trailer OR teaser OR official OR update)', "CAISAhAB"),
         ("en", 'BFDI OR BFDIA OR TPOT OR "Inanimate Insanity"', "EgQIAxAB"),
         ("en", '"Animatic Battle" OR "It\'s Time For The" OR "Bean\'s Show"', "CAISAhAB"),
         ("en", '"Animatic Battle" OR "It\'s Time For The" OR "Love of the S*n"', "EgQIAxAB"),
         ("ru", '"обжект шоу" OR "обджект шоу" OR "обжект-шоу" OR "обджект-шоу"', "CAISAhAB"),
-        ("ru", '"обжект шоу" OR "обджект шоу" серия OR пилот OR трейлер OR тизер', "EgQIAxAB"),
-        ("ru", 'руош OR ИНМТ OR "И.Н.М.Т." OR КФМОТ', "CAISAhAB"),
-        ("ru", 'руош OR ИНМТ OR "И.Н.М.Т." OR КФМОТ', "EgQIAhAB"),
+        ("ru", '("обжект шоу" OR "обджект шоу" OR "обжект-шоу" OR "обджект-шоу") (серия OR эпизод OR пилот OR трейлер OR тизер OR выпуск)', "EgQIAxAB"),
+        ("ru", 'руош OR ИНМТ OR "И.Н.М.Т." OR КФМОТ OR CFMOT', "CAISAhAB"),
+        ("ru", '(руош OR ИНМТ OR "И.Н.М.Т." OR КФМОТ OR CFMOT) (серия OR эпизод OR трейлер OR тизер OR анимация)', "EgQIAxAB"),
     ]
     now_utc = datetime.now(timezone.utc)
     found: dict[str, dict] = {}
@@ -220,15 +220,22 @@ def _scout_yt_html_search(seen_videos: set[str], deadline: float) -> tuple[list[
                 errors.append("budget")
                 break
             if idx > 0:
-                time.sleep(0.03)
+                time.sleep(0.04)
             try:
                 resp = session.get(
                     "https://www.youtube.com/results",
-                    params={"search_query": query, "sp": sp_code, "hl": "en", "gl": "US"},
+                    params={
+                        "search_query": query,
+                        "sp": sp_code,
+                        "hl": "en",
+                        "gl": "RU" if region == "ru" else "US",
+                    },
                     timeout=REQUEST_TIMEOUT,
                 )
                 if not resp.ok:
                     errors.append(f"{region}:{resp.status_code}")
+                    if resp.status_code in (403, 429):
+                        break
                     continue
                 data = _extract_yt_initial_data(resp.text)
                 if not data:
@@ -253,12 +260,14 @@ def _scout_yt_hashtags(seen_videos: set[str], deadline: float) -> tuple[list[dic
     """Бесплатный сбор свежих видео со страниц хештегов YouTube (0 квоты)."""
     tags = [
         ("en", "objectshow"),
+        ("en", "objectshows"),
         ("en", "bfdi"),
         ("en", "tpot"),
         ("en", "inanimateinsanity"),
         ("en", "animaticbattle"),
         ("ru", "руош"),
         ("ru", "обджектшоу"),
+        ("ru", "обжектшоу"),
         ("ru", "инмт"),
         ("ru", "кфмот"),
     ]
@@ -276,16 +285,18 @@ def _scout_yt_hashtags(seen_videos: set[str], deadline: float) -> tuple[list[dic
                 errors.append("budget")
                 break
             if idx > 0:
-                time.sleep(0.03)
+                time.sleep(0.10)
             try:
                 url = f"https://www.youtube.com/hashtag/{urllib.parse.quote(tag)}"
                 resp = session.get(
                     url,
-                    params={"hl": "en", "gl": "US"},
+                    params={"hl": "en", "gl": "RU" if region == "ru" else "US"},
                     timeout=REQUEST_TIMEOUT,
                 )
                 if not resp.ok:
                     errors.append(f"#{tag}:{resp.status_code}")
+                    if resp.status_code in (403, 429):
+                        break
                     continue
                 data = _extract_yt_initial_data(resp.text)
                 if not data:
