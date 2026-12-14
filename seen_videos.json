@@ -108,7 +108,6 @@
     "QHHY3UiaIY8",
     "EcI6zdsxrKM",
     "F7LpmCDzPr4",
-    "F7LpmCDzPr4",
     "lFFJ472c2iQ",
     "lBvBqFGyW3g",
     "9LgVdFDNAs8",
@@ -329,7 +328,6 @@
     "zeL_z_T-1bA",
     "Hfp41doRHus",
     "MQE12Hmd3ms",
-    "A89DVUHs7Zc",
     "x2tRvdm4XPE",
     "-lRsA3EuH4g",
     "FzzrwfxVwBQ",
@@ -394,7 +392,8 @@
     "rwzNOobkQv4",
     "EeYK9w6_YmA",
     "kkRZmjsEQlQ",
-    "kSpZnhEs0a4"
+    "kSpZnhEs0a4",
+    "KIUtaifmPjc"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -565,7 +564,7 @@
       "count": 513
     }
   },
-  "search_batch": 0,
+  "search_batch": 1,
   "last_audit_ts": 1797197429,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -806,6 +805,6 @@
     "cfmotconfession",
     "wannatalkcf"
   ],
-  "popular_idx": 4,
+  "popular_idx": 6,
   "recent_headlines": []
 }
