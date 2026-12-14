@@ -1,46 +1,5 @@
 [
   {
-    "ts": "2026-12-14 02:02 UTC",
-    "mode": "search",
-    "sent_videos": 4,
-    "sent_news": 0,
-    "errors": {},
-    "yields": {
-      "tg_vids": 0,
-      "tg_posts": 0,
-      "yt_community": 0,
-      "discord": 0,
-      "auto_scouts": 8
-    },
-    "auto_scouts": {
-      "yt_html_search": {
-        "videos": 7,
-        "news": 0,
-        "error": ""
-      },
-      "playlist_rss": {
-        "videos": 0,
-        "news": 0,
-        "error": ""
-      },
-      "fandom_wiki": {
-        "videos": 0,
-        "news": 1,
-        "error": ""
-      },
-      "itch_io": {
-        "videos": 0,
-        "news": 0,
-        "error": ""
-      },
-      "yt_hashtags": {
-        "videos": 0,
-        "news": 0,
-        "error": ""
-      }
-    }
-  },
-  {
     "ts": "2026-12-14 02:16 UTC",
     "mode": "rss",
     "sent_videos": 0,
@@ -249,6 +208,15 @@
   },
   {
     "ts": "2026-12-14 07:45 UTC",
+    "mode": "rss",
+    "sent_videos": 0,
+    "sent_news": 0,
+    "errors": {},
+    "yields": {},
+    "auto_scouts": {}
+  },
+  {
+    "ts": "2026-12-14 08:16 UTC",
     "mode": "rss",
     "sent_videos": 0,
     "sent_news": 0,
