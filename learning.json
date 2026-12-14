@@ -910,6 +910,36 @@
    "cat": "эпизод",
    "t": "YABOTC 18 - \"ONLY 1 CAN WIN IT ALL\" | BOTC S5 E18",
    "ch": "Ezyl?"
+  },
+  {
+   "id": "dR7YSKHtLuc",
+   "cid": "UCZlc4-3ySiApfRFaOM5DDVA",
+   "ts": 1797213715.0580068,
+   "src": "search",
+   "conf": 95,
+   "cat": "эпизод",
+   "t": "BFDI TPOT 9 Fan Remake: The Outbreak - Part 1 Watch object show animation, TPOT 9 episode scenes.",
+   "ch": "zealedits"
+  },
+  {
+   "id": "bteL4krkqCw",
+   "cid": "UCkjQH2REUk9Zn7J7vfBdkqQ",
+   "ts": 1797213741.4344606,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "A Plain Object Show || Episode 3: Tic Tac Toe (Recommended by @Luu-Is-Brekie)",
+   "ch": "¡☆rs0n1st!"
+  },
+  {
+   "id": "aR7XwGBStOc",
+   "cid": "UCi41TT21cvEOMbM-yNc5BWw",
+   "ts": 1797213758.8458977,
+   "src": "auto_yt_html_search",
+   "conf": 100,
+   "cat": "эпизод",
+   "t": "BFDIA: What If Having a Plushie Doomed You?",
+   "ch": "Frofrokacho"
   }
  ],
  "sources": {
@@ -1444,12 +1474,12 @@
   "yt:UCZlc4-3ySiApfRFaOM5DDVA": {
    "kind": "yt",
    "name": "zealedits",
-   "seen": 1.0,
-   "picked": 0.0,
+   "seen": 1.9751672647824905,
+   "picked": 1.0,
    "hits": 0.0,
    "judged": 0.0,
-   "rejected": 1.0,
-   "ts": 1797072664.6477578,
+   "rejected": 0.9751672647824905,
+   "ts": 1797213715.057981,
    "first": 1797072664.6477578
   },
   "yt:UCie9scAvU1Sir_roaCiYPdA": {
@@ -2852,12 +2882,12 @@
   "n:ii wiki": {
    "kind": "n",
    "name": "II Wiki",
-   "seen": 1.999997751637209,
+   "seen": 2.994241983393846,
    "picked": 0.0,
    "hits": 0.0,
    "judged": 0.0,
    "rejected": 0.0,
-   "ts": 1797197600.311952,
+   "ts": 1797213766.2258902,
    "first": 1797197587.7004251
   },
   "yt:UCfgH_bgwZEZg8_Ed5YCxSZQ": {
@@ -2936,6 +2966,61 @@
    "rejected": 0.0,
    "ts": 1797202966.4101222,
    "first": 1797202966.4101222
+  },
+  "yt:UCnVsLJNrrtiS4q8J3E_Pe-g": {
+   "kind": "yt",
+   "name": "The Henry Show",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797213732.3143635,
+   "first": 1797213732.3143635
+  },
+  "yt:UCkjQH2REUk9Zn7J7vfBdkqQ": {
+   "kind": "yt",
+   "name": "¡☆rs0n1st!",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797213741.4344409,
+   "first": 1797213741.4344409
+  },
+  "yt:UCQ8BdZMeiYe2Q86fYi9LkXw": {
+   "kind": "yt",
+   "name": "Animation Determination",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797213750.1314418,
+   "first": 1797213750.1314418
+  },
+  "yt:UCi41TT21cvEOMbM-yNc5BWw": {
+   "kind": "yt",
+   "name": "Frofrokacho",
+   "seen": 1.0,
+   "picked": 1.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 0.0,
+   "ts": 1797213758.8458822,
+   "first": 1797213758.8458822
+  },
+  "yt:UCjHlvqMjtNnUWjBeCie8h4w": {
+   "kind": "yt",
+   "name": "PearlTheFan2021",
+   "seen": 1.0,
+   "picked": 0.0,
+   "hits": 0.0,
+   "judged": 0.0,
+   "rejected": 1.0,
+   "ts": 1797213762.188242,
+   "first": 1797213762.188242
   }
  },
  "channel_cache": {},
@@ -4117,6 +4202,53 @@
     "летию",
     "трибьют"
    ]
+  },
+  {
+   "ts": 1797213715.0580404,
+   "t": [
+    "1",
+    "9",
+    "animation",
+    "bfdi",
+    "episode",
+    "fan",
+    "object",
+    "outbreak",
+    "part",
+    "remake",
+    "scenes",
+    "show",
+    "the",
+    "tpot",
+    "watch"
+   ]
+  },
+  {
+   "ts": 1797213741.4344943,
+   "t": [
+    "3",
+    "brekie",
+    "episode",
+    "luu",
+    "object",
+    "plain",
+    "recommended",
+    "show",
+    "tac",
+    "tic",
+    "toe"
+   ]
+  },
+  {
+   "ts": 1797213758.8459594,
+   "t": [
+    "bfdia",
+    "doomed",
+    "having",
+    "plushie",
+    "what",
+    "you"
+   ]
   }
  ],
  "terms": {
@@ -4262,7 +4394,7 @@
   "last_daily": 1797159761.1631567,
   "graph_cursor": 0,
   "adds": {
-   "day": "2026-12-13",
+   "day": "2026-12-14",
    "yt": 0,
    "tg": 0
   }

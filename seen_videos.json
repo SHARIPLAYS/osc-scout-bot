@@ -363,7 +363,15 @@
     "SgqJGMGADoc",
     "oCxwQk0y18c",
     "3P8hcLCM8jo",
-    "1bDNpcoEaho"
+    "1bDNpcoEaho",
+    "dR7YSKHtLuc",
+    "pk-OfNI9xZA",
+    "bteL4krkqCw",
+    "8eTCSiPSdkQ",
+    "jV-CXTZ-Hdc",
+    "aR7XwGBStOc",
+    "_m3BFQCZ_ZE",
+    "iz1Y2c6Tqew"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -476,9 +484,18 @@
     "wiki:II Wiki:289231",
     "tg:YEAH_THIS_SHITPOSTS/4006",
     "tg:gl1tchwtfuck/2331",
-    "tg:renzi_mix/1225"
+    "tg:renzi_mix/1225",
+    "wiki:II Wiki:289356"
   ],
-  "premieres": {},
+  "premieres": {
+    "6vrJHZIUoSI": {
+      "scheduled": "2026-12-18T23:00:00Z",
+      "title": "TINAJS:) 4: Search Party",
+      "channel": "The Nest",
+      "region_hint": "ru",
+      "source": "search"
+    }
+  },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
       "count": 1622
@@ -487,7 +504,7 @@
       "count": 513
     }
   },
-  "search_batch": 0,
+  "search_batch": 1,
   "last_audit_ts": 1797197429,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -625,6 +642,6 @@
     "osfdlv",
     "oscrisesmod"
   ],
-  "popular_idx": 4,
+  "popular_idx": 0,
   "tg_update_offset": 244768726
 }
