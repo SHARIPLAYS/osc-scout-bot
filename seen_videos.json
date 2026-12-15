@@ -402,7 +402,10 @@
     "sodNBoHCgmg",
     "Yqex7obfhh8",
     "b3xOvIBvqn0",
-    "E2D6ObHA13c"
+    "E2D6ObHA13c",
+    "Nlv7yp43kSc",
+    "-2M4lGeM0Ro",
+    "qJFlfAimtPY"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -572,7 +575,8 @@
     "tg:AnimationEpicRus/971",
     "tg:jacknjellifyRUS/2174",
     "tg:evgeshichpillow/24111",
-    "ytpost:UgkxdiaamrToOnwRkGtiBOpsPIVAR04wSGCC"
+    "ytpost:UgkxdiaamrToOnwRkGtiBOpsPIVAR04wSGCC",
+    "ytpost:UgkxBQi4yTJea4SXiYNziEQf2gI42KCu-wG2"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -591,7 +595,7 @@
       "count": 513
     }
   },
-  "search_batch": 6,
+  "search_batch": 7,
   "last_audit_ts": 1797289264,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -861,7 +865,7 @@
     "bztzconf",
     "pointthe"
   ],
-  "popular_idx": 16,
+  "popular_idx": 18,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -869,6 +873,10 @@
     "СКОРО ОТКРЫТИЕ НАБОРА СУБТИТРЕРОВ В ИНИК",
     "THE DAILY OBJECT SHOW: BREAKDOWN — STORY TWO",
     "БЗТЗ LIVE 2026",
-    "МЕРЧ BFDI СНОВА В ПРОДАЖЕ"
+    "МЕРЧ BFDI СНОВА В ПРОДАЖЕ",
+    "MELON SANDBOX SHOW 4 ЭПИЗОД",
+    "BATTLE FOR YOUR LIFE 6 ЭПИЗОД",
+    "RACE TO FISH GO! OBJECT: OUT OF PLACE 1 ЭПИЗОД",
+    "НОВЫЙ ТИЗЕР ОТ JACKNJELLIFY"
   ]
 }
