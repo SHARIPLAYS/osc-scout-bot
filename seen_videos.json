@@ -407,7 +407,9 @@
     "-2M4lGeM0Ro",
     "qJFlfAimtPY",
     "_QOA36qwKMA",
-    "AuLf_XkGtOA"
+    "AuLf_XkGtOA",
+    "CmyS9Wh2NeI",
+    "yldKhW2RzJ4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -591,7 +593,14 @@
     "tg:BlueWorld5444/2217",
     "tg:treecooolomg/161",
     "tg:telezhka_mafeyka/502",
-    "tg:evgeshichpillow/24114"
+    "tg:evgeshichpillow/24114",
+    "tg:sveenYT/1134",
+    "tg:evgeshichpillow/24115",
+    "tg:zaprernichenel/349",
+    "tg:kniverv1914/2367",
+    "tg:CIDIILMFAO/82",
+    "ytpost:Ugkx1MXjBHVdbbrCV5RoTCIqUxWCIYlswKbE",
+    "ytpost:Ugkx8dh1-B3xcjPxODsQUh8OpTOCh5CmTC-3"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -610,7 +619,7 @@
       "count": 513
     }
   },
-  "search_batch": 13,
+  "search_batch": 14,
   "last_audit_ts": 1797289264,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -864,6 +873,15 @@
     ],
     "TeficChannel": [
       "BlueWorld5444"
+    ],
+    "diaphragmdiaph": [
+      "Four45canon"
+    ],
+    "DEVICECONNECTION": [
+      "InljShou"
+    ],
+    "EVILsyrnik": [
+      "pontiusOSC"
     ]
   },
   "tg_candidates_notified": [
@@ -883,7 +901,7 @@
     "bztzconf",
     "pointthe"
   ],
-  "popular_idx": 30,
+  "popular_idx": 32,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -896,6 +914,10 @@
     "BATTLE FOR YOUR LIFE 6 ЭПИЗОД",
     "RACE TO FISH GO! OBJECT: OUT OF PLACE 1 ЭПИЗОД",
     "НОВЫЙ ТИЗЕР ОТ JACKNJELLIFY",
-    "ALL IN MY HEAD 2: DON'T GET TOO ATTACHED"
+    "ALL IN MY HEAD 2: DON'T GET TOO ATTACHED",
+    "REALLY COOL OBJECT SHOW 1 ЭПИЗОД",
+    "ПРОГРЕСС ОЗВУЧКИ ШСЛ 3",
+    "АНОНС ВИНИЛОВОГО САУНДТРЕКА ONE",
+    "АНОНС МЕРЧА ИЛИ ПРОЕКТА LIGHT UP 2027"
   ]
 }
