@@ -409,7 +409,15 @@
     "_QOA36qwKMA",
     "AuLf_XkGtOA",
     "CmyS9Wh2NeI",
-    "yldKhW2RzJ4"
+    "yldKhW2RzJ4",
+    "K9o3BcVElyI",
+    "OFvRXhWMBJY",
+    "aF1MhZLNJ6I",
+    "JLYmCaqSaFs",
+    "gLC4KaU-q-0",
+    "sp1AzUG6_Ao",
+    "Wgqt-o8BMdw",
+    "bQ1d3k1RGp4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -600,7 +608,9 @@
     "tg:kniverv1914/2367",
     "tg:CIDIILMFAO/82",
     "ytpost:Ugkx1MXjBHVdbbrCV5RoTCIqUxWCIYlswKbE",
-    "ytpost:Ugkx8dh1-B3xcjPxODsQUh8OpTOCh5CmTC-3"
+    "ytpost:Ugkx8dh1-B3xcjPxODsQUh8OpTOCh5CmTC-3",
+    "tg:toxicShroom/2842",
+    "tg:evgeshichpillow/24116"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -619,8 +629,8 @@
       "count": 513
     }
   },
-  "search_batch": 14,
-  "last_audit_ts": 1797289264,
+  "search_batch": 15,
+  "last_audit_ts": 1797375675,
   "tg_candidates": {
     "Boskachalpablo": [
       "bntrchannel"
@@ -882,6 +892,9 @@
     ],
     "EVILsyrnik": [
       "pontiusOSC"
+    ],
+    "oscmoscowconfession": [
+      "AnimationEpicRus"
     ]
   },
   "tg_candidates_notified": [
@@ -901,7 +914,7 @@
     "bztzconf",
     "pointthe"
   ],
-  "popular_idx": 32,
+  "popular_idx": 34,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
