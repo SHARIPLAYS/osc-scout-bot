@@ -406,7 +406,8 @@
     "Nlv7yp43kSc",
     "-2M4lGeM0Ro",
     "qJFlfAimtPY",
-    "_QOA36qwKMA"
+    "_QOA36qwKMA",
+    "AuLf_XkGtOA"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -583,7 +584,14 @@
     "tg:YEAH_THIS_SHITPOSTS/4009",
     "tg:objecthub/1693",
     "tg:podvalDangery/99",
-    "tg:bntrchannel/5891"
+    "tg:bntrchannel/5891",
+    "discord:1582418862652260387",
+    "tg:bfatogcru/4020",
+    "tg:BlueWorld5444/2219",
+    "tg:BlueWorld5444/2217",
+    "tg:treecooolomg/161",
+    "tg:telezhka_mafeyka/502",
+    "tg:evgeshichpillow/24114"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -602,7 +610,7 @@
       "count": 513
     }
   },
-  "search_batch": 12,
+  "search_batch": 13,
   "last_audit_ts": 1797289264,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -853,6 +861,9 @@
     ],
     "reiseam": [
       "susevich_org"
+    ],
+    "TeficChannel": [
+      "BlueWorld5444"
     ]
   },
   "tg_candidates_notified": [
@@ -872,7 +883,7 @@
     "bztzconf",
     "pointthe"
   ],
-  "popular_idx": 28,
+  "popular_idx": 30,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -884,6 +895,7 @@
     "MELON SANDBOX SHOW 4 ЭПИЗОД",
     "BATTLE FOR YOUR LIFE 6 ЭПИЗОД",
     "RACE TO FISH GO! OBJECT: OUT OF PLACE 1 ЭПИЗОД",
-    "НОВЫЙ ТИЗЕР ОТ JACKNJELLIFY"
+    "НОВЫЙ ТИЗЕР ОТ JACKNJELLIFY",
+    "ALL IN MY HEAD 2: DON'T GET TOO ATTACHED"
   ]
 }
