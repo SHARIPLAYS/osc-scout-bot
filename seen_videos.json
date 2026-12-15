@@ -581,7 +581,8 @@
     "tg:Nnd_Gradient/2329",
     "tg:vioderthechanel/3043",
     "tg:YEAH_THIS_SHITPOSTS/4009",
-    "tg:objecthub/1693"
+    "tg:objecthub/1693",
+    "tg:podvalDangery/99"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -600,7 +601,7 @@
       "count": 513
     }
   },
-  "search_batch": 10,
+  "search_batch": 11,
   "last_audit_ts": 1797289264,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -870,7 +871,7 @@
     "bztzconf",
     "pointthe"
   ],
-  "popular_idx": 24,
+  "popular_idx": 26,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
