@@ -616,7 +616,9 @@
     "ytpost:Ugkx8dh1-B3xcjPxODsQUh8OpTOCh5CmTC-3",
     "tg:toxicShroom/2842",
     "tg:evgeshichpillow/24116",
-    "ytpost:UgkxbaxPNwFcFJwHXDL5IQJQntj9dXNrEdrO"
+    "ytpost:UgkxbaxPNwFcFJwHXDL5IQJQntj9dXNrEdrO",
+    "tg:toxicShroom/2843",
+    "tg:itsdot99/12185"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -625,6 +627,13 @@
       "channel": "The Nest",
       "region_hint": "ru",
       "source": "search"
+    },
+    "ce3elZOvQnU": {
+      "scheduled": "2026-12-16T12:00:00Z",
+      "title": "ИЗМА0 1: Начало! (Переделка)",
+      "channel": "Святи4",
+      "region_hint": "ru",
+      "source": "telegram"
     }
   },
   "playlists": {
@@ -635,7 +644,7 @@
       "count": 513
     }
   },
-  "search_batch": 17,
+  "search_batch": 18,
   "last_audit_ts": 1797375675,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -920,7 +929,7 @@
     "bztzconf",
     "pointthe"
   ],
-  "popular_idx": 38,
+  "popular_idx": 40,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
