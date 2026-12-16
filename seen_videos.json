@@ -422,7 +422,8 @@
     "LEBkK69arQk",
     "qxaVuPA7zEY",
     "bs6pju55E8Y",
-    "sFjQ1-Q5NHY"
+    "sFjQ1-Q5NHY",
+    "nYL4eTPqrNg"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -644,7 +645,7 @@
       "count": 513
     }
   },
-  "search_batch": 18,
+  "search_batch": 19,
   "last_audit_ts": 1797375675,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -771,7 +772,8 @@
       "sveenYT"
     ],
     "TFaoru": [
-      "TFaoruChannel"
+      "TFaoruChannel",
+      "itsdot99"
     ],
     "bztjcf": [
       "osfdlv",
@@ -927,9 +929,10 @@
     "mrpad_news",
     "melonix19",
     "bztzconf",
-    "pointthe"
+    "pointthe",
+    "tfaoru"
   ],
-  "popular_idx": 40,
+  "popular_idx": 42,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -950,6 +953,7 @@
     "OBJECT WORLDWIDE: REIGN OF THE BIKER",
     "CBA 2* - MEANWHILE IN ANOTHER TIMELINE",
     "BATTLE FOR OVEN 106 ЭПИЗОД",
-    "BATTLE FOR DINNER 10 ЭПИЗОД"
+    "BATTLE FOR DINNER 10 ЭПИЗОД",
+    "TKB 5 СЕЗОН 13 ЭПИЗОД"
   ]
 }
