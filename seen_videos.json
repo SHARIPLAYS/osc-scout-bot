@@ -429,7 +429,10 @@
     "ce3elZOvQnU",
     "04rlbMuurCs",
     "c_u23IVFZO0",
-    "qSjzRAT4gVY"
+    "qSjzRAT4gVY",
+    "LXYMa45krME",
+    "3Br1syJlZZg",
+    "KysZ8ZUdsik"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -634,13 +637,23 @@
     "tg:mainamaina69/632",
     "tg:InljShou/612",
     "tg:bntrchannel/5895",
-    "tg:treecooolomg/163"
+    "tg:treecooolomg/163",
+    "tg:dimlandiya/2256",
+    "tg:YEAH_THIS_SHITPOSTS/4016",
+    "tg:antftz/312"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
       "scheduled": "2026-12-18T23:00:00Z",
       "title": "TINAJS:) 4: Search Party",
       "channel": "The Nest",
+      "region_hint": "ru",
+      "source": "search"
+    },
+    "bRnsalthIOQ": {
+      "scheduled": "2026-12-16T19:00:00Z",
+      "title": "Object Q-Tip 4: This Is The Debut Episode",
+      "channel": "The Stuff of Stuff",
       "region_hint": "ru",
       "source": "search"
     }
@@ -653,7 +666,7 @@
       "count": 513
     }
   },
-  "search_batch": 21,
+  "search_batch": 22,
   "last_audit_ts": 1797375675,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -791,7 +804,8 @@
       "osfdlv"
     ],
     "europestepan": [
-      "YEAH_THIS_SHITPOSTS"
+      "YEAH_THIS_SHITPOSTS",
+      "antftz"
     ],
     "sevashka2": [
       "meren_yayaaa"
@@ -943,9 +957,10 @@
     "bztzconf",
     "pointthe",
     "tfaoru",
-    "polmamki"
+    "polmamki",
+    "europestepan"
   ],
-  "popular_idx": 46,
+  "popular_idx": 48,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -969,6 +984,9 @@
     "BATTLE FOR DINNER 10 ЭПИЗОД",
     "TKB 5 СЕЗОН 13 ЭПИЗОД",
     "OBCHAINICLE 1 ЭПИЗОД",
-    "ИЗМА0: 1 ЭПИЗОД (ПЕРЕДЕЛКА)"
+    "ИЗМА0: 1 ЭПИЗОД (ПЕРЕДЕЛКА)",
+    "OBJECT SKETCH: СБОРНИК ЭПИЗОДОВ",
+    "TOS 7 ЭПИЗОД",
+    "РЕЛИЗ ТРИБЬЮТ-АЛЬБОМА «ТУЗИК TRIBUTE» ОТ Т/О «УТЮГИ ГЕНГ»"
   ]
 }
