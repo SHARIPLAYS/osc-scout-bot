@@ -425,7 +425,8 @@
     "sFjQ1-Q5NHY",
     "nYL4eTPqrNg",
     "ECNKnpc7I54",
-    "Oz1R2xFPrE8"
+    "Oz1R2xFPrE8",
+    "ce3elZOvQnU"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -633,13 +634,6 @@
       "channel": "The Nest",
       "region_hint": "ru",
       "source": "search"
-    },
-    "ce3elZOvQnU": {
-      "scheduled": "2026-12-16T12:00:00Z",
-      "title": "ИЗМА0 1: Начало! (Переделка)",
-      "channel": "Святи4",
-      "region_hint": "ru",
-      "source": "telegram"
     }
   },
   "playlists": {
@@ -963,6 +957,7 @@
     "BATTLE FOR OVEN 106 ЭПИЗОД",
     "BATTLE FOR DINNER 10 ЭПИЗОД",
     "TKB 5 СЕЗОН 13 ЭПИЗОД",
-    "OBCHAINICLE 1 ЭПИЗОД"
+    "OBCHAINICLE 1 ЭПИЗОД",
+    "ИЗМА0: 1 ЭПИЗОД (ПЕРЕДЕЛКА)"
   ]
 }
