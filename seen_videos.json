@@ -640,7 +640,8 @@
     "tg:treecooolomg/163",
     "tg:dimlandiya/2256",
     "tg:YEAH_THIS_SHITPOSTS/4016",
-    "tg:antftz/312"
+    "tg:antftz/312",
+    "ytpost:Ugkx3qLG4HVYiIrm1vtdFmkKLY8DjifHQ1j-"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -666,7 +667,7 @@
       "count": 513
     }
   },
-  "search_batch": 22,
+  "search_batch": 23,
   "last_audit_ts": 1797375675,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -938,6 +939,12 @@
     ],
     "OTok_SP": [
       "archilandu"
+    ],
+    "slay_awards": [
+      "sveenYT"
+    ],
+    "BotovodX": [
+      "sveenYT"
     ]
   },
   "tg_candidates_notified": [
@@ -960,7 +967,7 @@
     "polmamki",
     "europestepan"
   ],
-  "popular_idx": 48,
+  "popular_idx": 50,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -987,6 +994,7 @@
     "ИЗМА0: 1 ЭПИЗОД (ПЕРЕДЕЛКА)",
     "OBJECT SKETCH: СБОРНИК ЭПИЗОДОВ",
     "TOS 7 ЭПИЗОД",
-    "РЕЛИЗ ТРИБЬЮТ-АЛЬБОМА «ТУЗИК TRIBUTE» ОТ Т/О «УТЮГИ ГЕНГ»"
+    "РЕЛИЗ ТРИБЬЮТ-АЛЬБОМА «ТУЗИК TRIBUTE» ОТ Т/О «УТЮГИ ГЕНГ»",
+    "НОВЫЙ ТИЗЕР TDOS"
   ]
 }
