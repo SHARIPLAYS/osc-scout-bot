@@ -426,7 +426,8 @@
     "nYL4eTPqrNg",
     "ECNKnpc7I54",
     "Oz1R2xFPrE8",
-    "ce3elZOvQnU"
+    "ce3elZOvQnU",
+    "04rlbMuurCs"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -625,7 +626,13 @@
     "tg:itsdot99/12185",
     "tg:Nnd_Gradient/2336",
     "tg:TheAnarchyOfLopatos/13172",
-    "tg:treecooolomg/162"
+    "tg:treecooolomg/162",
+    "tg:susevich_org/468",
+    "tg:shokoladnikkks/19556",
+    "tg:mainamaina69/632",
+    "tg:InljShou/612",
+    "tg:bntrchannel/5895",
+    "tg:treecooolomg/163"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -638,13 +645,13 @@
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1622
+      "count": 1623
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 20,
+  "search_batch": 21,
   "last_audit_ts": 1797375675,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -886,7 +893,8 @@
       "sveenYT"
     ],
     "polmamki": [
-      "evgeshichpillow"
+      "evgeshichpillow",
+      "shokoladnikkks"
     ],
     "onesbeloved": [
       "jacknjellifyRUS"
@@ -932,9 +940,10 @@
     "melonix19",
     "bztzconf",
     "pointthe",
-    "tfaoru"
+    "tfaoru",
+    "polmamki"
   ],
-  "popular_idx": 44,
+  "popular_idx": 46,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
