@@ -423,7 +423,9 @@
     "qxaVuPA7zEY",
     "bs6pju55E8Y",
     "sFjQ1-Q5NHY",
-    "nYL4eTPqrNg"
+    "nYL4eTPqrNg",
+    "ECNKnpc7I54",
+    "Oz1R2xFPrE8"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -619,7 +621,10 @@
     "tg:evgeshichpillow/24116",
     "ytpost:UgkxbaxPNwFcFJwHXDL5IQJQntj9dXNrEdrO",
     "tg:toxicShroom/2843",
-    "tg:itsdot99/12185"
+    "tg:itsdot99/12185",
+    "tg:Nnd_Gradient/2336",
+    "tg:TheAnarchyOfLopatos/13172",
+    "tg:treecooolomg/162"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -645,7 +650,7 @@
       "count": 513
     }
   },
-  "search_batch": 19,
+  "search_batch": 20,
   "last_audit_ts": 1797375675,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -912,6 +917,9 @@
     ],
     "oscmoscowconfession": [
       "AnimationEpicRus"
+    ],
+    "OTok_SP": [
+      "archilandu"
     ]
   },
   "tg_candidates_notified": [
@@ -932,7 +940,7 @@
     "pointthe",
     "tfaoru"
   ],
-  "popular_idx": 42,
+  "popular_idx": 44,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -954,6 +962,7 @@
     "CBA 2* - MEANWHILE IN ANOTHER TIMELINE",
     "BATTLE FOR OVEN 106 ЭПИЗОД",
     "BATTLE FOR DINNER 10 ЭПИЗОД",
-    "TKB 5 СЕЗОН 13 ЭПИЗОД"
+    "TKB 5 СЕЗОН 13 ЭПИЗОД",
+    "OBCHAINICLE 1 ЭПИЗОД"
   ]
 }
