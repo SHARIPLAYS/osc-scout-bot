@@ -670,7 +670,9 @@
     "tg:susevich_org/471",
     "tg:toxicShroom/2844",
     "tg:dimlandiya/2259",
-    "tg:Izi_fizi_OS/251"
+    "tg:Izi_fizi_OS/251",
+    "discord:1583075428732772364",
+    "tg:krytoe_mango_art/268"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -679,6 +681,13 @@
       "channel": "The Nest",
       "region_hint": "ru",
       "source": "search"
+    },
+    "dM7Kqpo8MiM": {
+      "scheduled": "2026-12-19T01:00:00Z",
+      "title": "Ultimate Inanimate Battle 9: A Visitor Has Arrived",
+      "channel": "Aiden",
+      "region_hint": "en",
+      "source": "discord"
     }
   },
   "playlists": {
@@ -689,7 +698,7 @@
       "count": 513
     }
   },
-  "search_batch": 32,
+  "search_batch": 33,
   "last_audit_ts": 1797465756,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -995,7 +1004,7 @@
     "polmamki",
     "europestepan"
   ],
-  "popular_idx": 68,
+  "popular_idx": 70,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
