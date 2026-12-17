@@ -1184,6 +1184,8 @@ def _fetch_single_tg_channel(
 
         text_el = msg.select_one(".tgme_widget_message_text")
         text = text_el.get_text("\n", strip=True) if text_el else ""
+        if SECOND_FOOTER_TEXT.lower() in text.lower():
+        continue
         hrefs = [a.get("href", "") for a in msg.select("a[href]")]
         hrefs_str = " ".join(hrefs)
         post_url = f"https://t.me/{data_post}"
