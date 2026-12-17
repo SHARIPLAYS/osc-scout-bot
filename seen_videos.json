@@ -672,7 +672,9 @@
     "tg:dimlandiya/2259",
     "tg:Izi_fizi_OS/251",
     "discord:1583075428732772364",
-    "tg:krytoe_mango_art/268"
+    "tg:krytoe_mango_art/268",
+    "tg:archilandu/13713",
+    "tg:telezhka_mafeyka/509"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -698,7 +700,7 @@
       "count": 513
     }
   },
-  "search_batch": 34,
+  "search_batch": 35,
   "last_audit_ts": 1797465756,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -982,6 +984,9 @@
     ],
     "KirunoOfficial": [
       "just_bambichannel"
+    ],
+    "droppedgutz": [
+      "archilandu"
     ]
   },
   "tg_candidates_notified": [
@@ -1004,7 +1009,7 @@
     "polmamki",
     "europestepan"
   ],
-  "popular_idx": 72,
+  "popular_idx": 74,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
