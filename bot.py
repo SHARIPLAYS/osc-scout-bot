@@ -33,6 +33,31 @@ YT_API_KEY = os.environ.get("YT_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 WATCH_EMOJI_ID = "5341668817653226478"
+TG_SECOND_CHAT_ID = os.environ.get("TG_SECOND_CHAT_ID", "").strip()
+TG_SECOND_THREAD_ID = os.environ.get("TG_SECOND_THREAD_ID", "").strip()
+
+SECOND_FOOTER_EMOJI_ID = "5416079628567598018"
+SECOND_FOOTER_URL = "https://t.me/bedaroscnews"
+SECOND_FOOTER_TEXT = "BEDAR NEWS ▷ Подписаться!"
+SECOND_LINK_LABEL = "!!!Ссылка!!!"
+
+CATEGORY_EMOJIS = {
+    "эпизод": "🎬",
+    "мини-эпизод": "🎞",
+    "пилот": "🚀",
+    "трейлер": "🔥",
+    "интро": "🎵",
+    "кемп": "🏕",
+    "релиз": "📢",
+    "драма": "⚡",
+    "производство": "🛠",
+    "ивент": "🎉",
+    "мета": "📡",
+    "тренд": "📈",
+    "премьера": "⏰",
+    "новость": "📰",
+    "другое": "✨",
+}
 GEMINI_MODELS = (
     "gemini-3.5-flash-lite",
     "gemini-3.5-flash",
@@ -197,7 +222,9 @@ class VideoVerdict(BaseModel):
     region: Literal["ru", "en", "other"]
     category: Literal["эпизод", "мини-эпизод", "пилот", "трейлер", "интро", "кемп", "новость", "другое"]
     confidence: int
+    emoji: str
     headline_ru: str
+    underline_phrases: list[str]
     summary_ru: str
 
 
@@ -205,7 +232,9 @@ class NewsVerdict(BaseModel):
     is_important_news: bool
     region: Literal["ru", "en", "other"]
     confidence: int
+    emoji: str
     headline_ru: str
+    underline_phrases: list[str]
     summary_ru: str
 
 
@@ -213,7 +242,9 @@ class DigestNewsItem(BaseModel):
     post_indices: list[int]
     category: Literal["релиз", "драма", "производство", "ивент", "мета", "тренд"]
     confidence: int
+    emoji: str
     headline_ru: str
+    underline_phrases: list[str]
     summary_ru: str
 
 
@@ -1660,8 +1691,9 @@ def evaluate_video_with_gemini(
         "- Пиши в первую очередь о САМОМ ШОУ И ВЫПУСКЕ: что это за проект, какой сезон/эпизод, "
         "какие у него стиль, сеттинг, юмор или особенности. Комментарии используй только как дополнение "
         "к описанию шоу, не пиши шаблонные «Зрители в восторге» и не спойлери сюжет/голосование.\n"
-        "- headline_ru: короткий заголовок КАПСОМ, например «CITYWIDE OBJECT SHOW: GOOD MORNING, CITY!» "
-        "или «A SATURATED OBJECT SHOW 1 ЭПИЗОД».\n"
+        "- emoji: один стандартный Unicode-эмодзи, лучше всего подходящий к контексту поста (например 🎬, 🔥, ⚡, 🎵, 🏆, 🚨, 📢).\n"
+        "- headline_ru: короткий живой заголовок в обычном регистре (не капсом; капс допустим только для аббревиатур вроде BFDI, ИНМТ, TDOS).\n"
+        "- underline_phrases: 1-2 самых важных слова или коротких словосочетания ТОЧНО из headline_ru, которые стоит подчеркнуть для акцента.\n"
         "- confidence: твоя уверенность (0-100) в значении is_object_show.\n\n"
         f"Название: {video['title']}\n"
         f"Канал: {video['channel']}\n"
