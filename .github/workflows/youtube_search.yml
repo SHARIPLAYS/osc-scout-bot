@@ -44,6 +44,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          TG_SECOND_CHAT_ID: ${{ secrets.TG_SECOND_CHAT_ID }}
+          TG_SECOND_THREAD_ID: ${{ secrets.TG_SECOND_THREAD_ID }}
         run: python bot.py --mode search
 
       - name: Save state
