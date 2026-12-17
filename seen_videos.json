@@ -666,7 +666,8 @@
     "tg:YEAH_THIS_SHITPOSTS/4019",
     "tg:bntrchannel/5896",
     "tg:TFaoruChannel/2264",
-    "tg:susevich_org/471"
+    "tg:susevich_org/471",
+    "tg:toxicShroom/2844"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -685,7 +686,7 @@
       "count": 513
     }
   },
-  "search_batch": 29,
+  "search_batch": 30,
   "last_audit_ts": 1797465756,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -966,6 +967,9 @@
     ],
     "thesesha_45": [
       "just_bambichannel"
+    ],
+    "KirunoOfficial": [
+      "just_bambichannel"
     ]
   },
   "tg_candidates_notified": [
@@ -988,7 +992,7 @@
     "polmamki",
     "europestepan"
   ],
-  "popular_idx": 62,
+  "popular_idx": 64,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
