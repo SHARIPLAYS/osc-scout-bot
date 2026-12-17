@@ -696,7 +696,18 @@
     "tg:yoylevision/10174",
     "tg:yoylecity/15573",
     "tg:yoylecity/15569",
-    "tg:yoylevision/10177"
+    "tg:yoylevision/10177",
+    "tg:antftz/317",
+    "tg:itsdot99/12288",
+    "tg:yoylecity/15576",
+    "tg:evgeshichpillow/24126",
+    "tg:shokoladnikkks/19611",
+    "tg:evgeshichpillow/24125",
+    "tg:evgeshichpillow/24124",
+    "tg:yoylecity/15574",
+    "tg:yoylevision/10180",
+    "tg:yoylevision/10187",
+    "ytpost:Ugkxe54rJ6QKiAQgRCdsSB-4nXCM4dtYyLOU"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -722,7 +733,7 @@
       "count": 513
     }
   },
-  "search_batch": 39,
+  "search_batch": 40,
   "last_audit_ts": 1797465756,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -788,7 +799,8 @@
       "QuazariousKH"
     ],
     "olegtunez": [
-      "evgeshichpillow"
+      "evgeshichpillow",
+      "itsdot99"
     ],
     "ptcp_cf": [
       "AnimationEpicRus"
@@ -1036,6 +1048,12 @@
     ],
     "wishyouoleg": [
       "shokoladnikkks"
+    ],
+    "ilovesex666": [
+      "shokoladnikkks"
+    ],
+    "anthropocene_album": [
+      "TFaoruChannel"
     ]
   },
   "tg_candidates_notified": [
@@ -1056,9 +1074,10 @@
     "pointthe",
     "tfaoru",
     "polmamki",
-    "europestepan"
+    "europestepan",
+    "olegtunez"
   ],
-  "popular_idx": 82,
+  "popular_idx": 84,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1098,6 +1117,10 @@
     "Вышел четвёртый эпизод шоу Singapore Object Show с неожиданными поворотами",
     "Вышел новый эпизод К.З.П.Ж.2",
     "вышел первый сезон предновогоднего обджект-шоу от Mot_chr",
-    "Возможный выход IDFB 2 уже в эти выходные"
+    "Возможный выход IDFB 2 уже в эти выходные",
+    "Состоялся релиз музыкального альбома olegtunez — r3b00t",
+    "Группа плм выпустила новый альбом коммершл",
+    "Стартовало голосование в первом полуфинале Йойлвидения НГ 2027",
+    "Продолжение 10 сезона The Daily Object Show выйдет на следующей неделе"
   ]
 }
