@@ -1808,7 +1808,200 @@ def _tg_post(method: str, payload: dict, retries: int = 3) -> requests.Response 
             print(f"[WARN] Telegram сетевая ошибка ({method}, попытка {attempt}/{retries}): {exc}", flush=True)
             time.sleep(2 * attempt)
     return None
+def _parse_optional_int(value: str) -> int | None:
+    return int(value) if value.strip().isdigit() else None
 
+
+def _extract_file_ids(resp: requests.Response | None) -> tuple[str | None, str | None]:
+    """Забирает (photo_file_id, video_file_id) из ответа первого чата, чтобы не заливать MP4 дважды."""
+    if resp is None or not resp.ok:
+        return None, None
+    try:
+        result = resp.json().get("result")
+    except Exception:
+        return None, None
+
+    photo_id: str | None = None
+    video_id: str | None = None
+    messages = result if isinstance(result, list) else ([result] if isinstance(result, dict) else [])
+    for msg in messages:
+        if not isinstance(msg, dict):
+            continue
+        if not photo_id and msg.get("photo"):
+            photo_id = msg["photo"][-1].get("file_id")
+        if not video_id and msg.get("video"):
+            video_id = msg["video"].get("file_id")
+    return photo_id, video_id
+
+
+def _clean_emoji(raw: str | None, fallback: str = "📰") -> str:
+    s = (raw or "").strip()
+    return s if 1 <= len(s) <= 8 else fallback
+
+
+def _render_underlined_html(headline: str, phrases: list[str] | None) -> str:
+    """Безопасно экранирует заголовок и оборачивает выбранные слова в <u>...</u>."""
+    clean_phrases = sorted(
+        {p.strip() for p in (phrases or []) if p and len(p.strip()) >= 2},
+        key=len,
+        reverse=True,
+    )
+    if not clean_phrases:
+        return html.escape(headline)
+
+    pattern = re.compile(
+        r"(?<![A-Za-zА-Яа-яЁё0-9])(?:"
+        + "|".join(re.escape(p) for p in clean_phrases)
+        + r")(?![A-Za-zА-Яа-яЁё0-9])",
+        re.IGNORECASE,
+    )
+    parts: list[str] = []
+    last = 0
+    for m in pattern.finditer(headline):
+        parts.append(html.escape(headline[last : m.start()]))
+        parts.append(f"<u>{html.escape(m.group(0))}</u>")
+        last = m.end()
+    parts.append(html.escape(headline[last:]))
+    return "".join(parts)
+
+
+def _build_second_chat_caption(
+    headline: str,
+    summary: str,
+    url: str,
+    emoji: str = "📰",
+    underline_phrases: list[str] | None = None,
+    max_visible_len: int = 1024,
+) -> str:
+    em = _clean_emoji(emoji)
+    hl = headline.strip()[:220]
+    url_safe = html.escape(url.strip(), quote=True) if url else ""
+
+    footer_icon = (
+        f'<tg-emoji emoji-id="{SECOND_FOOTER_EMOJI_ID}">⭐</tg-emoji>'
+        if SECOND_FOOTER_EMOJI_ID
+        else "⭐"
+    )
+
+    # Обрезаем только описание до экранирования, чтобы никогда не сломать HTML-теги в конце
+    link_overhead = (len(SECOND_LINK_LABEL) + 2) if url_safe else 0
+    overhead = len(em) + 1 + len(hl) + 2 + link_overhead + 2 + len(SECOND_FOOTER_TEXT) + 3 + 30
+    summary_budget = max(0, max_visible_len - overhead)
+
+    clean_summary = summary.strip()
+    if len(clean_summary) > summary_budget:
+        clean_summary = (
+            clean_summary[: max(0, summary_budget - 1)].rstrip(" ,;:-") + "…"
+            if summary_budget > 10
+            else ""
+        )
+
+    headline_html = _render_underlined_html(hl, underline_phrases)
+    summary_safe = html.escape(clean_summary)
+
+    blocks = [f"{em} <b>{headline_html}</b>"]
+    if summary_safe:
+        blocks.append(summary_safe)
+    if url_safe:
+        blocks.append(f'<a href="{url_safe}">{html.escape(SECOND_LINK_LABEL)}</a>')
+    blocks.append(f'<a href="{SECOND_FOOTER_URL}">{html.escape(SECOND_FOOTER_TEXT)}</a> {footer_icon}')
+
+    return "\n\n".join(blocks)
+
+
+def _send_to_second_chat(
+    headline: str,
+    summary: str,
+    url: str,
+    image_url: str = "",
+    clip_path: Path | None = None,
+    emoji: str = "📰",
+    underline_phrases: list[str] | None = None,
+    photo_file_id: str | None = None,
+    video_file_id: str | None = None,
+) -> bool:
+    if not TG_SECOND_CHAT_ID:
+        return True
+
+    base_payload: dict[str, Any] = {"chat_id": TG_SECOND_CHAT_ID}
+    thread_id = _parse_optional_int(TG_SECOND_THREAD_ID)
+    if thread_id is not None:
+        base_payload["message_thread_id"] = thread_id
+
+    photo_ref = photo_file_id or image_url
+    caption_media = _build_second_chat_caption(
+        headline, summary, url, emoji, underline_phrases, max_visible_len=1024
+    )
+
+    # 1. Карусель: превью + 12с клип (через file_id — мгновенно, без повторной загрузки)
+    if photo_ref and video_file_id:
+        media = [
+            {"type": "photo", "media": photo_ref, "caption": caption_media, "parse_mode": "HTML"},
+            {"type": "video", "media": video_file_id, "supports_streaming": True},
+        ]
+        r = _tg_post("sendMediaGroup", {**base_payload, "media": media})
+        if r is not None and r.ok:
+            return True
+        if r is not None:
+            print(f"[WARN] Второй чат (mediaGroup file_id): {r.status_code} {r.text[:180]}", flush=True)
+
+    # 1б. Запасная отправка карусели файлом
+    if photo_ref and clip_path is not None and clip_path.exists():
+        media = [
+            {"type": "photo", "media": photo_ref, "caption": caption_media, "parse_mode": "HTML"},
+            {"type": "video", "media": "attach://clip_video", "supports_streaming": True},
+        ]
+        form_data: dict[str, str] = {
+            "chat_id": str(TG_SECOND_CHAT_ID),
+            "media": json.dumps(media, ensure_ascii=False),
+        }
+        if thread_id is not None:
+            form_data["message_thread_id"] = str(thread_id)
+
+        api_url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMediaGroup"
+        try:
+            with clip_path.open("rb") as fh:
+                resp = requests.post(
+                    api_url,
+                    data=form_data,
+                    files={"clip_video": (clip_path.name, fh, "video/mp4")},
+                    timeout=50,
+                )
+            if resp.ok:
+                return True
+            print(f"[WARN] Второй чат (mediaGroup upload): {resp.status_code} {resp.text[:180]}", flush=True)
+        except requests.RequestException as exc:
+            print(f"[WARN] Второй чат (mediaGroup) ошибка: {exc}", flush=True)
+
+    # 2. Одиночное фото с подписью
+    if photo_ref:
+        r = _tg_post(
+            "sendPhoto",
+            {**base_payload, "photo": photo_ref, "caption": caption_media, "parse_mode": "HTML"},
+        )
+        if r is not None and r.ok:
+            return True
+        if r is not None:
+            print(f"[WARN] Второй чат (sendPhoto): {r.status_code} {r.text[:180]}", flush=True)
+
+    # 3. Чистый текст (без превью ссылки на канал/ролик внизу)
+    caption_text = _build_second_chat_caption(
+        headline, summary, url, emoji, underline_phrases, max_visible_len=4096
+    )
+    r = _tg_post(
+        "sendMessage",
+        {
+            **base_payload,
+            "text": caption_text,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+        },
+    )
+    if r is not None and r.ok:
+        return True
+
+    print(f"[WARN] Не удалось доставить пост во второй чат: {headline}", flush=True)
+    return False
 
 def _send_preview_then_clip_carousel(
     headline: str,
