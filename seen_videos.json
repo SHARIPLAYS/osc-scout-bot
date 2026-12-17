@@ -447,7 +447,8 @@
     "22JS-j9gNeo",
     "pRTc9aXqoGA",
     "GABWxg3Ky4g",
-    "vQ78kQwcb94"
+    "vQ78kQwcb94",
+    "w7n2QXd-PFI"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -667,7 +668,9 @@
     "tg:bntrchannel/5896",
     "tg:TFaoruChannel/2264",
     "tg:susevich_org/471",
-    "tg:toxicShroom/2844"
+    "tg:toxicShroom/2844",
+    "tg:dimlandiya/2259",
+    "tg:Izi_fizi_OS/251"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -676,17 +679,24 @@
       "channel": "The Nest",
       "region_hint": "ru",
       "source": "search"
+    },
+    "dM7Kqpo8MiM": {
+      "scheduled": "2026-12-19T01:00:00Z",
+      "title": "Ultimate Inanimate Battle 9: A Visitor Has Arrived",
+      "channel": "Aiden",
+      "region_hint": "ru",
+      "source": "search"
     }
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1624
+      "count": 1633
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 30,
+  "search_batch": 31,
   "last_audit_ts": 1797465756,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -992,7 +1002,7 @@
     "polmamki",
     "europestepan"
   ],
-  "popular_idx": 64,
+  "popular_idx": 66,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
