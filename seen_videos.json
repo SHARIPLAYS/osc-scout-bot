@@ -450,7 +450,9 @@
     "vQ78kQwcb94",
     "w7n2QXd-PFI",
     "8r1TgtGuqjU",
-    "0Wj7gcTk0ZA"
+    "0Wj7gcTk0ZA",
+    "1fbK71huNos",
+    "MQrmRz-ttcU"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -678,7 +680,11 @@
     "tg:archilandu/13713",
     "tg:telezhka_mafeyka/509",
     "tg:just_bambichannel/1748",
-    "tg:rainbowflagOsc/229"
+    "tg:rainbowflagOsc/229",
+    "tg:sveenYT/1145",
+    "tg:treecooolomg/169",
+    "tg:bntrchannel/5906",
+    "ytpost:UgkxdEjgzILb-Ove8ZlnSt6xhuckkOaqifjR"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -704,7 +710,7 @@
       "count": 513
     }
   },
-  "search_batch": 36,
+  "search_batch": 37,
   "last_audit_ts": 1797465756,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -997,6 +1003,24 @@
     ],
     "Fimoss3_3": [
       "treecooolomg"
+    ],
+    "szkr_golosovaniya": [
+      "funnysmileface"
+    ],
+    "msk7days": [
+      "plushmotes_corner"
+    ],
+    "fukoeww": [
+      "dimlandiya"
+    ],
+    "Dolgo_Bu_Dopo": [
+      "L1m0nchyks"
+    ],
+    "Zealot_228": [
+      "treecooolomg"
+    ],
+    "hypemusor": [
+      "sveenYT"
     ]
   },
   "tg_candidates_notified": [
@@ -1019,7 +1043,7 @@
     "polmamki",
     "europestepan"
   ],
-  "popular_idx": 76,
+  "popular_idx": 78,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1055,6 +1079,7 @@
     "БИТВА ЗА ЗОЛОТОЙ КУПОН — 1 СЕРИЯ",
     "OBJECT PEACE AND LOVE 4 ЭПИЗОД",
     "CSIB: FREEDOM - 3 ЭПИЗОД",
-    "OBJECT WORLDWIDE 2 - 2.5 ЭПИЗОД"
+    "OBJECT WORLDWIDE 2 - 2.5 ЭПИЗОД",
+    "Вышел четвёртый эпизод шоу Singapore Object Show с неожиданными поворотами"
   ]
 }
