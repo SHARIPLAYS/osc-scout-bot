@@ -1185,7 +1185,7 @@ def _fetch_single_tg_channel(
         text_el = msg.select_one(".tgme_widget_message_text")
         text = text_el.get_text("\n", strip=True) if text_el else ""
         if SECOND_FOOTER_TEXT.lower() in text.lower():
-        continue
+            continue
         hrefs = [a.get("href", "") for a in msg.select("a[href]")]
         hrefs_str = " ".join(hrefs)
         post_url = f"https://t.me/{data_post}"
@@ -1723,7 +1723,9 @@ def evaluate_news_with_gemini(client: genai.Client, item: dict) -> NewsVerdict |
         "is_important_news = true: дата выхода, тизер/кадр серии, анонс нового шоу, ребут, "
         "крупный кемп/кастинг, перенос/заморозка/закрытие шоу, громкая драма/разоблачение.\n"
         "is_important_news = false: личный оффтоп, обычные арты/скетчи, мемы, шитпосты, ВП.\n\n"
-        "- headline_ru: короткий заголовок КАПСОМ.\n"
+        "- emoji: один стандартный Unicode-эмодзи, лучше всего подходящий к контексту поста (например 🎬, 🔥, ⚡, 🎵, 🏆, 🚨, 📢).\n"
+        "- headline_ru: короткий живой заголовок в обычном регистре (не капсом; капс допустим только для аббревиатур вроде BFDI, ИНМТ, TDOS).\n"
+        "- underline_phrases: 1-2 самых важных слова или коротких словосочетания ТОЧНО из headline_ru, которые стоит подчеркнуть для акцента.\n"
         "- summary_ru: 1-2 чётких предложения на русском с сутью новости.\n\n"
         f"Источник: {item['source_name']}\n"
         f"Текст поста:\n{item['text']}"
@@ -1768,7 +1770,9 @@ def evaluate_tg_batch_with_gemini(client: genai.Client, posts: list[dict]) -> Ne
         "- ЖЁСТКО ИГНОРИРУЙ: личный дневник, жалобы на учёбу/жизнь, обычные арты/скетчи, шитпосты, "
         "мемы, ВП, наборы админов в мелкие каналы, новости других фандомов (не про ОШ).\n"
         "- Если ничего важного нет - верни пустой список items: [].\n"
-        "- headline_ru: короткий заголовок КАПСОМ.\n"
+        "- emoji: один стандартный Unicode-эмодзи, лучше всего подходящий к контексту поста (например 🎬, 🔥, ⚡, 🎵, 🏆, 🚨, 📢).\n"
+        "- headline_ru: короткий живой заголовок в обычном регистре (не капсом; капс допустим только для аббревиатур вроде BFDI, ИНМТ, TDOS).\n"
+        "- underline_phrases: 1-2 самых важных слова или коротких словосочетания ТОЧНО из headline_ru, которые стоит подчеркнуть для акцента.\n"
         "- summary_ru: 1-2 живых и точных предложения на русском с сутью новости.\n\n"
         "ЛЕНТА ПОСТОВ:\n" + "\n".join(lines)
     )
@@ -2485,7 +2489,7 @@ def run(mode: str) -> None:
                             for p in valid_posts
                             if p["url"] != primary["url"]
                         ]
-                        if _send_rich_card(
+                        if publish_post(
                             headline=d_item.headline_ru,
                             author=primary["source_name"],
                             summary=d_item.summary_ru,
@@ -2493,6 +2497,8 @@ def run(mode: str) -> None:
                             image_url=primary.get("image", ""),
                             cta_label="ЧИТАТЬ ИСТОЧНИК",
                             extra_links=extra,
+                            emoji=_clean_emoji(d_item.emoji, CATEGORY_EMOJIS.get(d_item.category, "📰")),
+                            underline_phrases=d_item.underline_phrases,
                         ):
                             sent_news += 1
                             remember_headline(state, d_item.headline_ru)
@@ -2528,13 +2534,15 @@ def run(mode: str) -> None:
                         print(f"[SKIP дубль] {n_verdict.headline_ru}", flush=True)
                         continue
 
-                    if _send_rich_card(
+                    if publish_post(
                         headline=n_verdict.headline_ru,
                         author=item["source_name"],
                         summary=n_verdict.summary_ru,
                         url=item["url"],
                         image_url=item.get("image", ""),
                         cta_label="ЧИТАТЬ ИСТОЧНИК",
+                        emoji=_clean_emoji(n_verdict.emoji, "📰"),
+                        underline_phrases=n_verdict.underline_phrases,
                     ):
                         state["seen_news"].append(nid)
                         seen_news_set.add(nid)
