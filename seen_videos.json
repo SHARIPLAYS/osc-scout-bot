@@ -453,7 +453,11 @@
     "0Wj7gcTk0ZA",
     "1fbK71huNos",
     "MQrmRz-ttcU",
-    "z36uYfZvWo8"
+    "z36uYfZvWo8",
+    "nIej8pXoths",
+    "ib299aOZQlk",
+    "iX6dy3IYXhw",
+    "_mEPPJhN43E"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -685,7 +689,13 @@
     "tg:sveenYT/1145",
     "tg:treecooolomg/169",
     "tg:bntrchannel/5906",
-    "ytpost:UgkxdEjgzILb-Ove8ZlnSt6xhuckkOaqifjR"
+    "ytpost:UgkxdEjgzILb-Ove8ZlnSt6xhuckkOaqifjR",
+    "tg:motereality/3130",
+    "tg:shokoladnikkks/19605",
+    "tg:yoylevision/10174",
+    "tg:yoylecity/15573",
+    "tg:yoylecity/15569",
+    "tg:yoylevision/10177"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -711,7 +721,7 @@
       "count": 513
     }
   },
-  "search_batch": 37,
+  "search_batch": 38,
   "last_audit_ts": 1797465756,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1022,6 +1032,9 @@
     ],
     "hypemusor": [
       "sveenYT"
+    ],
+    "wishyouoleg": [
+      "shokoladnikkks"
     ]
   },
   "tg_candidates_notified": [
@@ -1044,7 +1057,7 @@
     "polmamki",
     "europestepan"
   ],
-  "popular_idx": 78,
+  "popular_idx": 80,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1082,6 +1095,7 @@
     "CSIB: FREEDOM - 3 ЭПИЗОД",
     "OBJECT WORLDWIDE 2 - 2.5 ЭПИЗОД",
     "Вышел четвёртый эпизод шоу Singapore Object Show с неожиданными поворотами",
-    "Вышел новый эпизод К.З.П.Ж.2"
+    "Вышел новый эпизод К.З.П.Ж.2",
+    "вышел первый сезон предновогоднего обджект-шоу от Mot_chr"
   ]
 }
