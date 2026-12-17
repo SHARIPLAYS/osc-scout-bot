@@ -1725,7 +1725,7 @@ def evaluate_news_with_gemini(client: genai.Client, item: dict) -> NewsVerdict |
         "is_important_news = false: личный оффтоп, обычные арты/скетчи, мемы, шитпосты, ВП.\n\n"
         "- emoji: один стандартный Unicode-эмодзи, лучше всего подходящий к контексту поста (например 🎬, 🔥, ⚡, 🎵, 🏆, 🚨, 📢).\n"
         "- headline_ru: короткий живой заголовок в обычном регистре (не капсом; капс допустим только для аббревиатур вроде BFDI, ИНМТ, TDOS).\n"
-        "- underline_phrases: 1-2 самых важных слова или коротких словосочетания ТОЧНО из headline_ru, которые стоит подчеркнуть для акцента.\n"
+        "- underline_phrases: список ровно из ОДНОГО самого важного слова или короткой фразы ТОЧНО из headline_ru, которую стоит подчеркнуть.\n"
         "- summary_ru: 1-2 чётких предложения на русском с сутью новости.\n\n"
         f"Источник: {item['source_name']}\n"
         f"Текст поста:\n{item['text']}"
@@ -1844,29 +1844,34 @@ def _clean_emoji(raw: str | None, fallback: str = "📰") -> str:
 
 
 def _render_underlined_html(headline: str, phrases: list[str] | None) -> str:
-    """Безопасно экранирует заголовок и оборачивает выбранные слова в <u>...</u>."""
-    clean_phrases = sorted(
-        {p.strip() for p in (phrases or []) if p and len(p.strip()) >= 2},
-        key=len,
-        reverse=True,
-    )
-    if not clean_phrases:
-        return html.escape(headline)
+    """Безопасно экранирует заголовок и подчёркивает ровно ОДНУ фразу или слово."""
+    for raw_phrase in phrases or []:
+        phrase = (raw_phrase or "").strip()
+        if len(phrase) < 2:
+            continue
+        pattern = re.compile(
+            r"(?<![A-Za-zА-Яа-яЁё0-9])"
+            + re.escape(phrase)
+            + r"(?![A-Za-zА-Яа-яЁё0-9])",
+            re.IGNORECASE,
+        )
+        m = pattern.search(headline)
+        if m:
+            return (
+                html.escape(headline[: m.start()])
+                + f"<u>{html.escape(m.group(0))}</u>"
+                + html.escape(headline[m.end() :])
+            )
+    return html.escape(headline)
 
-    pattern = re.compile(
-        r"(?<![A-Za-zА-Яа-яЁё0-9])(?:"
-        + "|".join(re.escape(p) for p in clean_phrases)
-        + r")(?![A-Za-zА-Яа-яЁё0-9])",
-        re.IGNORECASE,
-    )
-    parts: list[str] = []
-    last = 0
-    for m in pattern.finditer(headline):
-        parts.append(html.escape(headline[last : m.start()]))
-        parts.append(f"<u>{html.escape(m.group(0))}</u>")
-        last = m.end()
-    parts.append(html.escape(headline[last:]))
-    return "".join(parts)
+
+def _normalize_tg_url(raw_url: str) -> str:
+    u = (raw_url or "").strip()
+    if not u:
+        return ""
+    if not u.startswith(("http://", "https://", "tg://")):
+        u = f"https://{u}"
+    return html.escape(u, quote=True)
 
 
 def _build_second_chat_caption(
@@ -1879,7 +1884,8 @@ def _build_second_chat_caption(
 ) -> str:
     em = _clean_emoji(emoji)
     hl = headline.strip()[:220]
-    url_safe = html.escape(url.strip(), quote=True) if url else ""
+    url_safe = _normalize_tg_url(url)
+    footer_url_safe = _normalize_tg_url(SECOND_FOOTER_URL)
 
     footer_icon = (
         f'<tg-emoji emoji-id="{SECOND_FOOTER_EMOJI_ID}">⭐</tg-emoji>'
@@ -1908,7 +1914,7 @@ def _build_second_chat_caption(
         blocks.append(summary_safe)
     if url_safe:
         blocks.append(f'<a href="{url_safe}">{html.escape(SECOND_LINK_LABEL)}</a>')
-    blocks.append(f'<a href="{SECOND_FOOTER_URL}">{html.escape(SECOND_FOOTER_TEXT)}</a> {footer_icon}')
+    blocks.append(f'<a href="{footer_url_safe}">{html.escape(SECOND_FOOTER_TEXT)}</a> {footer_icon}')
 
     return "\n\n".join(blocks)
 
@@ -2249,9 +2255,9 @@ def send_video_to_telegram(
         else (CATEGORY_EMOJIS.get(verdict.category, "🎬") if verdict else "🎬")
     )
     emoji = _clean_emoji(getattr(verdict, "emoji", None), default_em)
-    underline = list(verdict.underline_phrases) if verdict else []
-    if is_premiere:
-        underline.append("ПРЕМЬЕРА")
+    underline = list(verdict.underline_phrases[:1]) if (verdict and verdict.underline_phrases) else []
+    if not underline and is_premiere:
+        underline = ["ПРЕМЬЕРА"]
 
     return publish_post(
         headline=headline,
