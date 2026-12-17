@@ -449,7 +449,8 @@
     "GABWxg3Ky4g",
     "vQ78kQwcb94",
     "w7n2QXd-PFI",
-    "8r1TgtGuqjU"
+    "8r1TgtGuqjU",
+    "0Wj7gcTk0ZA"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -675,7 +676,9 @@
     "discord:1583075428732772364",
     "tg:krytoe_mango_art/268",
     "tg:archilandu/13713",
-    "tg:telezhka_mafeyka/509"
+    "tg:telezhka_mafeyka/509",
+    "tg:just_bambichannel/1748",
+    "tg:rainbowflagOsc/229"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -701,7 +704,7 @@
       "count": 513
     }
   },
-  "search_batch": 35,
+  "search_batch": 36,
   "last_audit_ts": 1797465756,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -988,6 +991,12 @@
     ],
     "droppedgutz": [
       "archilandu"
+    ],
+    "Rudif3r": [
+      "blackholedear"
+    ],
+    "Fimoss3_3": [
+      "treecooolomg"
     ]
   },
   "tg_candidates_notified": [
@@ -1010,7 +1019,7 @@
     "polmamki",
     "europestepan"
   ],
-  "popular_idx": 74,
+  "popular_idx": 76,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
