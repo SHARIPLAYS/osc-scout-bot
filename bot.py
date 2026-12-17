@@ -2015,7 +2015,7 @@ def _send_preview_then_clip_carousel(
     image_url: str,
     clip_path: Path,
     cta_label: str = "СМОТРЕТЬ",
-) -> bool:
+) -> tuple[bool, str | None, str | None]:
     """Отправляет карусель (sendMediaGroup): 1-й элемент - превью с подписью, 2-й - видео-фрагмент."""
     headline_safe = html.escape(headline.upper())
     author_safe = html.escape(author)
@@ -2065,13 +2065,13 @@ def _send_preview_then_clip_carousel(
                 time.sleep(wait + 1)
                 continue
             if resp.ok:
-                return True
+                return True, *_extract_file_ids(resp)
             print(f"[WARN] sendMediaGroup ответ: {resp.status_code} {resp.text[:220]}", flush=True)
             break
         except requests.RequestException as exc:
             print(f"[WARN] sendMediaGroup сетевая ошибка (попытка {attempt}): {exc}", flush=True)
             time.sleep(2)
-    return False
+    return False, None, None
 
 
 def _send_rich_card(
@@ -2082,7 +2082,7 @@ def _send_rich_card(
     image_url: str = "",
     cta_label: str = "СМОТРЕТЬ",
     extra_links: list[tuple[str, str]] | None = None,
-) -> bool:
+) -> tuple[bool, str | None, str | None]:
     headline_safe = html.escape(headline.upper())
     author_safe = html.escape(author)
     summary_safe = html.escape(summary)
@@ -2117,7 +2117,7 @@ def _send_rich_card(
             },
         )
         if r1 is not None and r1.ok:
-            return True
+            return True, *_extract_file_ids(r1)
 
     img_block = (
         f'<figure><img src="{image_url}"><figcaption>{author_safe}</figcaption></figure>\n'
@@ -2132,7 +2132,7 @@ def _send_rich_card(
     )
     r2 = _tg_post("sendRichMessage", {**base_payload, "rich_message": {"html": rich_html_direct}})
     if r2 is not None and r2.ok:
-        return True
+        return True, *_extract_file_ids(r2)
 
     extra_plain = ""
     if extra_links:
@@ -2152,13 +2152,70 @@ def _send_rich_card(
             {**base_payload, "photo": image_url, "caption": fallback, "parse_mode": "HTML"},
         )
         if r3 is not None and r3.ok:
-            return True
+            return True, *_extract_file_ids(r3)
     r4 = _tg_post("sendMessage", {**base_payload, "text": fallback, "parse_mode": "HTML"})
     if r4 is not None and r4.ok:
-        return True
+        return True, *_extract_file_ids(r4)
 
     print(f"[ERROR] Не удалось доставить пост в Telegram: {headline}", flush=True)
-    return False
+    return False, None, None
+
+
+def publish_post(
+    headline: str,
+    author: str,
+    summary: str,
+    url: str,
+    image_url: str = "",
+    clip_path: Path | None = None,
+    cta_label: str = "СМОТРЕТЬ",
+    extra_links: list[tuple[str, str]] | None = None,
+    emoji: str = "📰",
+    underline_phrases: list[str] | None = None,
+) -> bool:
+    ok = False
+    photo_id: str | None = None
+    video_id: str | None = None
+
+    if clip_path is not None and clip_path.exists() and image_url:
+        ok, photo_id, video_id = _send_preview_then_clip_carousel(
+            headline=headline,
+            author=author,
+            summary=summary,
+            url=url,
+            image_url=image_url,
+            clip_path=clip_path,
+            cta_label=cta_label,
+        )
+
+    if not ok:
+        ok, photo_id, video_id = _send_rich_card(
+            headline=headline,
+            author=author,
+            summary=summary,
+            url=url,
+            image_url=image_url,
+            cta_label=cta_label,
+            extra_links=extra_links,
+        )
+
+    if not ok:
+        return False
+
+    if TG_SECOND_CHAT_ID:
+        time.sleep(0.3)
+        _send_to_second_chat(
+            headline=headline,
+            summary=summary,
+            url=url,
+            image_url=image_url,
+            clip_path=clip_path,
+            emoji=emoji,
+            underline_phrases=underline_phrases,
+            photo_file_id=photo_id,
+            video_file_id=video_id,
+        )
+    return True
 
 
 def send_video_to_telegram(
@@ -2186,25 +2243,26 @@ def send_video_to_telegram(
     cta = "ОТКРЫТЬ ПРЕМЬЕРУ" if is_premiere else "СМОТРЕТЬ"
     thumb_url = get_best_thumbnail(video["id"]) if video.get("id") else video.get("thumbnail", "")
 
-    if clip_path is not None and clip_path.exists() and thumb_url:
-        if _send_preview_then_clip_carousel(
-            headline=headline,
-            author=video["channel"],
-            summary=summary,
-            url=video["url"],
-            image_url=thumb_url,
-            clip_path=clip_path,
-            cta_label=cta,
-        ):
-            return True
+    default_em = (
+        CATEGORY_EMOJIS["премьера"]
+        if is_premiere
+        else (CATEGORY_EMOJIS.get(verdict.category, "🎬") if verdict else "🎬")
+    )
+    emoji = _clean_emoji(getattr(verdict, "emoji", None), default_em)
+    underline = list(verdict.underline_phrases) if verdict else []
+    if is_premiere:
+        underline.append("ПРЕМЬЕРА")
 
-    return _send_rich_card(
+    return publish_post(
         headline=headline,
         author=video["channel"],
         summary=summary,
         url=video["url"],
         image_url=thumb_url,
+        clip_path=clip_path,
         cta_label=cta,
+        emoji=emoji,
+        underline_phrases=underline,
     )
 
 
