@@ -714,7 +714,9 @@
     "ytpost:Ugkxe54rJ6QKiAQgRCdsSB-4nXCM4dtYyLOU",
     "tg:funnysmileface/9478",
     "tg:pillow_filler/1971",
-    "ytpost:UgkxFsfmV_OFh5cGIUh_zlZoaZzVKkOKZdOR"
+    "ytpost:UgkxFsfmV_OFh5cGIUh_zlZoaZzVKkOKZdOR",
+    "tg:shokoladnikkks/19618",
+    "tg:yoylecity/15579"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -740,7 +742,7 @@
       "count": 513
     }
   },
-  "search_batch": 43,
+  "search_batch": 44,
   "last_audit_ts": 1797553959,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1064,6 +1066,9 @@
     ],
     "Riskovano99": [
       "itsdot99"
+    ],
+    "srnomod": [
+      "shokoladnikkks"
     ]
   },
   "tg_candidates_notified": [
@@ -1087,7 +1092,7 @@
     "europestepan",
     "olegtunez"
   ],
-  "popular_idx": 90,
+  "popular_idx": 92,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1135,6 +1140,7 @@
     "Вышла полная серия обжект-шоу TNSIMBIB",
     "Прогресс производства нового эпизода достиг трех сцен из семнадцати.",
     "Анонсирована дата выхода 7 эпизода шоу TDOS",
-    "вышел незавершенный второй эпизод обжект-шоу bfs"
+    "вышел незавершенный второй эпизод обжект-шоу bfs",
+    "Релиз обновления ТНО запланирован на январь"
   ]
 }
