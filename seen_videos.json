@@ -711,7 +711,9 @@
     "tg:yoylevision/10180",
     "tg:yoylevision/10187",
     "ytpost:Ugkxe54rJ6QKiAQgRCdsSB-4nXCM4dtYyLOU",
-    "tg:funnysmileface/9478"
+    "tg:funnysmileface/9478",
+    "tg:pillow_filler/1971",
+    "ytpost:UgkxFsfmV_OFh5cGIUh_zlZoaZzVKkOKZdOR"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -737,7 +739,7 @@
       "count": 513
     }
   },
-  "search_batch": 42,
+  "search_batch": 43,
   "last_audit_ts": 1797553959,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1084,7 +1086,7 @@
     "europestepan",
     "olegtunez"
   ],
-  "popular_idx": 88,
+  "popular_idx": 90,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1129,6 +1131,8 @@
     "Группа плм выпустила новый альбом коммершл",
     "Стартовало голосование в первом полуфинале Йойлвидения НГ 2027",
     "Продолжение 10 сезона The Daily Object Show выйдет на следующей неделе",
-    "Вышла полная серия обжект-шоу TNSIMBIB"
+    "Вышла полная серия обжект-шоу TNSIMBIB",
+    "Прогресс производства нового эпизода достиг трех сцен из семнадцати.",
+    "Анонсирована дата выхода 7 эпизода шоу TDOS"
   ]
 }
