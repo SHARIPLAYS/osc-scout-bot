@@ -468,7 +468,8 @@
     "zzvPtG_MKzg",
     "Cl2FbRiqnXI",
     "5ePJqkbBc04",
-    "hXmLmIEwqcw"
+    "hXmLmIEwqcw",
+    "z__PCZDz54U"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -730,7 +731,19 @@
     "tg:krytoe_mango_art/288",
     "tg:vioderthechanel/3052",
     "tg:telezhka_mafeyka/512",
-    "tg:objecthub/1696"
+    "tg:objecthub/1696",
+    "tg:FildisAnimationsTG/8816",
+    "tg:evgeshichpillow/24130",
+    "tg:shokoladnikkks/19629",
+    "tg:itsdot99/12301",
+    "tg:emeraldshowoffical/7161",
+    "tg:yoylecity/15639",
+    "tg:plushmotes_corner/12808",
+    "tg:evgeshichpillow/24129",
+    "tg:yoylecity/15638",
+    "tg:plushmotes_corner/12807",
+    "tg:evgeshichpillow/24128",
+    "tg:vechernyobjectyshow/229"
   ],
   "premieres": {
     "6vrJHZIUoSI": {
@@ -757,13 +770,13 @@
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1633
+      "count": 1636
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 49,
+  "search_batch": 50,
   "last_audit_ts": 1797553959,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1094,6 +1107,18 @@
     ],
     "wasabitwofour": [
       "xmia777"
+    ],
+    "objectpurgatory": [
+      "objecthub"
+    ],
+    "thefanfan": [
+      "wwftdefender"
+    ],
+    "Misha_lox100": [
+      "TFaoruChannel"
+    ],
+    "yo_CMS_psihushka": [
+      "marutyankanews"
     ]
   },
   "tg_candidates_notified": [
@@ -1118,7 +1143,7 @@
     "olegtunez",
     "hilderp2"
   ],
-  "popular_idx": 102,
+  "popular_idx": 104,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1169,6 +1194,9 @@
     "вышел незавершенный второй эпизод обжект-шоу bfs",
     "Релиз обновления ТНО запланирован на январь",
     "Вышел новый эпизод TDOS: Breakdown 7",
-    "Вышел 11 эпизод Classroom Object Show под названием Library Lesson"
+    "Вышел 11 эпизод Classroom Object Show под названием Library Lesson",
+    "Автор emeraldshow извинился за конфликтную ситуацию с сабовыми персонажами",
+    "Канал ПВY анонсировал масштабную новогоднюю программу ивентов",
+    "Объявлен кастинг участников для третьего выпуска шоу"
   ]
 }
