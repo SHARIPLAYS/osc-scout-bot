@@ -756,7 +756,8 @@
     "tg:evgeshichpillow/24131",
     "tg:podvalDangery/100",
     "tg:telezhka_mafeyka/527",
-    "ytpost:UgkxmDwbhbNquDFjj9BMnOfGyvyu-wrial7o"
+    "ytpost:UgkxmDwbhbNquDFjj9BMnOfGyvyu-wrial7o",
+    "tg:podvalDangery/102"
   ],
   "premieres": {
     "vPEaPtu6xp0": {
@@ -775,7 +776,7 @@
       "count": 513
     }
   },
-  "search_batch": 52,
+  "search_batch": 53,
   "last_audit_ts": 1797645666,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1142,7 +1143,7 @@
     "olegtunez",
     "hilderp2"
   ],
-  "popular_idx": 108,
+  "popular_idx": 110,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1200,6 +1201,7 @@
     "Вышел четвертый эпизод TINAJS: Search Party",
     "Вышел новый девятый эпизод UIB: A Visitor Has Arrived",
     "Вышел новый напряженный эпизод Inanimate Insanity!",
-    "Седьмой эпизод TDOS: Breakdown уже вышел!"
+    "Седьмой эпизод TDOS: Breakdown уже вышел!",
+    "Эпизод БЗД 5 готов на 90 процентов"
   ]
 }
