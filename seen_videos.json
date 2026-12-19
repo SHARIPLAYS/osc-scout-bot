@@ -477,7 +477,9 @@
     "1X3PMro3whw",
     "wHXsXEEHh_k",
     "053onw7ME_I",
-    "0aQmCCxUTcc"
+    "0aQmCCxUTcc",
+    "QmNqZcuDLk4",
+    "73UrmVXtbU4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -757,7 +759,11 @@
     "tg:podvalDangery/100",
     "tg:telezhka_mafeyka/527",
     "ytpost:UgkxmDwbhbNquDFjj9BMnOfGyvyu-wrial7o",
-    "tg:podvalDangery/102"
+    "tg:podvalDangery/102",
+    "tg:motereality/3134",
+    "tg:TheBestChannelInTheWorld3/3038",
+    "tg:tpotrussn/1259",
+    "tg:TFaoruChannel/2279"
   ],
   "premieres": {
     "vPEaPtu6xp0": {
@@ -770,13 +776,13 @@
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1636
+      "count": 1637
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 54,
+  "search_batch": 55,
   "last_audit_ts": 1797645666,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1119,6 +1125,9 @@
     ],
     "yo_CMS_psihushka": [
       "marutyankanews"
+    ],
+    "Point_132": [
+      "sveenYT"
     ]
   },
   "tg_candidates_notified": [
@@ -1143,7 +1152,7 @@
     "olegtunez",
     "hilderp2"
   ],
-  "popular_idx": 112,
+  "popular_idx": 114,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1202,6 +1211,8 @@
     "Вышел новый девятый эпизод UIB: A Visitor Has Arrived",
     "Вышел новый напряженный эпизод Inanimate Insanity!",
     "Седьмой эпизод TDOS: Breakdown уже вышел!",
-    "Эпизод БЗД 5 готов на 90 процентов"
+    "Эпизод БЗД 5 готов на 90 процентов",
+    "Вышел новый эпизод обжект-шоу ПОШЛО 1б",
+    "вышел одиннадцатый эпизод шоу the object show"
   ]
 }
