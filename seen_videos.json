@@ -480,7 +480,9 @@
     "0aQmCCxUTcc",
     "QmNqZcuDLk4",
     "73UrmVXtbU4",
-    "1JfbsxlAc64"
+    "1JfbsxlAc64",
+    "Krcb4xVyL5Y",
+    "kztYWcN9Ajo"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -764,7 +766,13 @@
     "tg:motereality/3134",
     "tg:TheBestChannelInTheWorld3/3038",
     "tg:tpotrussn/1259",
-    "tg:TFaoruChannel/2279"
+    "tg:TFaoruChannel/2279",
+    "tg:yoylecity/15644",
+    "tg:nudesriski99/1574",
+    "tg:just_salo_original/1780",
+    "tg:bntrchannel/5919",
+    "tg:soshechko/2734",
+    "ytpost:UgkxqKKOZ5cWLlCxzEcpHiodJpmgLMFD3orK"
   ],
   "premieres": {
     "vPEaPtu6xp0": {
@@ -773,6 +781,13 @@
       "channel": "Zpawn",
       "region_hint": "en",
       "source": "rss"
+    },
+    "GWnilhrNTV4": {
+      "scheduled": "2026-12-19T16:58:00Z",
+      "title": "ЙОЙЛВИДЕНИЕ НГ 2027 | 1-Й ПОЛУФИНАЛ",
+      "channel": "Yoylevision",
+      "region_hint": "ru",
+      "source": "telegram"
     }
   },
   "playlists": {
@@ -783,7 +798,7 @@
       "count": 513
     }
   },
-  "search_batch": 55,
+  "search_batch": 56,
   "last_audit_ts": 1797645666,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1153,7 +1168,7 @@
     "olegtunez",
     "hilderp2"
   ],
-  "popular_idx": 114,
+  "popular_idx": 116,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1214,6 +1229,9 @@
     "Седьмой эпизод TDOS: Breakdown уже вышел!",
     "Эпизод БЗД 5 готов на 90 процентов",
     "Вышел новый эпизод обжект-шоу ПОШЛО 1б",
-    "вышел одиннадцатый эпизод шоу the object show"
+    "вышел одиннадцатый эпизод шоу the object show",
+    "Вышла первая часть 13 эпизода LOL",
+    "набор команды для создания инлж",
+    "анонс выхода нового тизера"
   ]
 }
