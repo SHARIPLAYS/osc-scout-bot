@@ -473,7 +473,11 @@
     "cD5hPxb-wAA",
     "6vrJHZIUoSI",
     "ZmMXRSfHA2A",
-    "dM7Kqpo8MiM"
+    "dM7Kqpo8MiM",
+    "1X3PMro3whw",
+    "wHXsXEEHh_k",
+    "053onw7ME_I",
+    "0aQmCCxUTcc"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -749,7 +753,10 @@
     "tg:evgeshichpillow/24128",
     "tg:vechernyobjectyshow/229",
     "tg:telezhka_mafeyka/525",
-    "tg:evgeshichpillow/24131"
+    "tg:evgeshichpillow/24131",
+    "tg:podvalDangery/100",
+    "tg:telezhka_mafeyka/527",
+    "ytpost:UgkxmDwbhbNquDFjj9BMnOfGyvyu-wrial7o"
   ],
   "premieres": {
     "vPEaPtu6xp0": {
@@ -768,8 +775,8 @@
       "count": 513
     }
   },
-  "search_batch": 51,
-  "last_audit_ts": 1797553959,
+  "search_batch": 52,
+  "last_audit_ts": 1797645666,
   "tg_candidates": {
     "Boskachalpablo": [
       "bntrchannel"
@@ -1135,7 +1142,7 @@
     "olegtunez",
     "hilderp2"
   ],
-  "popular_idx": 106,
+  "popular_idx": 108,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1191,6 +1198,8 @@
     "Канал ПВY анонсировал масштабную новогоднюю программу ивентов",
     "Объявлен кастинг участников для третьего выпуска шоу",
     "Вышел четвертый эпизод TINAJS: Search Party",
-    "Вышел новый девятый эпизод UIB: A Visitor Has Arrived"
+    "Вышел новый девятый эпизод UIB: A Visitor Has Arrived",
+    "Вышел новый напряженный эпизод Inanimate Insanity!",
+    "Седьмой эпизод TDOS: Breakdown уже вышел!"
   ]
 }
