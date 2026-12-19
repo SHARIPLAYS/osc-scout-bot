@@ -491,7 +491,8 @@
     "GWnilhrNTV4",
     "50Y_Vjc1Zxc",
     "1zqUGdeSKdo",
-    "3Gmkj82qabo"
+    "3Gmkj82qabo",
+    "BdwFrgOa3j8"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -791,7 +792,15 @@
     "tg:yoylecity/15646",
     "tg:renzi_mix/1229",
     "tg:TheAnarchyOfLopatos/13178",
-    "tg:JUST_ELM1RA/642"
+    "tg:JUST_ELM1RA/642",
+    "discord:1583908229119746172",
+    "tg:yoylecity/15651",
+    "tg:toxicShroom/2862",
+    "tg:yoylevision/10235",
+    "tg:toxicShroom/2861",
+    "tg:toxicShroom/2857",
+    "tg:yoylecity/15647",
+    "tg:toxicShroom/2855"
   ],
   "premieres": {
     "vPEaPtu6xp0": {
@@ -810,7 +819,7 @@
       "count": 513
     }
   },
-  "search_batch": 60,
+  "search_batch": 61,
   "last_audit_ts": 1797645666,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1160,6 +1169,9 @@
     ],
     "shanibun_nwn": [
       "archilandu"
+    ],
+    "pat04ka": [
+      "archilandu"
     ]
   },
   "tg_candidates_notified": [
@@ -1185,7 +1197,7 @@
     "hilderp2",
     "dedo_015art"
   ],
-  "popular_idx": 124,
+  "popular_idx": 126,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1254,6 +1266,7 @@
     "Первый полуфинал Йойлвидения НГ 2027",
     "Стартовал первый полуфинал Йойлвидения НГ 2027",
     "Разбор главных клише в обжект-шоу от автора Skylled",
-    "Процесс анимации Абдукции"
+    "Процесс анимации Абдукции",
+    "Вышел пилотный эпизод нового обжект-шоу Nothing To Lose"
   ]
 }
