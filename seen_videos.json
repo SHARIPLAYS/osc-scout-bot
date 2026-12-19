@@ -487,7 +487,8 @@
     "63zXERx_nd0",
     "CO-AKyk6yvg",
     "Cfs-_w1kObE",
-    "Z5kMdt75-m8"
+    "Z5kMdt75-m8",
+    "GWnilhrNTV4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -792,13 +793,6 @@
       "channel": "Zpawn",
       "region_hint": "en",
       "source": "rss"
-    },
-    "GWnilhrNTV4": {
-      "scheduled": "2026-12-19T16:58:00Z",
-      "title": "ЙОЙЛВИДЕНИЕ НГ 2027 | 1-Й ПОЛУФИНАЛ",
-      "channel": "Yoylevision",
-      "region_hint": "ru",
-      "source": "telegram"
     }
   },
   "playlists": {
@@ -1249,6 +1243,7 @@
     "Вышла первая часть 13 эпизода LOL",
     "набор команды для создания инлж",
     "анонс выхода нового тизера",
-    "Вышел первый эпизод обжект-шоу Battle For Something"
+    "Вышел первый эпизод обжект-шоу Battle For Something",
+    "Первый полуфинал Йойлвидения НГ 2027"
   ]
 }
