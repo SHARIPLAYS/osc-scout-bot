@@ -866,7 +866,11 @@
     "tg:bntrchannel/5924",
     "tg:yoylecity/15664",
     "tg:Cacao9351/1375",
-    "tg:musorka_tonet/318"
+    "tg:musorka_tonet/318",
+    "tg:evgeshichpillow/24141",
+    "tg:yoylevision/10258",
+    "tg:EkKsoVi/851",
+    "tg:yoylecity/15665"
   ],
   "premieres": {},
   "playlists": {
@@ -877,7 +881,7 @@
       "count": 513
     }
   },
-  "search_batch": 73,
+  "search_batch": 74,
   "last_audit_ts": 1797742606,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1272,7 +1276,7 @@
     "dedo_015art",
     "ruoscawards"
   ],
-  "popular_idx": 150,
+  "popular_idx": 152,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1360,6 +1364,8 @@
     "Вышел второй эпизод обжект-шоу Fun Objects",
     "Вышел ремастер второго эпизода OSB",
     "Разбор Inanimate Insanity Invitational и персонажа Джек",
-    "Анонсирован новогодний OSC TG FEST 2027"
+    "Анонсирован новогодний OSC TG FEST 2027",
+    "Прогресс по анимации нового проекта Посмотрим перевалил за половину",
+    "Запустился первый тур РУОШ Авардс 2026 и подошел к концу дедлайн OSC TG Fest"
   ]
 }
