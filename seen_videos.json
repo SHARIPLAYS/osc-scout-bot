@@ -517,7 +517,9 @@
     "0f--iGF4HsU",
     "RVVotzwVqr8",
     "OZjWhLutW2Y",
-    "GJpVbDQSIhE"
+    "GJpVbDQSIhE",
+    "Ql7kJqKu9cg",
+    "DTL0qWedgbw"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -854,7 +856,10 @@
     "tg:DDKPALACE/1141",
     "tg:DDKPALACE/1140",
     "tg:bntrchannel/5923",
-    "tg:yoylevision/10250"
+    "tg:yoylevision/10250",
+    "tg:DDKPALACE/1152",
+    "tg:DDKPALACE/1150",
+    "tg:DDKPALACE/1148"
   ],
   "premieres": {},
   "playlists": {
@@ -865,7 +870,7 @@
       "count": 513
     }
   },
-  "search_batch": 71,
+  "search_batch": 72,
   "last_audit_ts": 1797742606,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1260,7 +1265,7 @@
     "dedo_015art",
     "ruoscawards"
   ],
-  "popular_idx": 146,
+  "popular_idx": 148,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1344,6 +1349,8 @@
     "Вышел второй эпизод обжект-шоу BFAMI",
     "Вышел первый эпизод нового обжект-шоу Sketch Scramble",
     "Изменения в номинациях премии ОШТУБЕР2026",
-    "Новый эпизод от Sacri: big 3 strikes again"
+    "Новый эпизод от Sacri: big 3 strikes again",
+    "Вышел второй эпизод обжект-шоу Fun Objects",
+    "Вышел ремастер второго эпизода OSB"
   ]
 }
