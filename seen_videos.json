@@ -498,7 +498,8 @@
     "IrNA_P_rdYQ",
     "1dPBDsllv5M",
     "Zh_ZDf5inN4",
-    "TvYxsi6IIjU"
+    "TvYxsi6IIjU",
+    "9RKQYbhyC0E"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -808,7 +809,9 @@
     "tg:yoylecity/15647",
     "tg:toxicShroom/2855",
     "discord:1583955063276175595",
-    "discord:1583947864839553119"
+    "discord:1583947864839553119",
+    "tg:podvalhikdimhi/100",
+    "tg:podvalDangery/104"
   ],
   "premieres": {
     "vPEaPtu6xp0": {
@@ -827,7 +830,7 @@
       "count": 513
     }
   },
-  "search_batch": 63,
+  "search_batch": 64,
   "last_audit_ts": 1797645666,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1180,6 +1183,9 @@
     ],
     "pat04ka": [
       "archilandu"
+    ],
+    "MorfinSupp": [
+      "archilandu"
     ]
   },
   "tg_candidates_notified": [
@@ -1205,7 +1211,7 @@
     "hilderp2",
     "dedo_015art"
   ],
-  "popular_idx": 130,
+  "popular_idx": 132,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
