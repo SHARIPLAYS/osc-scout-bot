@@ -519,7 +519,9 @@
     "OZjWhLutW2Y",
     "GJpVbDQSIhE",
     "Ql7kJqKu9cg",
-    "DTL0qWedgbw"
+    "DTL0qWedgbw",
+    "UqsDaNNE-WU",
+    "R8QYitanqpI"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -859,7 +861,12 @@
     "tg:yoylevision/10250",
     "tg:DDKPALACE/1152",
     "tg:DDKPALACE/1150",
-    "tg:DDKPALACE/1148"
+    "tg:DDKPALACE/1148",
+    "tg:TheAnarchyOfLopatos/13182",
+    "tg:bntrchannel/5924",
+    "tg:yoylecity/15664",
+    "tg:Cacao9351/1375",
+    "tg:musorka_tonet/318"
   ],
   "premieres": {},
   "playlists": {
@@ -870,7 +877,7 @@
       "count": 513
     }
   },
-  "search_batch": 72,
+  "search_batch": 73,
   "last_audit_ts": 1797742606,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1265,7 +1272,7 @@
     "dedo_015art",
     "ruoscawards"
   ],
-  "popular_idx": 148,
+  "popular_idx": 150,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1351,6 +1358,8 @@
     "Изменения в номинациях премии ОШТУБЕР2026",
     "Новый эпизод от Sacri: big 3 strikes again",
     "Вышел второй эпизод обжект-шоу Fun Objects",
-    "Вышел ремастер второго эпизода OSB"
+    "Вышел ремастер второго эпизода OSB",
+    "Разбор Inanimate Insanity Invitational и персонажа Джек",
+    "Анонсирован новогодний OSC TG FEST 2027"
   ]
 }
