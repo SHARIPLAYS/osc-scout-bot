@@ -509,7 +509,8 @@
     "UANz4eqyVJ4",
     "vcuig3iDKwM",
     "n2W1sRHdQQ8",
-    "PP5CTecG0bM"
+    "PP5CTecG0bM",
+    "lmNmo3tqg64"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -827,7 +828,11 @@
     "tg:kniverv1914/2368",
     "tg:marutyankanews/1152",
     "tg:tantranerd/69",
-    "tg:bntrchannel/5920"
+    "tg:bntrchannel/5920",
+    "tg:yoylevision/10238",
+    "tg:ORTEX_STUDIO/520",
+    "tg:kniverv1914/2370",
+    "tg:kniverv1914/2369"
   ],
   "premieres": {},
   "playlists": {
@@ -838,7 +843,7 @@
       "count": 513
     }
   },
-  "search_batch": 68,
+  "search_batch": 69,
   "last_audit_ts": 1797742606,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1225,7 +1230,7 @@
     "hilderp2",
     "dedo_015art"
   ],
-  "popular_idx": 140,
+  "popular_idx": 142,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1305,6 +1310,7 @@
     "вышел новый эпизод обжект-шоу The Objects of All Time 4",
     "Вышел первый эпизод шоу Li & Ash под названием Carnival Chaos",
     "вышел тизер второго сезона Tanoshii object show",
-    "Анонсирована новогодняя массовая коллаборация для всех художников"
+    "Анонсирована новогодняя массовая коллаборация для всех художников",
+    "Вышел второй эпизод обжект-шоу BFAMI"
   ]
 }
