@@ -513,7 +513,11 @@
     "lmNmo3tqg64",
     "5sXPaWJlBwU",
     "SIEQQSrTd4I",
-    "NOReQpcFh9o"
+    "NOReQpcFh9o",
+    "0f--iGF4HsU",
+    "RVVotzwVqr8",
+    "OZjWhLutW2Y",
+    "GJpVbDQSIhE"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -838,7 +842,19 @@
     "tg:kniverv1914/2369",
     "tg:ivan7YT/698",
     "tg:kniverv1914/2372",
-    "tg:sveenYT/1170"
+    "tg:sveenYT/1170",
+    "tg:motereality/3141",
+    "tg:motereality/3142",
+    "tg:susevich_org/480",
+    "tg:sveenYT/1175",
+    "tg:emeraldshowoffical/7165",
+    "tg:YEAH_THIS_SHITPOSTS/4036",
+    "tg:DDKPALACE/1143",
+    "tg:DDKPALACE/1142",
+    "tg:DDKPALACE/1141",
+    "tg:DDKPALACE/1140",
+    "tg:bntrchannel/5923",
+    "tg:yoylevision/10250"
   ],
   "premieres": {},
   "playlists": {
@@ -849,7 +865,7 @@
       "count": 513
     }
   },
-  "search_batch": 70,
+  "search_batch": 71,
   "last_audit_ts": 1797742606,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1213,7 +1229,11 @@
       "tantranerd"
     ],
     "Ruoscawards": [
-      "sveenYT"
+      "sveenYT",
+      "evgeshichpillow"
+    ],
+    "satyranos": [
+      "susevich_org"
     ]
   },
   "tg_candidates_notified": [
@@ -1237,9 +1257,10 @@
     "europestepan",
     "olegtunez",
     "hilderp2",
-    "dedo_015art"
+    "dedo_015art",
+    "ruoscawards"
   ],
-  "popular_idx": 144,
+  "popular_idx": 146,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
