@@ -507,7 +507,9 @@
     "oY-oU3ZfMjk",
     "2Tsg0nrtECQ",
     "UANz4eqyVJ4",
-    "vcuig3iDKwM"
+    "vcuig3iDKwM",
+    "n2W1sRHdQQ8",
+    "PP5CTecG0bM"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -822,7 +824,10 @@
     "tg:podvalDangery/104",
     "discord:1584100741952577550",
     "tg:dimlandiya/2273",
-    "tg:kniverv1914/2368"
+    "tg:kniverv1914/2368",
+    "tg:marutyankanews/1152",
+    "tg:tantranerd/69",
+    "tg:bntrchannel/5920"
   ],
   "premieres": {},
   "playlists": {
@@ -833,7 +838,7 @@
       "count": 513
     }
   },
-  "search_batch": 67,
+  "search_batch": 68,
   "last_audit_ts": 1797742606,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1189,6 +1194,12 @@
     ],
     "MorfinSupp": [
       "archilandu"
+    ],
+    "Gleb080": [
+      "GGGGGG080"
+    ],
+    "brustie_borg": [
+      "tantranerd"
     ]
   },
   "tg_candidates_notified": [
@@ -1214,7 +1225,7 @@
     "hilderp2",
     "dedo_015art"
   ],
-  "popular_idx": 138,
+  "popular_idx": 140,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1292,6 +1303,8 @@
     "Вышел пилотный эпизод шоу Candy circus",
     "Вышел первый эпизод шоу Shit Show Sequel",
     "вышел новый эпизод обжект-шоу The Objects of All Time 4",
-    "Вышел первый эпизод шоу Li & Ash под названием Carnival Chaos"
+    "Вышел первый эпизод шоу Li & Ash под названием Carnival Chaos",
+    "вышел тизер второго сезона Tanoshii object show",
+    "Анонсирована новогодняя массовая коллаборация для всех художников"
   ]
 }
