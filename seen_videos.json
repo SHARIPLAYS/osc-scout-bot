@@ -929,7 +929,12 @@
     "tg:podvalDangery/117",
     "tg:Tokenaiiii/3303",
     "tg:itsdot99/12386",
-    "tg:yoylevision/10256"
+    "tg:yoylevision/10256",
+    "tg:yoylevision/10305",
+    "tg:DDKPALACE/1157",
+    "tg:DDKPALACE/1156",
+    "tg:yoylevision/10304",
+    "tg:InljShou/625"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -945,6 +950,13 @@
       "channel": "Dis",
       "region_hint": "en",
       "source": "search"
+    },
+    "C88HonNfhbg": {
+      "scheduled": "2026-12-25T17:30:00Z",
+      "title": "Bfap+ 2: name of the game [S1+E2] (Christmas) [remake]",
+      "channel": "JELLY BFAP",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -955,7 +967,7 @@
       "count": 513
     }
   },
-  "search_batch": 83,
+  "search_batch": 84,
   "last_audit_ts": 1797829294,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1374,6 +1386,21 @@
     ],
     "yoylecityRoflNews4672": [
       "jacknjellifyRUS"
+    ],
+    "Alum1u_okee": [
+      "itsdot99"
+    ],
+    "bmbia1": [
+      "archilandu"
+    ],
+    "DISKS_CAMPS": [
+      "DDKPALACE"
+    ],
+    "Piffy_tgc": [
+      "Bubulhabdudubeepboop"
+    ],
+    "xst_210": [
+      "InljShou"
     ]
   },
   "tg_candidates_notified": [
@@ -1402,7 +1429,7 @@
     "highlightsteamm",
     "oscmoscowconfession"
   ],
-  "popular_idx": 170,
+  "popular_idx": 172,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1501,6 +1528,7 @@
     "94 процента анимации нового эпизода уже готовы",
     "Йойлвидение НГ 2027: 2-й полуфинал",
     "Второй полуфинал Йойлвидения НГ 2027 начался",
-    "Вышла третья часть десятого эпизода обжект-шоу TIES"
+    "Вышла третья часть десятого эпизода обжект-шоу TIES",
+    "Стартовало голосование во втором полуфинале Йойлвидения"
   ]
 }
