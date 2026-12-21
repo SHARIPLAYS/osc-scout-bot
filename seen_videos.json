@@ -542,7 +542,12 @@
     "LVmfwKnCxG4",
     "jhDesSLV-f8",
     "_oY0U5wGn3w",
-    "38l2Bot5wMI"
+    "38l2Bot5wMI",
+    "22AhCwhVGuQ",
+    "pIoqZyMWnr0",
+    "g7RXX9YfKjU",
+    "pUb_1BFj1nA",
+    "YG13V7vIJ78"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -935,7 +940,9 @@
     "tg:DDKPALACE/1157",
     "tg:DDKPALACE/1156",
     "tg:yoylevision/10304",
-    "tg:InljShou/625"
+    "tg:InljShou/625",
+    "discord:1584701155403899024",
+    "tg:mainamaina69/649"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -951,6 +958,13 @@
       "channel": "JELLY BFAP",
       "region_hint": "en",
       "source": "search"
+    },
+    "hwYZ0N1HrZI": {
+      "scheduled": "2026-12-22T00:00:00Z",
+      "title": "RAT SHOW - Episode 1: New Bounds",
+      "channel": "StupidSoy",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -961,7 +975,7 @@
       "count": 513
     }
   },
-  "search_batch": 84,
+  "search_batch": 85,
   "last_audit_ts": 1797829294,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1395,6 +1409,9 @@
     ],
     "xst_210": [
       "InljShou"
+    ],
+    "Yarik_black1": [
+      "korkiobject"
     ]
   },
   "tg_candidates_notified": [
@@ -1423,7 +1440,7 @@
     "highlightsteamm",
     "oscmoscowconfession"
   ],
-  "popular_idx": 172,
+  "popular_idx": 174,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1524,6 +1541,10 @@
     "Второй полуфинал Йойлвидения НГ 2027 начался",
     "Вышла третья часть десятого эпизода обжект-шоу TIES",
     "Стартовало голосование во втором полуфинале Йойлвидения",
-    "Седьмой эпизод пятого сезона Object Amazing"
+    "Седьмой эпизод пятого сезона Object Amazing",
+    "вышел первый эпизод шоу 100 Character Objects",
+    "Вышел первый эпизод шоу Ordinary real life objects",
+    "Вышел седьмой эпизод обжект-шоу SOULS",
+    "Канал GPT-Mations выпустилэкспериментальный ремейк BFDIA 1 с использованием ИИ"
   ]
 }
