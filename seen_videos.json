@@ -526,7 +526,13 @@
     "HnkvvqkJmuI",
     "fDWVyJkUZQ0",
     "BIbsatJ-cvA",
-    "empDzJP6EJY"
+    "empDzJP6EJY",
+    "pda6qL1t1f4",
+    "a6UqJ2-dYPE",
+    "rIlRIHhz-HE",
+    "nT5XgtGHUOc",
+    "E7ZT764mW7k",
+    "nvo2Q-AG9DE"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -879,7 +885,14 @@
     "tg:ScetchPoop/4920",
     "discord:1584325471959777455",
     "tg:verycoolchannel368/4795",
-    "tg:bntrchannel/5926"
+    "tg:bntrchannel/5926",
+    "tg:podvalDangery/107",
+    "tg:pillow_filler/1973",
+    "tg:yoylecity/15656",
+    "tg:yoylecity/15653",
+    "tg:podvalDangery/106",
+    "tg:yoylecity/15672",
+    "ytpost:Ugkx-uuRJODU72U0nMhE0b-gMM0QaKaF3nwD"
   ],
   "premieres": {},
   "playlists": {
@@ -890,8 +903,8 @@
       "count": 513
     }
   },
-  "search_batch": 76,
-  "last_audit_ts": 1797742606,
+  "search_batch": 77,
+  "last_audit_ts": 1797829294,
   "tg_candidates": {
     "Boskachalpablo": [
       "bntrchannel"
@@ -1027,7 +1040,8 @@
       "jacknjellifyRUS"
     ],
     "highlightsteamm": [
-      "osfdlv"
+      "osfdlv",
+      "yoylecity"
     ],
     "europestepan": [
       "YEAH_THIS_SHITPOSTS",
@@ -1259,6 +1273,12 @@
     ],
     "satyranos": [
       "susevich_org"
+    ],
+    "mini_rp_channel": [
+      "yoylecity"
+    ],
+    "bfdiarobloxconfession": [
+      "yoylecity"
     ]
   },
   "tg_candidates_notified": [
@@ -1283,9 +1303,10 @@
     "olegtunez",
     "hilderp2",
     "dedo_015art",
-    "ruoscawards"
+    "ruoscawards",
+    "highlightsteamm"
   ],
-  "popular_idx": 156,
+  "popular_idx": 158,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
