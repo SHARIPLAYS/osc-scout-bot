@@ -536,7 +536,8 @@
     "bkVu9ZOnL-Q",
     "Zv7eZ0E3tvM",
     "8GHWXwEWnw0",
-    "5DXb_AbliGo"
+    "5DXb_AbliGo",
+    "nHjkrwRuKeM"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -902,7 +903,20 @@
     "tg:yoylevision/10260",
     "tg:yoylecity/15660",
     "tg:yoylecity/15659",
-    "tg:zaprernichenel/364"
+    "tg:zaprernichenel/364",
+    "tg:evgeshichpillow/24151",
+    "tg:BlueWorld5444/2230",
+    "tg:sveenYT/1173",
+    "tg:sveenYT/1171",
+    "tg:sveenYT/1169",
+    "tg:bntrchannel/5930",
+    "tg:tpotrussn/1263",
+    "tg:Nnd_Gradient/2364",
+    "tg:Nnd_Gradient/2363",
+    "tg:podvalDangery/114",
+    "tg:vioderthechanel/3061",
+    "tg:tpotrussn/1265",
+    "tg:tpotrussn/1264"
   ],
   "premieres": {
     "LVmfwKnCxG4": {
@@ -918,6 +932,13 @@
       "channel": "Reba S. ",
       "region_hint": "ru",
       "source": "search"
+    },
+    "38l2Bot5wMI": {
+      "scheduled": "2026-12-23T21:00:00Z",
+      "title": "Object Amazing Season 5 Episode 7: CHRISTMAS (Some Assembly Required)",
+      "channel": "Dis",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -928,7 +949,7 @@
       "count": 513
     }
   },
-  "search_batch": 79,
+  "search_batch": 80,
   "last_audit_ts": 1797829294,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1200,7 +1221,8 @@
       "pontiusOSC"
     ],
     "oscmoscowconfession": [
-      "AnimationEpicRus"
+      "AnimationEpicRus",
+      "jacknjellifyRUS"
     ],
     "OTok_SP": [
       "archilandu"
@@ -1310,6 +1332,18 @@
     ],
     "iknowOSC": [
       "yoylecity"
+    ],
+    "objects_of_terror": [
+      "jacknjellifyRUS"
+    ],
+    "Twos_kinnieCore": [
+      "jacknjellifyRUS"
+    ],
+    "iiisetka": [
+      "BlueWorld5444"
+    ],
+    "catchteenipingrus": [
+      "tpotrussn"
     ]
   },
   "tg_candidates_notified": [
@@ -1335,9 +1369,10 @@
     "hilderp2",
     "dedo_015art",
     "ruoscawards",
-    "highlightsteamm"
+    "highlightsteamm",
+    "oscmoscowconfession"
   ],
-  "popular_idx": 162,
+  "popular_idx": 164,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1432,6 +1467,7 @@
     "Вышел пятый эпизод шоу Melon Sandbox Show",
     "вышел первый эпизод второго сезона шоу Fart show",
     "Вышел новый девятый эпизод шоу Object Idiocy",
-    "Анонс видео по шоу счастливых людей"
+    "Анонс видео по шоу счастливых людей",
+    "94 процента анимации нового эпизода уже готовы"
   ]
 }
