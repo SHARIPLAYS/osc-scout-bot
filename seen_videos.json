@@ -532,7 +532,8 @@
     "rIlRIHhz-HE",
     "nT5XgtGHUOc",
     "E7ZT764mW7k",
-    "nvo2Q-AG9DE"
+    "nvo2Q-AG9DE",
+    "bkVu9ZOnL-Q"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -892,9 +893,19 @@
     "tg:yoylecity/15653",
     "tg:podvalDangery/106",
     "tg:yoylecity/15672",
-    "ytpost:Ugkx-uuRJODU72U0nMhE0b-gMM0QaKaF3nwD"
+    "ytpost:Ugkx-uuRJODU72U0nMhE0b-gMM0QaKaF3nwD",
+    "tg:itsdot99/12376",
+    "tg:bntrchannel/5927"
   ],
-  "premieres": {},
+  "premieres": {
+    "LVmfwKnCxG4": {
+      "scheduled": "2026-12-21T16:58:00Z",
+      "title": "ЙОЙЛВИДЕНИЕ НГ 2027 | 2-Й ПОЛУФИНАЛ",
+      "channel": "Yoylevision",
+      "region_hint": "ru",
+      "source": "telegram"
+    }
+  },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
       "count": 1637
@@ -903,7 +914,7 @@
       "count": 513
     }
   },
-  "search_batch": 77,
+  "search_batch": 78,
   "last_audit_ts": 1797829294,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1306,7 +1317,7 @@
     "ruoscawards",
     "highlightsteamm"
   ],
-  "popular_idx": 158,
+  "popular_idx": 160,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
