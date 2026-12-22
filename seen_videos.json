@@ -558,7 +558,8 @@
     "W9LviXANxfU",
     "L60Z0OI2zm0",
     "xQ6eK_OPE0o",
-    "da6Yqv_mMXs"
+    "da6Yqv_mMXs",
+    "wj7zgT4gnuY"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -970,7 +971,12 @@
     "tg:podvalDangery/126",
     "tg:toxicShroom/2868",
     "tg:toxicShroom/2867",
-    "tg:toxicShroom/2866"
+    "tg:toxicShroom/2866",
+    "tg:DDKPALACE/1158",
+    "tg:dimlandiya/2283",
+    "tg:funnysmileface/9494",
+    "tg:bntrchannel/5934",
+    "tg:evgeshichpillow/24158"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -996,7 +1002,7 @@
       "count": 513
     }
   },
-  "search_batch": 89,
+  "search_batch": 90,
   "last_audit_ts": 1797926472,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1433,6 +1439,9 @@
     ],
     "Yarik_black1": [
       "korkiobject"
+    ],
+    "Archibaldii": [
+      "archilandu"
     ]
   },
   "tg_candidates_notified": [
@@ -1461,7 +1470,7 @@
     "highlightsteamm",
     "oscmoscowconfession"
   ],
-  "popular_idx": 182,
+  "popular_idx": 184,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1572,6 +1581,7 @@
     "Вышел новый эпизод OSS: Period 15A",
     "новый тизер BFDI намекает на скорый выход серии",
     "Телеграм-канал Точка Саши был удален",
-    "Комьюнити обсуждает возможный скорый выход IDFB 2"
+    "Комьюнити обсуждает возможный скорый выход IDFB 2",
+    "Канал точка саша был удален"
   ]
 }
