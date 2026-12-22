@@ -976,7 +976,8 @@
     "tg:dimlandiya/2283",
     "tg:funnysmileface/9494",
     "tg:bntrchannel/5934",
-    "tg:evgeshichpillow/24158"
+    "tg:evgeshichpillow/24158",
+    "tg:pillow_filler/1977"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -992,6 +993,13 @@
       "channel": "JELLY BFAP",
       "region_hint": "en",
       "source": "search"
+    },
+    "nuQi_sAqvF0": {
+      "scheduled": "2026-12-25T20:00:00Z",
+      "title": "BFTF E4: Chrismas(?) special!! ",
+      "channel": "🌈[ԵcօԵ!]⭐️",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1002,7 +1010,7 @@
       "count": 513
     }
   },
-  "search_batch": 90,
+  "search_batch": 91,
   "last_audit_ts": 1797926472,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1470,7 +1478,7 @@
     "highlightsteamm",
     "oscmoscowconfession"
   ],
-  "popular_idx": 184,
+  "popular_idx": 186,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
