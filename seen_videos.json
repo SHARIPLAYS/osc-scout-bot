@@ -559,7 +559,8 @@
     "L60Z0OI2zm0",
     "xQ6eK_OPE0o",
     "da6Yqv_mMXs",
-    "wj7zgT4gnuY"
+    "wj7zgT4gnuY",
+    "zPUW8ZtsO-s"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -977,7 +978,9 @@
     "tg:funnysmileface/9494",
     "tg:bntrchannel/5934",
     "tg:evgeshichpillow/24158",
-    "tg:pillow_filler/1977"
+    "tg:pillow_filler/1977",
+    "tg:dimlandiya/2284",
+    "tg:bntrchannel/5936"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -1010,7 +1013,7 @@
       "count": 513
     }
   },
-  "search_batch": 91,
+  "search_batch": 92,
   "last_audit_ts": 1797926472,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1450,6 +1453,9 @@
     ],
     "Archibaldii": [
       "archilandu"
+    ],
+    "flaobjectshow": [
+      "bntrchannel"
     ]
   },
   "tg_candidates_notified": [
@@ -1478,7 +1484,7 @@
     "highlightsteamm",
     "oscmoscowconfession"
   ],
-  "popular_idx": 186,
+  "popular_idx": 188,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1590,6 +1596,7 @@
     "новый тизер BFDI намекает на скорый выход серии",
     "Телеграм-канал Точка Саши был удален",
     "Комьюнити обсуждает возможный скорый выход IDFB 2",
-    "Канал точка саша был удален"
+    "Канал точка саша был удален",
+    "Вышла полная серия шоу БНТР: Необъяснимое Явление"
   ]
 }
