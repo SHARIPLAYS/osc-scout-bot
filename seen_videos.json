@@ -585,7 +585,9 @@
     "WnmSMpiuzkc",
     "dXcI5e4K0SM",
     "WKIe1tDjFak",
-    "mlan8KK1ir8"
+    "mlan8KK1ir8",
+    "RhzXcf5Qu_A",
+    "KyruKaS6aAg"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1067,7 +1069,10 @@
     "tg:Qkyutsii/715",
     "tg:funnysmileface/9496",
     "tg:bntrchannel/5952",
-    "tg:blackholedear/1458"
+    "tg:blackholedear/1458",
+    "tg:blackholedear/1460",
+    "tg:yoylecity/15707",
+    "ytpost:Ugkx7Ra_zP_W_BhLOgHQnzqc-HGoaSUC-LUz"
   ],
   "premieres": {
     "C88HonNfhbg": {
@@ -1090,6 +1095,13 @@
       "channel": "Object Show Parodies ",
       "region_hint": "en",
       "source": "search"
+    },
+    "43FIU-5a_9Q": {
+      "scheduled": "2026-12-24T03:00:00Z",
+      "title": "Object Nincompoop 0: This Is Object Colosseum Episode 3",
+      "channel": "epicmax",
+      "region_hint": "ru",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1100,7 +1112,7 @@
       "count": 513
     }
   },
-  "search_batch": 105,
+  "search_batch": 106,
   "last_audit_ts": 1798012895,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1603,7 +1615,7 @@
     "oscmoscowconfession",
     "perec8642"
   ],
-  "popular_idx": 214,
+  "popular_idx": 216,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1735,6 +1747,9 @@
     "вышел второй эпизод шоу FBS",
     "Вышел второй эпизод обжект-шоу FBS",
     "Анимация з2с 3 успешно завершена!",
-    "Вышел третий эпизод обжект-шоу B4BEC"
+    "Вышел третий эпизод обжект-шоу B4BEC",
+    "Сравнение оригинала и ремастера Spiral's Shape Show",
+    "Вышел новый эпизод Idiotic Show 3",
+    "Серия IDFB 2 собрала миллион просмотров"
   ]
 }
