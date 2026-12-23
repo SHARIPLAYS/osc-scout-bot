@@ -581,7 +581,10 @@
     "5jVJqxonP58",
     "NGT8FXsLt44",
     "30U9Z43Sh-g",
-    "3sSAJvMrnPg"
+    "3sSAJvMrnPg",
+    "WnmSMpiuzkc",
+    "dXcI5e4K0SM",
+    "WKIe1tDjFak"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1052,7 +1055,18 @@
     "tg:vioderthechanel/3068",
     "tg:vioderthechanel/3067",
     "tg:ORTEX_STUDIO/531",
-    "tg:arabskayavena/3489"
+    "tg:arabskayavena/3489",
+    "tg:toxicShroom/2875",
+    "tg:yoylevision/10408",
+    "tg:yoylevision/10406",
+    "tg:funnysmileface/9497",
+    "tg:yoylevision/10404",
+    "tg:Qkyutsii/721",
+    "tg:Qkyutsii/716",
+    "tg:Qkyutsii/715",
+    "tg:funnysmileface/9496",
+    "tg:bntrchannel/5952",
+    "tg:blackholedear/1458"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -1092,7 +1106,7 @@
       "count": 513
     }
   },
-  "search_batch": 104,
+  "search_batch": 105,
   "last_audit_ts": 1798012895,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1595,7 +1609,7 @@
     "oscmoscowconfession",
     "perec8642"
   ],
-  "popular_idx": 212,
+  "popular_idx": 214,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1724,6 +1738,8 @@
     "Старт третьего полуфинала Йойлвидения НГ 2027",
     "Проект Object Hub уходит на паузу после закрытия",
     "Состоялся долгожданный релиз IDFB 2",
-    "вышел второй эпизод шоу FBS"
+    "вышел второй эпизод шоу FBS",
+    "Вышел второй эпизод обжект-шоу FBS",
+    "Анимация з2с 3 успешно завершена!"
   ]
 }
