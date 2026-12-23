@@ -1018,7 +1018,8 @@
     "discord:1585227849600729250",
     "tg:vioderthechanel/3062",
     "tg:Qkyutsii/712",
-    "tg:bntrchannel/5951"
+    "tg:bntrchannel/5951",
+    "tg:Cary_IRL/1776"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -1048,6 +1049,13 @@
       "channel": "Object Show Parodies ",
       "region_hint": "en",
       "source": "search"
+    },
+    "3sSAJvMrnPg": {
+      "scheduled": "2026-12-23T18:15:00Z",
+      "title": "FBS 2: Is this Retroslop?",
+      "channel": "Staroiz",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1058,7 +1066,7 @@
       "count": 513
     }
   },
-  "search_batch": 101,
+  "search_batch": 102,
   "last_audit_ts": 1798012895,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1516,6 +1524,9 @@
     ],
     "Kittycorneo": [
       "archilandu"
+    ],
+    "vieeeeebieeee": [
+      "AMAdumpster"
     ]
   },
   "tg_candidates_notified": [
@@ -1544,7 +1555,7 @@
     "highlightsteamm",
     "oscmoscowconfession"
   ],
-  "popular_idx": 206,
+  "popular_idx": 208,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
