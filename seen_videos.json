@@ -572,7 +572,10 @@
     "1KY66PVVE4w",
     "pyinQi-KwGk",
     "2V-uifwLPX8",
-    "lF1NAih-dY0"
+    "lF1NAih-dY0",
+    "iFziT2_AHbc",
+    "uDpw0JU-rCA",
+    "zouOeVOI2_s"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1019,7 +1022,13 @@
     "tg:vioderthechanel/3062",
     "tg:Qkyutsii/712",
     "tg:bntrchannel/5951",
-    "tg:Cary_IRL/1776"
+    "tg:Cary_IRL/1776",
+    "tg:That228/353",
+    "tg:yoylecity/15697",
+    "tg:yoylevision/10328",
+    "tg:gl1tchwtfuck/2353",
+    "tg:soshechko/2751",
+    "tg:plushmotes_corner/12858"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -1060,13 +1069,13 @@
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1641
+      "count": 1644
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 102,
+  "search_batch": 103,
   "last_audit_ts": 1798012895,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1527,6 +1536,12 @@
     ],
     "vieeeeebieeee": [
       "AMAdumpster"
+    ],
+    "durka_public": [
+      "shokoladnikkks"
+    ],
+    "KultAnimterni": [
+      "soshechko"
     ]
   },
   "tg_candidates_notified": [
@@ -1555,7 +1570,7 @@
     "highlightsteamm",
     "oscmoscowconfession"
   ],
-  "popular_idx": 208,
+  "popular_idx": 210,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1676,6 +1691,9 @@
     "вышел экспериментальный выпуск BFDIA 3, созданный с помощью ChatGPT",
     "вышел долгожданный эпизод idfb 2",
     "вышел второй эпизод шоу Static's Show",
-    "Вышел первый эпизод шоу The New Years Object Show"
+    "Вышел первый эпизод шоу The New Years Object Show",
+    "Долгожданный IDFB 2 вышел спустя 10 лет",
+    "Вышел 9-й эпизод бразильского обжект-шоу BPVPR",
+    "Вышел второй эпизод обжект-шоу JATOFRIWOW под названием zinged me up"
   ]
 }
