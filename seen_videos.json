@@ -564,7 +564,10 @@
     "J3g1tRe_tYc",
     "Bzg_pQ63jX8",
     "R7I-_74HV4I",
-    "aCtVm83F2Tc"
+    "aCtVm83F2Tc",
+    "GD60FljrXCU",
+    "ZY1s1MAKgpI",
+    "dwvGUJ5VJy8"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -999,7 +1002,11 @@
     "tg:renzi_mix/1230",
     "tg:verycoolchannel368/4800",
     "tg:jacknjellifyRUS/2258",
-    "tg:verycoolchannel368/4798"
+    "tg:verycoolchannel368/4798",
+    "tg:podvalDangery/131",
+    "tg:That228/352",
+    "tg:nudesriski99/1587",
+    "tg:BlueWorld5444/2233"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -1022,6 +1029,13 @@
       "channel": "🌈[ԵcօԵ!]⭐️",
       "region_hint": "en",
       "source": "search"
+    },
+    "HZN1o8KSWlw": {
+      "scheduled": "2027-01-01T14:00:00Z",
+      "title": "Books World: Season 1 Episode 2: DEAD WOES",
+      "channel": "Object Show Parodies ",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1032,7 +1046,7 @@
       "count": 513
     }
   },
-  "search_batch": 98,
+  "search_batch": 99,
   "last_audit_ts": 1797926472,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1518,7 +1532,7 @@
     "highlightsteamm",
     "oscmoscowconfession"
   ],
-  "popular_idx": 200,
+  "popular_idx": 202,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1635,6 +1649,8 @@
     "Вышел второй эпизод шоу Ordinary Real Life Objects",
     "Анонс новых эпизодов TDOS",
     "Вышел второй эпизод IDFB после долгого перерыва",
-    "Вышел ремейк финала BFDI 25, созданный с помощью ChatGPT"
+    "Вышел ремейк финала BFDI 25, созданный с помощью ChatGPT",
+    "вышел экспериментальный выпуск BFDIA 3, созданный с помощью ChatGPT",
+    "вышел долгожданный эпизод idfb 2"
   ]
 }
