@@ -580,7 +580,8 @@
     "9ziqvSoEakE",
     "5jVJqxonP58",
     "NGT8FXsLt44",
-    "30U9Z43Sh-g"
+    "30U9Z43Sh-g",
+    "3sSAJvMrnPg"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1079,13 +1080,6 @@
       "scheduled": "2027-01-01T14:00:00Z",
       "title": "Books World: Season 1 Episode 2: DEAD WOES",
       "channel": "Object Show Parodies ",
-      "region_hint": "en",
-      "source": "search"
-    },
-    "3sSAJvMrnPg": {
-      "scheduled": "2026-12-23T18:15:00Z",
-      "title": "FBS 2: Is this Retroslop?",
-      "channel": "Staroiz",
       "region_hint": "en",
       "source": "search"
     }
@@ -1729,6 +1723,7 @@
     "вышел новый эпизод обжект-шоу ROSS",
     "Старт третьего полуфинала Йойлвидения НГ 2027",
     "Проект Object Hub уходит на паузу после закрытия",
-    "Состоялся долгожданный релиз IDFB 2"
+    "Состоялся долгожданный релиз IDFB 2",
+    "вышел второй эпизод шоу FBS"
   ]
 }
