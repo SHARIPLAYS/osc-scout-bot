@@ -575,7 +575,11 @@
     "lF1NAih-dY0",
     "iFziT2_AHbc",
     "uDpw0JU-rCA",
-    "zouOeVOI2_s"
+    "zouOeVOI2_s",
+    "vdO39kSQrsQ",
+    "9ziqvSoEakE",
+    "5jVJqxonP58",
+    "NGT8FXsLt44"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1028,7 +1032,25 @@
     "tg:yoylevision/10328",
     "tg:gl1tchwtfuck/2353",
     "tg:soshechko/2751",
-    "tg:plushmotes_corner/12858"
+    "tg:plushmotes_corner/12858",
+    "tg:dimlandiya/2289",
+    "tg:yoylevision/10344",
+    "discord:1585329738401054833",
+    "tg:evgeshichpillow/24162",
+    "tg:yoylecity/15702",
+    "tg:vioderthechanel/3065",
+    "tg:yoylevision/10351",
+    "tg:plushmotes_corner/12860",
+    "tg:objecthub/1701",
+    "tg:yoylevision/10347",
+    "tg:yoylecity/15701",
+    "tg:yoylevision/10346",
+    "tg:vioderthechanel/3070",
+    "tg:mokriiiiii/6212",
+    "tg:vioderthechanel/3068",
+    "tg:vioderthechanel/3067",
+    "tg:ORTEX_STUDIO/531",
+    "tg:arabskayavena/3489"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -1075,7 +1097,7 @@
       "count": 513
     }
   },
-  "search_batch": 103,
+  "search_batch": 104,
   "last_audit_ts": 1798012895,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1195,7 +1217,8 @@
       "Izi_fizi_OS"
     ],
     "Perec8642": [
-      "oscrisesmod"
+      "oscrisesmod",
+      "evgeshichpillow"
     ],
     "tupaius": [
       "archilandu"
@@ -1542,6 +1565,12 @@
     ],
     "KultAnimterni": [
       "soshechko"
+    ],
+    "anastas_post": [
+      "archilandu"
+    ],
+    "segodnia_prazdnik": [
+      "marutyankanews"
     ]
   },
   "tg_candidates_notified": [
@@ -1568,9 +1597,10 @@
     "dedo_015art",
     "ruoscawards",
     "highlightsteamm",
-    "oscmoscowconfession"
+    "oscmoscowconfession",
+    "perec8642"
   ],
-  "popular_idx": 210,
+  "popular_idx": 212,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1694,6 +1724,10 @@
     "Вышел первый эпизод шоу The New Years Object Show",
     "Долгожданный IDFB 2 вышел спустя 10 лет",
     "Вышел 9-й эпизод бразильского обжект-шоу BPVPR",
-    "Вышел второй эпизод обжект-шоу JATOFRIWOW под названием zinged me up"
+    "Вышел второй эпизод обжект-шоу JATOFRIWOW под названием zinged me up",
+    "вышел новый эпизод обжект-шоу ROSS",
+    "Старт третьего полуфинала Йойлвидения НГ 2027",
+    "Проект Object Hub уходит на паузу после закрытия",
+    "Состоялся долгожданный релиз IDFB 2"
   ]
 }
