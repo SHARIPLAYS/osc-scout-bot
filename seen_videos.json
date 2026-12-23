@@ -567,7 +567,9 @@
     "aCtVm83F2Tc",
     "GD60FljrXCU",
     "ZY1s1MAKgpI",
-    "dwvGUJ5VJy8"
+    "dwvGUJ5VJy8",
+    "O1JET7cyiZA",
+    "1KY66PVVE4w"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1006,7 +1008,9 @@
     "tg:podvalDangery/131",
     "tg:That228/352",
     "tg:nudesriski99/1587",
-    "tg:BlueWorld5444/2233"
+    "tg:BlueWorld5444/2233",
+    "tg:orangerTG/1494",
+    "tg:orangerTG/1493"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -1040,14 +1044,14 @@
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1639
+      "count": 1641
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 99,
-  "last_audit_ts": 1797926472,
+  "search_batch": 100,
+  "last_audit_ts": 1798012895,
   "tg_candidates": {
     "Boskachalpablo": [
       "bntrchannel"
@@ -1532,7 +1536,7 @@
     "highlightsteamm",
     "oscmoscowconfession"
   ],
-  "popular_idx": 202,
+  "popular_idx": 204,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
