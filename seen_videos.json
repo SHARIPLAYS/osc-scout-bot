@@ -569,7 +569,10 @@
     "ZY1s1MAKgpI",
     "dwvGUJ5VJy8",
     "O1JET7cyiZA",
-    "1KY66PVVE4w"
+    "1KY66PVVE4w",
+    "pyinQi-KwGk",
+    "2V-uifwLPX8",
+    "lF1NAih-dY0"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1010,7 +1013,12 @@
     "tg:nudesriski99/1587",
     "tg:BlueWorld5444/2233",
     "tg:orangerTG/1494",
-    "tg:orangerTG/1493"
+    "tg:orangerTG/1493",
+    "tg:sveenYT/1197",
+    "discord:1585227849600729250",
+    "tg:vioderthechanel/3062",
+    "tg:Qkyutsii/712",
+    "tg:bntrchannel/5951"
   ],
   "premieres": {
     "mlan8KK1ir8": {
@@ -1050,7 +1058,7 @@
       "count": 513
     }
   },
-  "search_batch": 100,
+  "search_batch": 101,
   "last_audit_ts": 1798012895,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1536,7 +1544,7 @@
     "highlightsteamm",
     "oscmoscowconfession"
   ],
-  "popular_idx": 204,
+  "popular_idx": 206,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1655,6 +1663,8 @@
     "Вышел второй эпизод IDFB после долгого перерыва",
     "Вышел ремейк финала BFDI 25, созданный с помощью ChatGPT",
     "вышел экспериментальный выпуск BFDIA 3, созданный с помощью ChatGPT",
-    "вышел долгожданный эпизод idfb 2"
+    "вышел долгожданный эпизод idfb 2",
+    "вышел второй эпизод шоу Static's Show",
+    "Вышел первый эпизод шоу The New Years Object Show"
   ]
 }
