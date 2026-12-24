@@ -597,7 +597,10 @@
     "rCjFRlJNTtg",
     "8RGnQQjmZmU",
     "_uRizBp6GvI",
-    "rF5JYUI-iMs"
+    "rF5JYUI-iMs",
+    "lDjB9nOfj-k",
+    "WwFWGB70bFE",
+    "mdlQb5vKsoE"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1100,7 +1103,16 @@
     "tg:tpotrussn/1268",
     "tg:jacknjellifyRUS/2260",
     "tg:brizzyBRZ/199",
-    "tg:pillow_filler/1988"
+    "tg:pillow_filler/1988",
+    "tg:bedaroscnews/479",
+    "discord:1585700614833311935",
+    "discord:1585692085791490153",
+    "tg:yoylevision/10403",
+    "tg:TheBestChannelInTheWorld3/3045",
+    "tg:emeraldshowoffical/7173",
+    "tg:emeraldshowoffical/7172",
+    "tg:YEAH_THIS_SHITPOSTS/4046",
+    "tg:JUST_ELM1RA/645"
   ],
   "premieres": {
     "C88HonNfhbg": {
@@ -1127,13 +1139,13 @@
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1644
+      "count": 1645
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 113,
+  "search_batch": 114,
   "last_audit_ts": 1798107498,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1610,6 +1622,19 @@
     ],
     "podymalicafesshan": [
       "dimlandiya"
+    ],
+    "UVIstudioOfficial": [
+      "TheBestChannelInTheWorld3"
+    ],
+    "big_island_competition": [
+      "bedaroscnews",
+      "YEAH_THIS_SHITPOSTS"
+    ],
+    "false_battle_for_nothing": [
+      "JUST_ELM1RA"
+    ],
+    "quwul54": [
+      "InljShou"
     ]
   },
   "tg_candidates_notified": [
@@ -1637,9 +1662,10 @@
     "ruoscawards",
     "highlightsteamm",
     "oscmoscowconfession",
-    "perec8642"
+    "perec8642",
+    "big_island_competition"
   ],
-  "popular_idx": 230,
+  "popular_idx": 232,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1780,6 +1806,10 @@
     "Вышел третий эпизод шоу Object Colosseum",
     "вышел новый трейлер шоу The Alphabetical Bake-Off",
     "Проекту Вечерние Обджекты исполнился ровно год",
-    "Аниматор CraftedPin выпустил масштабное видео по BFDI TPOT в разных стилях"
+    "Аниматор CraftedPin выпустил масштабное видео по BFDI TPOT в разных стилях",
+    "вышел ремастер первого эпизода шоу OHIO",
+    "Вышел пятый эпизод TABICOBISE",
+    "На баннере ИШ появилась анимация и тизер прогресса ИШ 4",
+    "Финал Йойлвидения НГ 2027 состоится 26 декабря"
   ]
 }
