@@ -587,7 +587,9 @@
     "WKIe1tDjFak",
     "mlan8KK1ir8",
     "RhzXcf5Qu_A",
-    "KyruKaS6aAg"
+    "KyruKaS6aAg",
+    "E-4Q8V30BGo",
+    "Htqp689rIX8"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1072,7 +1074,9 @@
     "tg:blackholedear/1458",
     "tg:blackholedear/1460",
     "tg:yoylecity/15707",
-    "ytpost:Ugkx7Ra_zP_W_BhLOgHQnzqc-HGoaSUC-LUz"
+    "ytpost:Ugkx7Ra_zP_W_BhLOgHQnzqc-HGoaSUC-LUz",
+    "discord:1585433576839586023",
+    "tg:yoylevision/10412"
   ],
   "premieres": {
     "C88HonNfhbg": {
@@ -1112,7 +1116,7 @@
       "count": 513
     }
   },
-  "search_batch": 106,
+  "search_batch": 107,
   "last_audit_ts": 1798012895,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1586,6 +1590,9 @@
     ],
     "segodnia_prazdnik": [
       "marutyankanews"
+    ],
+    "podymalicafesshan": [
+      "dimlandiya"
     ]
   },
   "tg_candidates_notified": [
@@ -1615,7 +1622,7 @@
     "oscmoscowconfession",
     "perec8642"
   ],
-  "popular_idx": 216,
+  "popular_idx": 218,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1750,6 +1757,8 @@
     "Вышел третий эпизод обжект-шоу B4BEC",
     "Сравнение оригинала и ремастера Spiral's Shape Show",
     "Вышел новый эпизод Idiotic Show 3",
-    "Серия IDFB 2 собрала миллион просмотров"
+    "Серия IDFB 2 собрала миллион просмотров",
+    "Вышел первый мини-эпизод шоу The One Who Watches",
+    "вышел отмененный восьмой эпизод шоу Memes Of 2026 Object Show"
   ]
 }
