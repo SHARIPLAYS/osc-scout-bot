@@ -603,7 +603,8 @@
     "mdlQb5vKsoE",
     "y3YRIcJ2jbo",
     "QwsgZ_OQ9Xg",
-    "azKw_aBfxCQ"
+    "azKw_aBfxCQ",
+    "I_bKBnw0ZhA"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1124,7 +1125,10 @@
     "tg:yoylecity/15712",
     "tg:yoylecity/15711",
     "tg:InljShou/638",
-    "tg:InljShou/637"
+    "tg:InljShou/637",
+    "tg:GGGGGG080/3219",
+    "ytpost:UgkxWnNNoj_pzfI88EA-b0dWs73q92rPmO93",
+    "ytpost:UgkxMd9HY4IOimXZw7uBg4D1ZYiwU-nAg4aT"
   ],
   "premieres": {
     "C88HonNfhbg": {
@@ -1157,7 +1161,7 @@
       "count": 513
     }
   },
-  "search_batch": 115,
+  "search_batch": 116,
   "last_audit_ts": 1798107498,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1647,6 +1651,9 @@
     ],
     "quwul54": [
       "InljShou"
+    ],
+    "AnarchoJackYeah": [
+      "plushmotes_corner"
     ]
   },
   "tg_candidates_notified": [
@@ -1677,7 +1684,7 @@
     "perec8642",
     "big_island_competition"
   ],
-  "popular_idx": 234,
+  "popular_idx": 236,
   "recent_headlines": [
     "BFW 14: NO TURNING BACK",
     "ЭРФ УХОДИТ ИЗ РУОШФД",
@@ -1825,6 +1832,8 @@
     "Финал Йойлвидения НГ 2027 состоится 26 декабря",
     "Вышел четвертый эпизод обжект-шоу DUMMIES",
     "Вышел одиннадцатый эпизод Sinister Showdown: Winter Wonderland",
-    "Прогресс ИШ 4 появится в новом ролике"
+    "Прогресс ИШ 4 появится в новом ролике",
+    "AnimationEpic опубликовали праздничный тизер",
+    "Новый тизер-кадр серии BFDI"
   ]
 }
