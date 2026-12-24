@@ -604,7 +604,10 @@
     "y3YRIcJ2jbo",
     "QwsgZ_OQ9Xg",
     "azKw_aBfxCQ",
-    "I_bKBnw0ZhA"
+    "I_bKBnw0ZhA",
+    "7Ff6uHqxP-s",
+    "zXl4QWsaXfs",
+    "Nk16CCcngRI"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1128,7 +1131,15 @@
     "tg:InljShou/637",
     "tg:GGGGGG080/3219",
     "ytpost:UgkxWnNNoj_pzfI88EA-b0dWs73q92rPmO93",
-    "ytpost:UgkxMd9HY4IOimXZw7uBg4D1ZYiwU-nAg4aT"
+    "ytpost:UgkxMd9HY4IOimXZw7uBg4D1ZYiwU-nAg4aT",
+    "tg:zaprernichenel/368",
+    "discord:1585781446914871381",
+    "discord:1585752802674745356",
+    "tg:TheBestChannelInTheWorld3/3048",
+    "tg:tpotrussn/1270",
+    "tg:DDKPALACE/1161",
+    "tg:yoylecity/15720",
+    "ytpost:Ugkx7fM8ID2VS8yS_A2CuqPagJ4-I3-d4VRF"
   ],
   "premieres": {
     "C88HonNfhbg": {
@@ -1161,7 +1172,7 @@
       "count": 513
     }
   },
-  "search_batch": 116,
+  "search_batch": 117,
   "last_audit_ts": 1798107498,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1654,6 +1665,12 @@
     ],
     "AnarchoJackYeah": [
       "plushmotes_corner"
+    ],
+    "Sasha_K29": [
+      "bntrchannel"
+    ],
+    "ruslaaaaaaann": [
+      "shokoladnikkks"
     ]
   },
   "tg_candidates_notified": [
@@ -1684,10 +1701,8 @@
     "perec8642",
     "big_island_competition"
   ],
-  "popular_idx": 236,
+  "popular_idx": 238,
   "recent_headlines": [
-    "BFW 14: NO TURNING BACK",
-    "ЭРФ УХОДИТ ИЗ РУОШФД",
     "МЕЛОНИКС: ПЕСНЯ КЕЙНА, НО ЭТО ИНМТ",
     "СКОРО ОТКРЫТИЕ НАБОРА СУБТИТРЕРОВ В ИНИК",
     "THE DAILY OBJECT SHOW: BREAKDOWN — STORY TWO",
@@ -1834,6 +1849,9 @@
     "Вышел одиннадцатый эпизод Sinister Showdown: Winter Wonderland",
     "Прогресс ИШ 4 появится в новом ролике",
     "AnimationEpic опубликовали праздничный тизер",
-    "Новый тизер-кадр серии BFDI"
+    "Новый тизер-кадр серии BFDI",
+    "Вышел пилотный эпизод спин-офф сериала Crew for Hire во вселенной OTOM",
+    "Появился ещё один игрок в русскоязычном сообществе BFDI",
+    "Итоги недели и новости подготовки к OSC TG FEST 2027"
   ]
 }
