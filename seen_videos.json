@@ -615,7 +615,9 @@
     "YxDL6PM4cfM",
     "TpFdPvHBF4M",
     "7CvCvv5Bv4M",
-    "0EHkacOGPa8"
+    "0EHkacOGPa8",
+    "jfLao9jne38",
+    "BA4oqonqK3g"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1151,7 +1153,10 @@
     "tg:verycoolchannel368/4802",
     "tg:archilandu/13826",
     "tg:korkiobject/1803",
-    "tg:Nnd_Gradient/2404"
+    "tg:Nnd_Gradient/2404",
+    "tg:QuazariousKH/497",
+    "tg:Cary_IRL/1793",
+    "tg:verycoolchannel368/4803"
   ],
   "premieres": {
     "C88HonNfhbg": {
@@ -1184,8 +1189,8 @@
       "count": 513
     }
   },
-  "search_batch": 121,
-  "last_audit_ts": 1798107498,
+  "search_batch": 122,
+  "last_audit_ts": 1798194470,
   "tg_candidates": {
     "Boskachalpablo": [
       "bntrchannel"
@@ -1713,10 +1718,8 @@
     "perec8642",
     "big_island_competition"
   ],
-  "popular_idx": 246,
+  "popular_idx": 248,
   "recent_headlines": [
-    "МЕРЧ BFDI СНОВА В ПРОДАЖЕ",
-    "MELON SANDBOX SHOW 4 ЭПИЗОД",
     "BATTLE FOR YOUR LIFE 6 ЭПИЗОД",
     "RACE TO FISH GO! OBJECT: OUT OF PLACE 1 ЭПИЗОД",
     "НОВЫЙ ТИЗЕР ОТ JACKNJELLIFY",
@@ -1864,6 +1867,8 @@
     "Вышел первый эпизод обжект-шоу Niche Object Shows: Rat Show",
     "Вышел пятый рождественский эпизод обжект-шоу Battle For Cookie",
     "Разбор персонажа Needle из BFDI",
-    "Вышел второй эпизод пятого сезона 48 Hourly Object Show"
+    "Вышел второй эпизод пятого сезона 48 Hourly Object Show",
+    "вышел ремастер эпизода Object Show=Boo 2b",
+    "Появились новые спойлеры к ИДФБ 2"
   ]
 }
