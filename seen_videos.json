@@ -607,7 +607,9 @@
     "I_bKBnw0ZhA",
     "7Ff6uHqxP-s",
     "zXl4QWsaXfs",
-    "Nk16CCcngRI"
+    "Nk16CCcngRI",
+    "-ZoqNNWM5B8",
+    "emBAg5K1pEg"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1139,7 +1141,8 @@
     "tg:tpotrussn/1270",
     "tg:DDKPALACE/1161",
     "tg:yoylecity/15720",
-    "ytpost:Ugkx7fM8ID2VS8yS_A2CuqPagJ4-I3-d4VRF"
+    "ytpost:Ugkx7fM8ID2VS8yS_A2CuqPagJ4-I3-d4VRF",
+    "tg:verycoolchannel368/4802"
   ],
   "premieres": {
     "C88HonNfhbg": {
@@ -1172,7 +1175,7 @@
       "count": 513
     }
   },
-  "search_batch": 117,
+  "search_batch": 118,
   "last_audit_ts": 1798107498,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1701,10 +1704,8 @@
     "perec8642",
     "big_island_competition"
   ],
-  "popular_idx": 238,
+  "popular_idx": 240,
   "recent_headlines": [
-    "МЕЛОНИКС: ПЕСНЯ КЕЙНА, НО ЭТО ИНМТ",
-    "СКОРО ОТКРЫТИЕ НАБОРА СУБТИТРЕРОВ В ИНИК",
     "THE DAILY OBJECT SHOW: BREAKDOWN — STORY TWO",
     "БЗТЗ LIVE 2026",
     "МЕРЧ BFDI СНОВА В ПРОДАЖЕ",
@@ -1852,6 +1853,8 @@
     "Новый тизер-кадр серии BFDI",
     "Вышел пилотный эпизод спин-офф сериала Crew for Hire во вселенной OTOM",
     "Появился ещё один игрок в русскоязычном сообществе BFDI",
-    "Итоги недели и новости подготовки к OSC TG FEST 2027"
+    "Итоги недели и новости подготовки к OSC TG FEST 2027",
+    "Вышел первый эпизод обжект-шоу Niche Object Shows: Rat Show",
+    "Вышел пятый рождественский эпизод обжект-шоу Battle For Cookie"
   ]
 }
