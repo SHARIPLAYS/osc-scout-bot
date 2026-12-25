@@ -617,7 +617,9 @@
     "7CvCvv5Bv4M",
     "0EHkacOGPa8",
     "jfLao9jne38",
-    "BA4oqonqK3g"
+    "BA4oqonqK3g",
+    "3SgOF3YO6bE",
+    "A4kunpnrC5M"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1157,7 +1159,14 @@
     "tg:QuazariousKH/497",
     "tg:Cary_IRL/1793",
     "tg:verycoolchannel368/4803",
-    "tg:brizzyBRZ/201"
+    "tg:brizzyBRZ/201",
+    "tg:telezhka_mafeyka/596",
+    "tg:evgeshichpillow/24192",
+    "tg:itsdot99/12590",
+    "tg:emeraldshowoffical/7176",
+    "tg:twiksixi/1588",
+    "tg:InljShou/640",
+    "tg:DDKPALACE/1167"
   ],
   "premieres": {
     "C88HonNfhbg": {
@@ -1191,13 +1200,13 @@
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1648
+      "count": 1649
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 123,
+  "search_batch": 124,
   "last_audit_ts": 1798194470,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1619,7 +1628,8 @@
       "jacknjellifyRUS"
     ],
     "Alum1u_okee": [
-      "itsdot99"
+      "itsdot99",
+      "yoylevision"
     ],
     "bmbia1": [
       "archilandu"
@@ -1673,7 +1683,8 @@
       "marutyankanews"
     ],
     "podymalicafesshan": [
-      "dimlandiya"
+      "dimlandiya",
+      "vioderthechanel"
     ],
     "UVIstudioOfficial": [
       "TheBestChannelInTheWorld3"
@@ -1699,6 +1710,16 @@
     ],
     "sunflowers_stuff": [
       "itsdot99"
+    ],
+    "mefshishRECORDS": [
+      "itsdot99",
+      "evgeshichpillow"
+    ],
+    "pulyakk": [
+      "archilandu"
+    ],
+    "SadovnichekKleviKanon": [
+      "forest_pinecone1"
     ]
   },
   "tg_candidates_notified": [
@@ -1727,11 +1748,13 @@
     "highlightsteamm",
     "oscmoscowconfession",
     "perec8642",
-    "big_island_competition"
+    "big_island_competition",
+    "mefshishrecords",
+    "podymalicafesshan",
+    "alum1u_okee"
   ],
-  "popular_idx": 250,
+  "popular_idx": 252,
   "recent_headlines": [
-    "RACE TO FISH GO! OBJECT: OUT OF PLACE 1 ЭПИЗОД",
     "НОВЫЙ ТИЗЕР ОТ JACKNJELLIFY",
     "ALL IN MY HEAD 2: DON'T GET TOO ATTACHED",
     "REALLY COOL OBJECT SHOW 1 ЭПИЗОД",
@@ -1880,6 +1903,7 @@
     "Вышел второй эпизод пятого сезона 48 Hourly Object Show",
     "вышел ремастер эпизода Object Show=Boo 2b",
     "Появились новые спойлеры к ИДФБ 2",
-    "Остался один день до тизера серии"
+    "Остался один день до тизера серии",
+    "Шестой эпизод обжект-шоу Mini Promo"
   ]
 }
