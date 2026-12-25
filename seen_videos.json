@@ -620,7 +620,8 @@
     "BA4oqonqK3g",
     "3SgOF3YO6bE",
     "A4kunpnrC5M",
-    "ae5LgFxcFKI"
+    "ae5LgFxcFKI",
+    "C88HonNfhbg"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1177,13 +1178,6 @@
     "ytpost:Ugkx02J0Q_ZImXd4BMEoxSri7QP7LMSYSmhZ"
   ],
   "premieres": {
-    "C88HonNfhbg": {
-      "scheduled": "2026-12-25T17:30:00Z",
-      "title": "Bfap+ 2: name of the game [S1+E2] (Christmas) [remake]",
-      "channel": "JELLY BFAP",
-      "region_hint": "en",
-      "source": "search"
-    },
     "nuQi_sAqvF0": {
       "scheduled": "2026-12-25T20:00:00Z",
       "title": "BFTF E4: Chrismas(?) special!! ",
@@ -1775,7 +1769,6 @@
   ],
   "popular_idx": 254,
   "recent_headlines": [
-    "АНОНС ВИНИЛОВОГО САУНДТРЕКА ONE",
     "АНОНС МЕРЧА ИЛИ ПРОЕКТА LIGHT UP 2027",
     "OBJECT WORLDWIDE: REIGN OF THE BIKER",
     "CBA 2* - MEANWHILE IN ANOTHER TIMELINE",
@@ -1924,6 +1917,7 @@
     "Вышел первый эпизод нового обжект-шоу Berry Bowl",
     "Анонсированы новые независимые аварды комьюнити",
     "Создатель Object Hub анонсировал порт PowerC",
-    "Винил первого сезона ONE доступен до 11 января"
+    "Винил первого сезона ONE доступен до 11 января",
+    "Вышел второй рождественский эпизод обжект-шоу Bfap+!"
   ]
 }
