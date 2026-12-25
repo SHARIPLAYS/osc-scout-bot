@@ -1156,7 +1156,8 @@
     "tg:Nnd_Gradient/2404",
     "tg:QuazariousKH/497",
     "tg:Cary_IRL/1793",
-    "tg:verycoolchannel368/4803"
+    "tg:verycoolchannel368/4803",
+    "tg:brizzyBRZ/201"
   ],
   "premieres": {
     "C88HonNfhbg": {
@@ -1179,6 +1180,13 @@
       "channel": "Object Show Parodies ",
       "region_hint": "en",
       "source": "search"
+    },
+    "gCxEIIGgRmA": {
+      "scheduled": "2026-12-26T21:00:00Z",
+      "title": "TIES 10D: Portals and Mortals Pt.4 “Evil Filler Episode 2”",
+      "channel": "Magic 8",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1189,7 +1197,7 @@
       "count": 513
     }
   },
-  "search_batch": 122,
+  "search_batch": 123,
   "last_audit_ts": 1798194470,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1688,6 +1696,9 @@
     ],
     "ruslaaaaaaann": [
       "shokoladnikkks"
+    ],
+    "sunflowers_stuff": [
+      "itsdot99"
     ]
   },
   "tg_candidates_notified": [
@@ -1718,9 +1729,8 @@
     "perec8642",
     "big_island_competition"
   ],
-  "popular_idx": 248,
+  "popular_idx": 250,
   "recent_headlines": [
-    "BATTLE FOR YOUR LIFE 6 ЭПИЗОД",
     "RACE TO FISH GO! OBJECT: OUT OF PLACE 1 ЭПИЗОД",
     "НОВЫЙ ТИЗЕР ОТ JACKNJELLIFY",
     "ALL IN MY HEAD 2: DON'T GET TOO ATTACHED",
@@ -1869,6 +1879,7 @@
     "Разбор персонажа Needle из BFDI",
     "Вышел второй эпизод пятого сезона 48 Hourly Object Show",
     "вышел ремастер эпизода Object Show=Boo 2b",
-    "Появились новые спойлеры к ИДФБ 2"
+    "Появились новые спойлеры к ИДФБ 2",
+    "Остался один день до тизера серии"
   ]
 }
