@@ -629,7 +629,9 @@
     "nuQi_sAqvF0",
     "MBQ0ndr43R8",
     "XQADisbUCWY",
-    "2F_rXSm8xGA"
+    "2F_rXSm8xGA",
+    "ydCr5zg6OPw",
+    "AcmTWWToYyI"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1188,7 +1190,10 @@
     "tg:zaprernichenel/381",
     "tg:telezhka_mafeyka/604",
     "tg:zaprernichenel/380",
-    "ytpost:UgkxEBpeBZ-3hYCghz8x2jWuclPths6QWD_S"
+    "ytpost:UgkxEBpeBZ-3hYCghz8x2jWuclPths6QWD_S",
+    "tg:bntrchannel/5975",
+    "tg:TheAnarchyOfLopatos/13188",
+    "ytpost:UgkxaV5PJKPyaSJsFFh780QLpWqsWas3X4cT"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1204,6 +1209,13 @@
       "channel": "Magic 8",
       "region_hint": "en",
       "source": "search"
+    },
+    "n00Gj_1vIwY": {
+      "scheduled": "2026-12-30T11:00:00Z",
+      "title": "За 20 Секунд 3 - Главаря на мыло! / Обджект шоу [4К]",
+      "channel": "BETjEY",
+      "region_hint": "ru",
+      "source": "telegram"
     }
   },
   "playlists": {
@@ -1214,7 +1226,7 @@
       "count": 513
     }
   },
-  "search_batch": 127,
+  "search_batch": 128,
   "last_audit_ts": 1798194470,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1740,6 +1752,12 @@
     ],
     "l1meflu1d": [
       "Four45canon"
+    ],
+    "YinYang_Dear": [
+      "gl1tchwtfuck"
+    ],
+    "ERTAKOIOFFICIAL": [
+      "Bubulhabdudubeepboop"
     ]
   },
   "tg_candidates_notified": [
@@ -1773,10 +1791,8 @@
     "podymalicafesshan",
     "alum1u_okee"
   ],
-  "popular_idx": 258,
+  "popular_idx": 260,
   "recent_headlines": [
-    "OBCHAINICLE 1 ЭПИЗОД",
-    "ИЗМА0: 1 ЭПИЗОД (ПЕРЕДЕЛКА)",
     "OBJECT SKETCH: СБОРНИК ЭПИЗОДОВ",
     "TOS 7 ЭПИЗОД",
     "РЕЛИЗ ТРИБЬЮТ-АЛЬБОМА «ТУЗИК TRIBUTE» ОТ Т/О «УТЮГИ ГЕНГ»",
@@ -1924,6 +1940,8 @@
     "вышел рождественский эпизод BFTF",
     "Вышла первая часть десятого эпизода шоу IOS",
     "Вышел нулевой сезон обжект-шоу Under the Box Mini со всеми эпизодами",
-    "Вышел первый рождественский эпизод TDS!"
+    "Вышел первый рождественский эпизод TDS!",
+    "Полный сезон The Christmasly Object Show вышел в виде сборника",
+    "вышло новогоднее рождественское шоу от PIH"
   ]
 }
