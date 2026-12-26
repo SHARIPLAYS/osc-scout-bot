@@ -1239,7 +1239,14 @@
     "tg:Cary_IRL/1810",
     "tg:Dark_Pen228/426",
     "tg:nudesriski99/1600",
-    "tg:telezhka_mafeyka/609"
+    "tg:telezhka_mafeyka/609",
+    "tg:QuazariousKH/505",
+    "tg:QuazariousKH/503",
+    "tg:DDKPALACE/1171",
+    "tg:bntrchannel/5980",
+    "tg:telezhka_mafeyka/612",
+    "tg:bntrchannel/5979",
+    "ytpost:UgkxTIVdh6h8hk_auI-FTs5OFAybmqK3Ixwx"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1279,7 +1286,7 @@
       "count": 513
     }
   },
-  "search_batch": 137,
+  "search_batch": 138,
   "last_audit_ts": 1798282879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1848,6 +1855,9 @@
     ],
     "Sorvest62": [
       "yoylevision"
+    ],
+    "VaSa_hertybca": [
+      "korkiobject"
     ]
   },
   "tg_candidates_notified": [
@@ -1882,9 +1892,8 @@
     "alum1u_okee",
     "antifreezeee"
   ],
-  "popular_idx": 278,
+  "popular_idx": 280,
   "recent_headlines": [
-    "Группа плм выпустила новый альбом коммершл",
     "Стартовало голосование в первом полуфинале Йойлвидения НГ 2027",
     "Продолжение 10 сезона The Daily Object Show выйдет на следующей неделе",
     "Вышла полная серия обжект-шоу TNSIMBIB",
@@ -2033,6 +2042,7 @@
     "Вышел новый тизер мрачного 3D обджект-шоу «Игры Измерений»",
     "вышел новый новогодний эпизод CCC 5",
     "Вышел первый эпизод второго сезона The Weekly Object Show",
-    "Спойлер новой серии НПП 2"
+    "Спойлер новой серии НПП 2",
+    "Финал ремастера первого сезона Inanimate Insanity уже вышел!"
   ]
 }
