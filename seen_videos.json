@@ -638,7 +638,8 @@
     "C4JqXpcktuM",
     "4J3j--7tLWI",
     "Nuyc7ADjpko",
-    "rwwYwZ6K7VE"
+    "rwwYwZ6K7VE",
+    "vFKRirqXO8A"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1244,13 +1245,6 @@
       "channel": "BETjEY",
       "region_hint": "ru",
       "source": "telegram"
-    },
-    "vFKRirqXO8A": {
-      "scheduled": "2026-12-26T15:58:00Z",
-      "title": "ЙОЙЛВИДЕНИЕ НГ 2027 | ФИНАЛ",
-      "channel": "Yoylevision",
-      "region_hint": "ru",
-      "source": "telegram"
     }
   },
   "playlists": {
@@ -1846,7 +1840,6 @@
   ],
   "popular_idx": 274,
   "recent_headlines": [
-    "CSIB: FREEDOM - 3 ЭПИЗОД",
     "OBJECT WORLDWIDE 2 - 2.5 ЭПИЗОД",
     "Вышел четвёртый эпизод шоу Singapore Object Show с неожиданными поворотами",
     "Вышел новый эпизод К.З.П.Ж.2",
@@ -1995,6 +1988,7 @@
     "Вышел первый эпизод An MS Paint Object Show",
     "Вышел новый рождественский эпизод BS9/SOS14",
     "Состоялся анонс и тизер нового проекта от brizzyBRZ",
-    "Вторая серия НОвЛО ФК 2 перенесена из-за задержек с озвучкой"
+    "Вторая серия НОвЛО ФК 2 перенесена из-за задержек с озвучкой",
+    "Финал новогоднего шоу Йойлвидение НГ 2027"
   ]
 }
