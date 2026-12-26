@@ -648,7 +648,8 @@
     "JlRKCQL7rd4",
     "p3JgkyxxKgg",
     "FbkkrO0l3uk",
-    "wz0urS-7fPY"
+    "wz0urS-7fPY",
+    "gCxEIIGgRmA"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1253,13 +1254,6 @@
       "scheduled": "2027-01-01T14:00:00Z",
       "title": "Books World: Season 1 Episode 2: DEAD WOES",
       "channel": "Object Show Parodies ",
-      "region_hint": "en",
-      "source": "search"
-    },
-    "gCxEIIGgRmA": {
-      "scheduled": "2026-12-26T21:00:00Z",
-      "title": "TIES 10D: Portals and Mortals Pt.4 “Evil Filler Episode 2”",
-      "channel": "Magic 8",
       "region_hint": "en",
       "source": "search"
     },
@@ -1894,7 +1888,6 @@
   ],
   "popular_idx": 280,
   "recent_headlines": [
-    "Стартовало голосование в первом полуфинале Йойлвидения НГ 2027",
     "Продолжение 10 сезона The Daily Object Show выйдет на следующей неделе",
     "Вышла полная серия обжект-шоу TNSIMBIB",
     "Прогресс производства нового эпизода достиг трех сцен из семнадцати.",
@@ -2043,6 +2036,7 @@
     "вышел новый новогодний эпизод CCC 5",
     "Вышел первый эпизод второго сезона The Weekly Object Show",
     "Спойлер новой серии НПП 2",
-    "Финал ремастера первого сезона Inanimate Insanity уже вышел!"
+    "Финал ремастера первого сезона Inanimate Insanity уже вышел!",
+    "вышел новый эпизод обжект-шоу TIES 10D"
   ]
 }
