@@ -634,7 +634,8 @@
     "AcmTWWToYyI",
     "R-pFrNLjzDY",
     "xIrwGP9WuZc",
-    "iGCJEbwCMfI"
+    "iGCJEbwCMfI",
+    "C4JqXpcktuM"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1202,7 +1203,12 @@
     "discord:1586215142813732985",
     "tg:itsdot99/12597",
     "tg:yoylecity/15806",
-    "tg:nudesriski99/1599"
+    "tg:nudesriski99/1599",
+    "tg:yoylecity/15808",
+    "discord:1586276316779520005",
+    "tg:tpotrussn/1271",
+    "tg:vioderthechanel/3103",
+    "ytpost:UgkxhUsdNt97Aniw7hG1mNbkl33dQZiQs7M3"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1242,7 +1248,7 @@
       "count": 513
     }
   },
-  "search_batch": 131,
+  "search_batch": 132,
   "last_audit_ts": 1798194470,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1777,6 +1783,9 @@
     ],
     "WhoKtoKot": [
       "archilandu"
+    ],
+    "inanimateinsanityconfession": [
+      "tpotrussn"
     ]
   },
   "tg_candidates_notified": [
@@ -1810,11 +1819,8 @@
     "podymalicafesshan",
     "alum1u_okee"
   ],
-  "popular_idx": 266,
+  "popular_idx": 268,
   "recent_headlines": [
-    "НОВЫЙ ТИЗЕР TDOS",
-    "OBJECT Q-TIP 4: ЭПИЗОД С ДЕБЮТОМ",
-    "CSIB: 3 ЭПИЗОД — CAN KIDS GAMBLE??",
     "НАБОР В КОМАНДУ ИНЛЖ",
     "THE PLUSHY OBJECT SHOW 0.5 ЭПИЗОД",
     "БИТВА ЗА ЗОЛОТОЙ КУПОН — 1 СЕРИЯ",
@@ -1961,6 +1967,9 @@
     "вышло новогоднее рождественское шоу от PIH",
     "вышел первый эпизод ZOMBIE ZHOW",
     "Вышел пятый эпизод третьего сезона BFBBFBG3",
-    "Открылось голосование в финале Йойлвидения НГ 2027"
+    "Открылось голосование в финале Йойлвидения НГ 2027",
+    "Вышел седьмой эпизод обжект-шоу In2rolite",
+    "Анонсированы новые Итоги года от Просто ведра",
+    "Анонс Happeh Holidayz 6 от GreenyGuy"
   ]
 }
