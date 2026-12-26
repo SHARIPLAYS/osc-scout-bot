@@ -650,7 +650,9 @@
     "FbkkrO0l3uk",
     "wz0urS-7fPY",
     "gCxEIIGgRmA",
-    "QkYT6S23UA0"
+    "QkYT6S23UA0",
+    "8Pxw6OmBeEY",
+    "f2QjAhLXzQg"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1248,7 +1250,10 @@
     "tg:bntrchannel/5980",
     "tg:telezhka_mafeyka/612",
     "tg:bntrchannel/5979",
-    "ytpost:UgkxTIVdh6h8hk_auI-FTs5OFAybmqK3Ixwx"
+    "ytpost:UgkxTIVdh6h8hk_auI-FTs5OFAybmqK3Ixwx",
+    "tg:TFaoruChannel/2331",
+    "tg:soshechko/2763",
+    "tg:just_bambichannel/1775"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1281,7 +1286,7 @@
       "count": 513
     }
   },
-  "search_batch": 138,
+  "search_batch": 139,
   "last_audit_ts": 1798282879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1887,10 +1892,8 @@
     "alum1u_okee",
     "antifreezeee"
   ],
-  "popular_idx": 280,
+  "popular_idx": 282,
   "recent_headlines": [
-    "Продолжение 10 сезона The Daily Object Show выйдет на следующей неделе",
-    "Вышла полная серия обжект-шоу TNSIMBIB",
     "Прогресс производства нового эпизода достиг трех сцен из семнадцати.",
     "Анонсирована дата выхода 7 эпизода шоу TDOS",
     "вышел незавершенный второй эпизод обжект-шоу bfs",
@@ -2038,6 +2041,8 @@
     "Вышел первый эпизод второго сезона The Weekly Object Show",
     "Спойлер новой серии НПП 2",
     "Финал ремастера первого сезона Inanimate Insanity уже вышел!",
-    "вышел новый эпизод обжект-шоу TIES 10D"
+    "вышел новый эпизод обжект-шоу TIES 10D",
+    "Вышел пилотный эпизод нового обжект-шоу Out Of Bounds",
+    "Вышел седьмой эпизод THREEEE"
   ]
 }
