@@ -633,7 +633,8 @@
     "ydCr5zg6OPw",
     "AcmTWWToYyI",
     "R-pFrNLjzDY",
-    "xIrwGP9WuZc"
+    "xIrwGP9WuZc",
+    "iGCJEbwCMfI"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1196,7 +1197,12 @@
     "tg:bntrchannel/5975",
     "tg:TheAnarchyOfLopatos/13188",
     "ytpost:UgkxaV5PJKPyaSJsFFh780QLpWqsWas3X4cT",
-    "tg:podvalDangery/133"
+    "tg:podvalDangery/133",
+    "tg:itsdot99/12598",
+    "discord:1586215142813732985",
+    "tg:itsdot99/12597",
+    "tg:yoylecity/15806",
+    "tg:nudesriski99/1599"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1219,6 +1225,13 @@
       "channel": "BETjEY",
       "region_hint": "ru",
       "source": "telegram"
+    },
+    "vFKRirqXO8A": {
+      "scheduled": "2026-12-26T15:58:00Z",
+      "title": "ЙОЙЛВИДЕНИЕ НГ 2027 | ФИНАЛ",
+      "channel": "Yoylevision",
+      "region_hint": "ru",
+      "source": "telegram"
     }
   },
   "playlists": {
@@ -1229,7 +1242,7 @@
       "count": 513
     }
   },
-  "search_batch": 130,
+  "search_batch": 131,
   "last_audit_ts": 1798194470,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1761,6 +1774,9 @@
     ],
     "ERTAKOIOFFICIAL": [
       "Bubulhabdudubeepboop"
+    ],
+    "WhoKtoKot": [
+      "archilandu"
     ]
   },
   "tg_candidates_notified": [
@@ -1794,10 +1810,8 @@
     "podymalicafesshan",
     "alum1u_okee"
   ],
-  "popular_idx": 264,
+  "popular_idx": 266,
   "recent_headlines": [
-    "TOS 7 ЭПИЗОД",
-    "РЕЛИЗ ТРИБЬЮТ-АЛЬБОМА «ТУЗИК TRIBUTE» ОТ Т/О «УТЮГИ ГЕНГ»",
     "НОВЫЙ ТИЗЕР TDOS",
     "OBJECT Q-TIP 4: ЭПИЗОД С ДЕБЮТОМ",
     "CSIB: 3 ЭПИЗОД — CAN KIDS GAMBLE??",
@@ -1945,6 +1959,8 @@
     "Вышел первый рождественский эпизод TDS!",
     "Полный сезон The Christmasly Object Show вышел в виде сборника",
     "вышло новогоднее рождественское шоу от PIH",
-    "вышел первый эпизод ZOMBIE ZHOW"
+    "вышел первый эпизод ZOMBIE ZHOW",
+    "Вышел пятый эпизод третьего сезона BFBBFBG3",
+    "Открылось голосование в финале Йойлвидения НГ 2027"
   ]
 }
