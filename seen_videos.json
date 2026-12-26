@@ -1216,7 +1216,12 @@
     "tg:telezhka_mafeyka/606",
     "tg:FildisAnimationsTG/8838",
     "tg:FildisAnimationsTG/8837",
-    "tg:FildisAnimationsTG/8836"
+    "tg:FildisAnimationsTG/8836",
+    "tg:evgeshichpillow/24218",
+    "tg:TheBestChannelInTheWorld3/3053",
+    "tg:tpotrussn/1272",
+    "tg:brizzyBRZ/212",
+    "tg:telezhka_mafeyka/607"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1256,7 +1261,7 @@
       "count": 513
     }
   },
-  "search_batch": 134,
+  "search_batch": 135,
   "last_audit_ts": 1798282879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1800,6 +1805,12 @@
     ],
     "cheppy555": [
       "xmia777"
+    ],
+    "Rashie_other_there": [
+      "L1m0nchyks"
+    ],
+    "YOYYECHARTELL": [
+      "blackholedear"
     ]
   },
   "tg_candidates_notified": [
@@ -1833,10 +1844,8 @@
     "podymalicafesshan",
     "alum1u_okee"
   ],
-  "popular_idx": 272,
+  "popular_idx": 274,
   "recent_headlines": [
-    "БИТВА ЗА ЗОЛОТОЙ КУПОН — 1 СЕРИЯ",
-    "OBJECT PEACE AND LOVE 4 ЭПИЗОД",
     "CSIB: FREEDOM - 3 ЭПИЗОД",
     "OBJECT WORLDWIDE 2 - 2.5 ЭПИЗОД",
     "Вышел четвёртый эпизод шоу Singapore Object Show с неожиданными поворотами",
@@ -1984,6 +1993,8 @@
     "Анонсированы новые Итоги года от Просто ведра",
     "Анонс Happeh Holidayz 6 от GreenyGuy",
     "Вышел первый эпизод An MS Paint Object Show",
-    "Вышел новый рождественский эпизод BS9/SOS14"
+    "Вышел новый рождественский эпизод BS9/SOS14",
+    "Состоялся анонс и тизер нового проекта от brizzyBRZ",
+    "Вторая серия НОвЛО ФК 2 перенесена из-за задержек с озвучкой"
   ]
 }
