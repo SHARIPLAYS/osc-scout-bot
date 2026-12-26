@@ -652,7 +652,8 @@
     "gCxEIIGgRmA",
     "QkYT6S23UA0",
     "8Pxw6OmBeEY",
-    "f2QjAhLXzQg"
+    "f2QjAhLXzQg",
+    "cAS5OD5RK04"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1253,7 +1254,12 @@
     "ytpost:UgkxTIVdh6h8hk_auI-FTs5OFAybmqK3Ixwx",
     "tg:TFaoruChannel/2331",
     "tg:soshechko/2763",
-    "tg:just_bambichannel/1775"
+    "tg:just_bambichannel/1775",
+    "tg:yoylecity/15816",
+    "tg:shokoladnikkks/19700",
+    "tg:evgeshichpillow/24224",
+    "tg:yoylecity/15817",
+    "tg:yoylevision/10575"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1286,7 +1292,7 @@
       "count": 513
     }
   },
-  "search_batch": 139,
+  "search_batch": 140,
   "last_audit_ts": 1798282879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1892,10 +1898,8 @@
     "alum1u_okee",
     "antifreezeee"
   ],
-  "popular_idx": 282,
+  "popular_idx": 284,
   "recent_headlines": [
-    "Прогресс производства нового эпизода достиг трех сцен из семнадцати.",
-    "Анонсирована дата выхода 7 эпизода шоу TDOS",
     "вышел незавершенный второй эпизод обжект-шоу bfs",
     "Релиз обновления ТНО запланирован на январь",
     "Вышел новый эпизод TDOS: Breakdown 7",
@@ -2043,6 +2047,8 @@
     "Финал ремастера первого сезона Inanimate Insanity уже вышел!",
     "вышел новый эпизод обжект-шоу TIES 10D",
     "Вышел пилотный эпизод нового обжект-шоу Out Of Bounds",
-    "Вышел седьмой эпизод THREEEE"
+    "Вышел седьмой эпизод THREEEE",
+    "Йойлвидение НГ 2027: результаты",
+    "Листочек побеждает на Йойлвидении НГ 2027"
   ]
 }
