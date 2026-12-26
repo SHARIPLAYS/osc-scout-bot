@@ -647,7 +647,8 @@
     "VXEmzgzLgKo",
     "JlRKCQL7rd4",
     "p3JgkyxxKgg",
-    "FbkkrO0l3uk"
+    "FbkkrO0l3uk",
+    "wz0urS-7fPY"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1237,7 +1238,8 @@
     "discord:1586409808670498926",
     "tg:Cary_IRL/1810",
     "tg:Dark_Pen228/426",
-    "tg:nudesriski99/1600"
+    "tg:nudesriski99/1600",
+    "tg:telezhka_mafeyka/609"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1260,6 +1262,13 @@
       "channel": "BETjEY",
       "region_hint": "ru",
       "source": "telegram"
+    },
+    "y2LNdOoG6S4": {
+      "scheduled": "2027-01-01T00:00:00Z",
+      "title": "SPREAD - BOTL 4: \"What's An Ape Doing Here?\"",
+      "channel": "TKC Anims • 1.1m views • 24 minutes ago           ",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1270,7 +1279,7 @@
       "count": 513
     }
   },
-  "search_batch": 136,
+  "search_batch": 137,
   "last_audit_ts": 1798282879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1833,6 +1842,12 @@
     ],
     "ai4niza": [
       "ScetchPoop"
+    ],
+    "BrlnZae": [
+      "yoylevision"
+    ],
+    "Sorvest62": [
+      "yoylevision"
     ]
   },
   "tg_candidates_notified": [
@@ -1867,7 +1882,7 @@
     "alum1u_okee",
     "antifreezeee"
   ],
-  "popular_idx": 276,
+  "popular_idx": 278,
   "recent_headlines": [
     "Группа плм выпустила новый альбом коммершл",
     "Стартовало голосование в первом полуфинале Йойлвидения НГ 2027",
