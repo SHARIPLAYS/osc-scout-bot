@@ -635,7 +635,9 @@
     "R-pFrNLjzDY",
     "xIrwGP9WuZc",
     "iGCJEbwCMfI",
-    "C4JqXpcktuM"
+    "C4JqXpcktuM",
+    "4J3j--7tLWI",
+    "Nuyc7ADjpko"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1208,7 +1210,12 @@
     "discord:1586276316779520005",
     "tg:tpotrussn/1271",
     "tg:vioderthechanel/3103",
-    "ytpost:UgkxhUsdNt97Aniw7hG1mNbkl33dQZiQs7M3"
+    "ytpost:UgkxhUsdNt97Aniw7hG1mNbkl33dQZiQs7M3",
+    "tg:yoylevision/10446",
+    "tg:telezhka_mafeyka/606",
+    "tg:FildisAnimationsTG/8838",
+    "tg:FildisAnimationsTG/8837",
+    "tg:FildisAnimationsTG/8836"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1248,7 +1255,7 @@
       "count": 513
     }
   },
-  "search_batch": 132,
+  "search_batch": 133,
   "last_audit_ts": 1798194470,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1786,6 +1793,12 @@
     ],
     "inanimateinsanityconfession": [
       "tpotrussn"
+    ],
+    "c0nybbs": [
+      "blackholedear"
+    ],
+    "cheppy555": [
+      "xmia777"
     ]
   },
   "tg_candidates_notified": [
@@ -1819,10 +1832,8 @@
     "podymalicafesshan",
     "alum1u_okee"
   ],
-  "popular_idx": 268,
+  "popular_idx": 270,
   "recent_headlines": [
-    "НАБОР В КОМАНДУ ИНЛЖ",
-    "THE PLUSHY OBJECT SHOW 0.5 ЭПИЗОД",
     "БИТВА ЗА ЗОЛОТОЙ КУПОН — 1 СЕРИЯ",
     "OBJECT PEACE AND LOVE 4 ЭПИЗОД",
     "CSIB: FREEDOM - 3 ЭПИЗОД",
@@ -1970,6 +1981,8 @@
     "Открылось голосование в финале Йойлвидения НГ 2027",
     "Вышел седьмой эпизод обжект-шоу In2rolite",
     "Анонсированы новые Итоги года от Просто ведра",
-    "Анонс Happeh Holidayz 6 от GreenyGuy"
+    "Анонс Happeh Holidayz 6 от GreenyGuy",
+    "Вышел первый эпизод An MS Paint Object Show",
+    "Вышел новый рождественский эпизод BS9/SOS14"
   ]
 }
