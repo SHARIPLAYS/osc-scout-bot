@@ -641,7 +641,13 @@
     "rwwYwZ6K7VE",
     "vFKRirqXO8A",
     "Ht8YDXXMugI",
-    "Li2GJi7_nMY"
+    "Li2GJi7_nMY",
+    "cVOUgw6_7Ms",
+    "4vG6Nhlo18k",
+    "VXEmzgzLgKo",
+    "JlRKCQL7rd4",
+    "p3JgkyxxKgg",
+    "FbkkrO0l3uk"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1224,7 +1230,14 @@
     "tg:TheBestChannelInTheWorld3/3053",
     "tg:tpotrussn/1272",
     "tg:brizzyBRZ/212",
-    "tg:telezhka_mafeyka/607"
+    "tg:telezhka_mafeyka/607",
+    "tg:evgeshichpillow/24222",
+    "tg:ScetchPoop/4953",
+    "tg:brizzyBRZ/215",
+    "discord:1586409808670498926",
+    "tg:Cary_IRL/1810",
+    "tg:Dark_Pen228/426",
+    "tg:nudesriski99/1600"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1251,13 +1264,13 @@
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1649
+      "count": 1651
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 135,
+  "search_batch": 136,
   "last_audit_ts": 1798282879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1807,6 +1820,19 @@
     ],
     "YOYYECHARTELL": [
       "blackholedear"
+    ],
+    "viglitskaya": [
+      "itsdot99"
+    ],
+    "pillowfuckthisshit": [
+      "evgeshichpillow"
+    ],
+    "antifreezeee": [
+      "yoylevision",
+      "antftz"
+    ],
+    "ai4niza": [
+      "ScetchPoop"
     ]
   },
   "tg_candidates_notified": [
@@ -1838,15 +1864,11 @@
     "big_island_competition",
     "mefshishrecords",
     "podymalicafesshan",
-    "alum1u_okee"
+    "alum1u_okee",
+    "antifreezeee"
   ],
-  "popular_idx": 274,
+  "popular_idx": 276,
   "recent_headlines": [
-    "Вышел четвёртый эпизод шоу Singapore Object Show с неожиданными поворотами",
-    "Вышел новый эпизод К.З.П.Ж.2",
-    "вышел первый сезон предновогоднего обджект-шоу от Mot_chr",
-    "Возможный выход IDFB 2 уже в эти выходные",
-    "Состоялся релиз музыкального альбома olegtunez — r3b00t",
     "Группа плм выпустила новый альбом коммершл",
     "Стартовало голосование в первом полуфинале Йойлвидения НГ 2027",
     "Продолжение 10 сезона The Daily Object Show выйдет на следующей неделе",
@@ -1991,6 +2013,11 @@
     "Состоялся анонс и тизер нового проекта от brizzyBRZ",
     "Вторая серия НОвЛО ФК 2 перенесена из-за задержек с озвучкой",
     "Финал новогоднего шоу Йойлвидение НГ 2027",
-    "Вышел ремастер семнадцатого эпизода Inanimate Insanity"
+    "Вышел ремастер семнадцатого эпизода Inanimate Insanity",
+    "Вышел первый эпизод шоу «Битва за Рождество»",
+    "Вышел новый тизер мрачного 3D обджект-шоу «Игры Измерений»",
+    "вышел новый новогодний эпизод CCC 5",
+    "Вышел первый эпизод второго сезона The Weekly Object Show",
+    "Спойлер новой серии НПП 2"
   ]
 }
