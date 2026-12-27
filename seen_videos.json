@@ -663,7 +663,13 @@
     "gv53gIJINNA",
     "peAo9Kz7wtA",
     "zOw65banTYA",
-    "rSvFVyFlfR4"
+    "rSvFVyFlfR4",
+    "ptEk1tI7KNE",
+    "_VqQQ4wveuE",
+    "PnXcRUf1qCo",
+    "PHUm0W6hcao",
+    "H5ftzQ_Gt7g",
+    "Zy65ejX3lcA"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1284,7 +1290,13 @@
     "tg:motereality/3151",
     "tg:sveenYT/1223",
     "tg:renzi_mix/1232",
-    "tg:InljShou/646"
+    "tg:InljShou/646",
+    "tg:funnysmileface/9514",
+    "tg:ObjectShowProjects/572",
+    "tg:bntrchannel/5984",
+    "tg:pillow_filler/1996",
+    "tg:pillow_filler/1995",
+    "tg:yoylevision/10607"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1317,8 +1329,8 @@
       "count": 513
     }
   },
-  "search_batch": 145,
-  "last_audit_ts": 1798282879,
+  "search_batch": 146,
+  "last_audit_ts": 1798377174,
   "tg_candidates": {
     "Boskachalpablo": [
       "bntrchannel"
@@ -1895,6 +1907,18 @@
     ],
     "casaawilf": [
       "treecooolomg"
+    ],
+    "Bean_128": [
+      "funnysmileface"
+    ],
+    "Ayaka_com_nay": [
+      "soshechko"
+    ],
+    "w1n_dest": [
+      "InljShou"
+    ],
+    "Ambition115": [
+      "theoryfedya"
     ]
   },
   "tg_candidates_notified": [
@@ -1929,10 +1953,8 @@
     "alum1u_okee",
     "antifreezeee"
   ],
-  "popular_idx": 294,
+  "popular_idx": 296,
   "recent_headlines": [
-    "Седьмой эпизод TDOS: Breakdown уже вышел!",
-    "Эпизод БЗД 5 готов на 90 процентов",
     "Вышел новый эпизод обжект-шоу ПОШЛО 1б",
     "вышел одиннадцатый эпизод шоу the object show",
     "Вышла первая часть 13 эпизода LOL",
@@ -2080,6 +2102,8 @@
     "Вышел первый эпизод детективного обжект-шоу Cracked Case",
     "Вышли блуперсы обжект-шоу ПОШЛО",
     "Стартовал новый кемп Рик завозит",
-    "Вышел новый эпизод обжект-шоу 27th Monthly Object Show"
+    "Вышел новый эпизод обжект-шоу 27th Monthly Object Show",
+    "Кастинг актеров озвучки в обжект-шоу с.о.р.ч.т",
+    "Релиз нового эпизода ППЁ 4 перенесен на январь"
   ]
 }
