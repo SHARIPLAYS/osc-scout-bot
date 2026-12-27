@@ -1296,7 +1296,9 @@
     "tg:bntrchannel/5984",
     "tg:pillow_filler/1996",
     "tg:pillow_filler/1995",
-    "tg:yoylevision/10607"
+    "tg:yoylevision/10607",
+    "tg:bntrchannel/5987",
+    "tg:ObJam/959"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1329,7 +1331,7 @@
       "count": 513
     }
   },
-  "search_batch": 146,
+  "search_batch": 147,
   "last_audit_ts": 1798377174,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1727,7 +1729,8 @@
       "tpotrussn"
     ],
     "crishwhines": [
-      "dimlandiya"
+      "dimlandiya",
+      "evgeshichpillow"
     ],
     "raindynastyfan": [
       "balconysanely"
@@ -1951,9 +1954,10 @@
     "mefshishrecords",
     "podymalicafesshan",
     "alum1u_okee",
-    "antifreezeee"
+    "antifreezeee",
+    "crishwhines"
   ],
-  "popular_idx": 296,
+  "popular_idx": 298,
   "recent_headlines": [
     "Вышел новый эпизод обжект-шоу ПОШЛО 1б",
     "вышел одиннадцатый эпизод шоу the object show",
