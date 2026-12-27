@@ -654,7 +654,10 @@
     "8Pxw6OmBeEY",
     "f2QjAhLXzQg",
     "cAS5OD5RK04",
-    "fBIeco3TQTE"
+    "fBIeco3TQTE",
+    "EhoNLKt6ZuQ",
+    "tMPVNUnagP8",
+    "Cg_rXpR684k"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1263,7 +1266,10 @@
     "tg:yoylevision/10575",
     "discord:1586521982978097186",
     "tg:yoylevision/10596",
-    "tg:yoylevision/10595"
+    "tg:yoylevision/10595",
+    "discord:1586603856945487976",
+    "discord:1586577678507704463",
+    "tg:pillow_filler/1993"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1296,7 +1302,7 @@
       "count": 513
     }
   },
-  "search_batch": 141,
+  "search_batch": 142,
   "last_audit_ts": 1798282879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1871,6 +1877,9 @@
     ],
     "YoylevisionFans": [
       "plushmotes_corner"
+    ],
+    "casaawilf": [
+      "treecooolomg"
     ]
   },
   "tg_candidates_notified": [
@@ -1905,11 +1914,8 @@
     "alum1u_okee",
     "antifreezeee"
   ],
-  "popular_idx": 286,
+  "popular_idx": 288,
   "recent_headlines": [
-    "Релиз обновления ТНО запланирован на январь",
-    "Вышел новый эпизод TDOS: Breakdown 7",
-    "Вышел 11 эпизод Classroom Object Show под названием Library Lesson",
     "Автор emeraldshow извинился за конфликтную ситуацию с сабовыми персонажами",
     "Канал ПВY анонсировал масштабную новогоднюю программу ивентов",
     "Объявлен кастинг участников для третьего выпуска шоу",
@@ -2056,6 +2062,9 @@
     "Вышел седьмой эпизод THREEEE",
     "Йойлвидение НГ 2027: результаты",
     "Листочек побеждает на Йойлвидении НГ 2027",
-    "Вышел новый эпизод обжект-шоу The App Wars 2"
+    "Вышел новый эпизод обжект-шоу The App Wars 2",
+    "Вышел второй эпизод обжект-шоу MOSH: Dig, Doug!",
+    "Вышел первый эпизод обжект-шоу BFWW",
+    "Анонс выхода новой серии 29 декабря"
   ]
 }
