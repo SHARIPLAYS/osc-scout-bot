@@ -660,7 +660,10 @@
     "Cg_rXpR684k",
     "SV-1d2N0Lew",
     "qCnmmU9YG8M",
-    "gv53gIJINNA"
+    "gv53gIJINNA",
+    "peAo9Kz7wtA",
+    "zOw65banTYA",
+    "rSvFVyFlfR4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1277,7 +1280,11 @@
     "discord:1586628229891100675",
     "tg:Qkyutsii/727",
     "tg:Dark_Pen228/428",
-    "tg:pillow_filler/1994"
+    "tg:pillow_filler/1994",
+    "tg:motereality/3151",
+    "tg:sveenYT/1223",
+    "tg:renzi_mix/1232",
+    "tg:InljShou/646"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1310,7 +1317,7 @@
       "count": 513
     }
   },
-  "search_batch": 144,
+  "search_batch": 145,
   "last_audit_ts": 1798282879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1922,11 +1929,8 @@
     "alum1u_okee",
     "antifreezeee"
   ],
-  "popular_idx": 292,
+  "popular_idx": 294,
   "recent_headlines": [
-    "Вышел четвертый эпизод TINAJS: Search Party",
-    "Вышел новый девятый эпизод UIB: A Visitor Has Arrived",
-    "Вышел новый напряженный эпизод Inanimate Insanity!",
     "Седьмой эпизод TDOS: Breakdown уже вышел!",
     "Эпизод БЗД 5 готов на 90 процентов",
     "Вышел новый эпизод обжект-шоу ПОШЛО 1б",
@@ -2073,6 +2077,9 @@
     "Анонс выхода новой серии 29 декабря",
     "Вышел второй эпизод обжект-шоу Laid Back",
     "Вышел первый эпизод нового обжект-шоу UB",
-    "Вышел первый эпизод детективного обжект-шоу Cracked Case"
+    "Вышел первый эпизод детективного обжект-шоу Cracked Case",
+    "Вышли блуперсы обжект-шоу ПОШЛО",
+    "Стартовал новый кемп Рик завозит",
+    "Вышел новый эпизод обжект-шоу 27th Monthly Object Show"
   ]
 }
