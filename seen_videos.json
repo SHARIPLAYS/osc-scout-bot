@@ -703,7 +703,10 @@
     "tMe7p6iV4ws",
     "yrlI4Td3Zp8",
     "HlshtVe-UXk",
-    "UPbnTil8MOE"
+    "UPbnTil8MOE",
+    "AXthw-mFuDE",
+    "HFJNtEogcak",
+    "rlc8_qWU5Z4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1375,7 +1378,11 @@
     "tg:yoylecity/15886",
     "tg:kniverv1914/2392",
     "tg:Ogorod_Kapecycha/1639",
-    "tg:itsdot99/12633"
+    "tg:itsdot99/12633",
+    "tg:shokoladnikkks/19727",
+    "tg:bntrchannel/6005",
+    "tg:YEAH_THIS_SHITPOSTS/4058",
+    "tg:yoylecity/15893"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1416,13 +1423,13 @@
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1651
+      "count": 1652
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 159,
+  "search_batch": 160,
   "last_audit_ts": 1798466474,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2039,6 +2046,9 @@
     ],
     "vin2763": [
       "Bubulhabdudubeepboop"
+    ],
+    "berritopping": [
+      "L1m0nchyks"
     ]
   },
   "tg_candidates_notified": [
@@ -2079,10 +2089,8 @@
     "bfdiconfessions",
     "fan_objectsshow"
   ],
-  "popular_idx": 322,
+  "popular_idx": 324,
   "recent_headlines": [
-    "Вышел первый эпизод шоу Shit Show Sequel",
-    "вышел новый эпизод обжект-шоу The Objects of All Time 4",
     "Вышел первый эпизод шоу Li & Ash под названием Carnival Chaos",
     "вышел тизер второго сезона Tanoshii object show",
     "Анонсирована новогодняя массовая коллаборация для всех художников",
@@ -2230,6 +2238,8 @@
     "Авторы Inanimate Insanity распаковывают пиратские плюшевые игрушки",
     "вышел фанатский эпизод IDFB 2 с ИИ-анимацией",
     "Вышел фанатский концепт-эпизод The 2026ly Object Show со всеми участниками",
-    "Вышел второй эпизод TSVOS!"
+    "Вышел второй эпизод TSVOS!",
+    "Вышел второй эпизод бразильского обжект-шоу O.O.C.W.",
+    "Вышел третий эпизод обжект-шоу Ordinary real life objects"
   ]
 }
