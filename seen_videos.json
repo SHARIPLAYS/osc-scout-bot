@@ -700,7 +700,8 @@
     "ocrdU6SgsZI",
     "mnnCLsW0iZw",
     "X4uvXvg-zXA",
-    "tMe7p6iV4ws"
+    "tMe7p6iV4ws",
+    "yrlI4Td3Zp8"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1371,7 +1372,8 @@
     "tg:dimlandiya/2317",
     "tg:yoylecity/15886",
     "tg:kniverv1914/2392",
-    "tg:Ogorod_Kapecycha/1639"
+    "tg:Ogorod_Kapecycha/1639",
+    "tg:itsdot99/12633"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1418,7 +1420,7 @@
       "count": 513
     }
   },
-  "search_batch": 158,
+  "search_batch": 159,
   "last_audit_ts": 1798466474,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2029,6 +2031,12 @@
     ],
     "PayJayConfession": [
       "yoylecity"
+    ],
+    "Sildirey": [
+      "soshechko"
+    ],
+    "vin2763": [
+      "Bubulhabdudubeepboop"
     ]
   },
   "tg_candidates_notified": [
@@ -2069,7 +2077,7 @@
     "bfdiconfessions",
     "fan_objectsshow"
   ],
-  "popular_idx": 320,
+  "popular_idx": 322,
   "recent_headlines": [
     "Вышел первый эпизод шоу Shit Show Sequel",
     "вышел новый эпизод обжект-шоу The Objects of All Time 4",
