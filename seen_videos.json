@@ -706,7 +706,8 @@
     "UPbnTil8MOE",
     "AXthw-mFuDE",
     "HFJNtEogcak",
-    "rlc8_qWU5Z4"
+    "rlc8_qWU5Z4",
+    "wAqHjWVJVY4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1382,7 +1383,12 @@
     "tg:shokoladnikkks/19727",
     "tg:bntrchannel/6005",
     "tg:YEAH_THIS_SHITPOSTS/4058",
-    "tg:yoylecity/15893"
+    "tg:yoylecity/15893",
+    "tg:vioderthechanel/3109",
+    "tg:vioderthechanel/3108",
+    "tg:bntrchannel/6006",
+    "tg:DDKPALACE/1180",
+    "tg:vioderthechanel/3116"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1429,7 +1435,7 @@
       "count": 513
     }
   },
-  "search_batch": 160,
+  "search_batch": 161,
   "last_audit_ts": 1798466474,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2089,9 +2095,8 @@
     "bfdiconfessions",
     "fan_objectsshow"
   ],
-  "popular_idx": 324,
+  "popular_idx": 326,
   "recent_headlines": [
-    "Вышел первый эпизод шоу Li & Ash под названием Carnival Chaos",
     "вышел тизер второго сезона Tanoshii object show",
     "Анонсирована новогодняя массовая коллаборация для всех художников",
     "Вышел второй эпизод обжект-шоу BFAMI",
@@ -2240,6 +2245,7 @@
     "Вышел фанатский концепт-эпизод The 2026ly Object Show со всеми участниками",
     "Вышел второй эпизод TSVOS!",
     "Вышел второй эпизод бразильского обжект-шоу O.O.C.W.",
-    "Вышел третий эпизод обжект-шоу Ordinary real life objects"
+    "Вышел третий эпизод обжект-шоу Ordinary real life objects",
+    "Вышла ремастер-версия третьего эпизода Object Show=Boo"
   ]
 }
