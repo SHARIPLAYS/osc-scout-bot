@@ -685,7 +685,9 @@
     "uy_92OPht4k",
     "bMWWPLR9Lf4",
     "2Jr-i9NQZiE",
-    "HQeT32vSn9Y"
+    "HQeT32vSn9Y",
+    "4NYSGYCplws",
+    "RmdLKYOOrn0"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1336,7 +1338,15 @@
     "tg:bntrchannel/6000",
     "tg:dimlandiya/2315",
     "tg:ObjectShowProjects/574",
-    "tg:YEAH_THIS_SHITPOSTS/4054"
+    "tg:YEAH_THIS_SHITPOSTS/4054",
+    "tg:jacknjellifyRUS/2269",
+    "tg:jacknjellifyRUS/2266",
+    "tg:TFaoruChannel/2343",
+    "tg:shokoladnikkks/19710",
+    "tg:jacknjellifyRUS/2271",
+    "tg:just_bambichannel/1780",
+    "tg:shokoladnikkks/19712",
+    "tg:shokoladnikkks/19711"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1383,7 +1393,7 @@
       "count": 513
     }
   },
-  "search_batch": 155,
+  "search_batch": 156,
   "last_audit_ts": 1798377174,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1572,7 +1582,8 @@
       "jacknjellifyRUS"
     ],
     "bfdiconfessions": [
-      "vechernyobjectyshow"
+      "vechernyobjectyshow",
+      "jacknjellifyRUS"
     ],
     "objectshowconfessional": [
       "vechernyobjectyshow"
@@ -1775,7 +1786,8 @@
       "jacknjellifyRUS"
     ],
     "iiisetka": [
-      "BlueWorld5444"
+      "BlueWorld5444",
+      "jacknjellifyRUS"
     ],
     "catchteenipingrus": [
       "tpotrussn"
@@ -1922,7 +1934,8 @@
       "archilandu"
     ],
     "inanimateinsanityconfession": [
-      "tpotrussn"
+      "tpotrussn",
+      "jacknjellifyRUS"
     ],
     "c0nybbs": [
       "blackholedear"
@@ -1978,6 +1991,12 @@
     ],
     "HAWAII_SMP": [
       "pontiusOSC"
+    ],
+    "fan_objectsShow": [
+      "evgeshichpillow"
+    ],
+    "theflyingcake": [
+      "Four45canon"
     ]
   },
   "tg_candidates_notified": [
@@ -2012,11 +2031,13 @@
     "alum1u_okee",
     "antifreezeee",
     "crishwhines",
-    "yoylecityroflnews4672"
+    "yoylecityroflnews4672",
+    "inanimateinsanityconfession",
+    "iiisetka",
+    "bfdiconfessions"
   ],
-  "popular_idx": 314,
+  "popular_idx": 316,
   "recent_headlines": [
-    "Вышел первый эпизод обжект-шоу The Grain Of Sand",
     "Вышел первый эпизод обжект-шоу Fight for the Unknown",
     "Вышел новый эпизод обжект-шоу White",
     "Новый эпизод обжект-шоу от follicle Steve",
@@ -2165,6 +2186,7 @@
     "Вышел второй эпизод обжект-шоу Deliciously Deadlocked",
     "Вышел шестой эпизод обжект-шоу Melon Sandbox Show",
     "Вышел 16 эпизод обжект-шоу Drawed Battle",
-    "Видеоэссе о проблемах с персонажем Ли в TPOT"
+    "Видеоэссе о проблемах с персонажем Ли в TPOT",
+    "Состоялся релиз нового музыкального альбома ТОЧНО НОЯБРЬ!"
   ]
 }
