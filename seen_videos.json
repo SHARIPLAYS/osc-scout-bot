@@ -682,7 +682,10 @@
     "gwG0AzfMeZ4",
     "AglboviH-AI",
     "41GWX9eGWeQ",
-    "uy_92OPht4k"
+    "uy_92OPht4k",
+    "bMWWPLR9Lf4",
+    "2Jr-i9NQZiE",
+    "HQeT32vSn9Y"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1329,7 +1332,11 @@
     "tg:tpotrussn/1274",
     "tg:TheBestChannelInTheWorld3/3056",
     "tg:yoylecity/15879",
-    "tg:toxicShroom/2881"
+    "tg:toxicShroom/2881",
+    "tg:bntrchannel/6000",
+    "tg:dimlandiya/2315",
+    "tg:ObjectShowProjects/574",
+    "tg:YEAH_THIS_SHITPOSTS/4054"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1376,7 +1383,7 @@
       "count": 513
     }
   },
-  "search_batch": 154,
+  "search_batch": 155,
   "last_audit_ts": 1798377174,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2007,9 +2014,8 @@
     "crishwhines",
     "yoylecityroflnews4672"
   ],
-  "popular_idx": 312,
+  "popular_idx": 314,
   "recent_headlines": [
-    "Вышел пилотный эпизод нового обжект-шоу Nothing To Lose",
     "Вышел первый эпизод обжект-шоу The Grain Of Sand",
     "Вышел первый эпизод обжект-шоу Fight for the Unknown",
     "Вышел новый эпизод обжект-шоу White",
@@ -2158,6 +2164,7 @@
     "Началась работа над вторым сезоном шоу",
     "Вышел второй эпизод обжект-шоу Deliciously Deadlocked",
     "Вышел шестой эпизод обжект-шоу Melon Sandbox Show",
-    "Вышел 16 эпизод обжект-шоу Drawed Battle"
+    "Вышел 16 эпизод обжект-шоу Drawed Battle",
+    "Видеоэссе о проблемах с персонажем Ли в TPOT"
   ]
 }
