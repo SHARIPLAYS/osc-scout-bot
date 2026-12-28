@@ -680,7 +680,9 @@
     "0Az-Q0gGP7Q",
     "_jEwN8vVPuo",
     "gwG0AzfMeZ4",
-    "AglboviH-AI"
+    "AglboviH-AI",
+    "41GWX9eGWeQ",
+    "uy_92OPht4k"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1325,7 +1327,9 @@
     "tg:tpotrussn/1277",
     "tg:tpotrussn/1275",
     "tg:tpotrussn/1274",
-    "tg:TheBestChannelInTheWorld3/3056"
+    "tg:TheBestChannelInTheWorld3/3056",
+    "tg:yoylecity/15879",
+    "tg:toxicShroom/2881"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1348,6 +1352,20 @@
       "channel": "TKC Anims • 1.1m views • 24 minutes ago           ",
       "region_hint": "en",
       "source": "search"
+    },
+    "_nW2jKKSqpE": {
+      "scheduled": "2026-12-28T23:00:00Z",
+      "title": "TDOAC 1: Pull yourself up!",
+      "channel": "AntonioE",
+      "region_hint": "ru",
+      "source": "search"
+    },
+    "Yh0ytcdkL9E": {
+      "scheduled": "2027-01-02T12:30:00Z",
+      "title": "TV9's Shortly Club: Season 2 - Episode 5: 48 Hour OSC Film 2026: It's About Time - Part 1",
+      "channel": "Astro Lankybox",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1358,7 +1376,7 @@
       "count": 513
     }
   },
-  "search_batch": 153,
+  "search_batch": 154,
   "last_audit_ts": 1798377174,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1778,7 +1796,8 @@
       "jacknjellifyRUS"
     ],
     "yoylecityRoflNews4672": [
-      "jacknjellifyRUS"
+      "jacknjellifyRUS",
+      "yoylecity"
     ],
     "Alum1u_okee": [
       "itsdot99",
@@ -1985,12 +2004,11 @@
     "podymalicafesshan",
     "alum1u_okee",
     "antifreezeee",
-    "crishwhines"
+    "crishwhines",
+    "yoylecityroflnews4672"
   ],
-  "popular_idx": 310,
+  "popular_idx": 312,
   "recent_headlines": [
-    "Разбор главных клише в обжект-шоу от автора Skylled",
-    "Процесс анимации Абдукции",
     "Вышел пилотный эпизод нового обжект-шоу Nothing To Lose",
     "Вышел первый эпизод обжект-шоу The Grain Of Sand",
     "Вышел первый эпизод обжект-шоу Fight for the Unknown",
@@ -2138,6 +2156,8 @@
     "Вышел первый эпизод TNOSOAT",
     "Листочек выступит на OSC TG FEST 2027",
     "Началась работа над вторым сезоном шоу",
-    "Вышел второй эпизод обжект-шоу Deliciously Deadlocked"
+    "Вышел второй эпизод обжект-шоу Deliciously Deadlocked",
+    "Вышел шестой эпизод обжект-шоу Melon Sandbox Show",
+    "Вышел 16 эпизод обжект-шоу Drawed Battle"
   ]
 }
