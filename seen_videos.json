@@ -723,7 +723,9 @@
     "b66_3_aC2VI",
     "EmILeGW1_as",
     "3a17ATqs1IY",
-    "iVZK3UYluoc"
+    "iVZK3UYluoc",
+    "eLnRmICAn4U",
+    "lb67RFNd_po"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1420,7 +1422,13 @@
     "tg:mokriiiiii/6228",
     "tg:motereality/3156",
     "tg:just_bambichannel/1783",
-    "tg:itsdot99/12649"
+    "tg:itsdot99/12649",
+    "tg:Tokenaiiii/3381",
+    "tg:ScetchPoop/4970",
+    "tg:TheBestChannelInTheWorld3/3062",
+    "tg:TheBestChannelInTheWorld3/3061",
+    "tg:telezhka_mafeyka/618",
+    "tg:bbbbbrrrrrrrrrrr/4556"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1460,7 +1468,7 @@
       "count": 513
     }
   },
-  "search_batch": 168,
+  "search_batch": 169,
   "last_audit_ts": 1798552879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2092,6 +2100,12 @@
     ],
     "autor607": [
       "mokriiiiii"
+    ],
+    "nastyajj17": [
+      "blackholedear"
+    ],
+    "imacarkey": [
+      "Tokenaiiii"
     ]
   },
   "tg_candidates_notified": [
@@ -2132,10 +2146,8 @@
     "bfdiconfessions",
     "fan_objectsshow"
   ],
-  "popular_idx": 340,
+  "popular_idx": 342,
   "recent_headlines": [
-    "Вышел новый девятый эпизод шоу Object Idiocy",
-    "Анонс видео по шоу счастливых людей",
     "94 процента анимации нового эпизода уже готовы",
     "Йойлвидение НГ 2027: 2-й полуфинал",
     "Второй полуфинал Йойлвидения НГ 2027 начался",
@@ -2283,6 +2295,8 @@
     "Вышел первый эпизод шоу Down Memory Lane",
     "Стартовал первый тур голосования на ПВY Авардс 2026",
     "Вышел первый эпизод обжект-шоу МОКРЫЙ",
-    "Вышел второй эпизод обжект-шоу TAOS"
+    "Вышел второй эпизод обжект-шоу TAOS",
+    "вышла седьмая серия рофл обжект-шоу И.З.С.М.Д.",
+    "Канал НОВЛО закрыл доступ к первым сериям"
   ]
 }
