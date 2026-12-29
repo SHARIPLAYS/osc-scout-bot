@@ -708,7 +708,10 @@
     "HFJNtEogcak",
     "rlc8_qWU5Z4",
     "wAqHjWVJVY4",
-    "_nW2jKKSqpE"
+    "_nW2jKKSqpE",
+    "M1ZcwDUTaEs",
+    "TdQ9h0AUyLM",
+    "rPmahhRjVVY"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1389,7 +1392,8 @@
     "tg:vioderthechanel/3108",
     "tg:bntrchannel/6006",
     "tg:DDKPALACE/1180",
-    "tg:vioderthechanel/3116"
+    "tg:vioderthechanel/3116",
+    "ytpost:Ugkxzr8aJUFFmpvCFWlCLJiECDUrZJwDwYz3"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1429,7 +1433,7 @@
       "count": 513
     }
   },
-  "search_batch": 162,
+  "search_batch": 163,
   "last_audit_ts": 1798466474,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2089,11 +2093,8 @@
     "bfdiconfessions",
     "fan_objectsshow"
   ],
-  "popular_idx": 328,
+  "popular_idx": 330,
   "recent_headlines": [
-    "Анонсирована новогодняя массовая коллаборация для всех художников",
-    "Вышел второй эпизод обжект-шоу BFAMI",
-    "Вышел первый эпизод нового обжект-шоу Sketch Scramble",
     "Изменения в номинациях премии ОШТУБЕР2026",
     "Новый эпизод от Sacri: big 3 strikes again",
     "Вышел второй эпизод обжект-шоу Fun Objects",
@@ -2240,6 +2241,9 @@
     "Вышел второй эпизод бразильского обжект-шоу O.O.C.W.",
     "Вышел третий эпизод обжект-шоу Ordinary real life objects",
     "Вышла ремастер-версия третьего эпизода Object Show=Boo",
-    "Вышел первый эпизод шоу TDOAC"
+    "Вышел первый эпизод шоу TDOAC",
+    "Вышел новый эпизод TPOS 1B",
+    "Вышел шестой эпизод шоу Object Heaven",
+    "вышел девятый эпизод OILC с подзаголовком Don’t Bring Your Phone to the Toilet"
   ]
 }
