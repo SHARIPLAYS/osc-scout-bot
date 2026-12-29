@@ -728,7 +728,10 @@
     "lb67RFNd_po",
     "2R9zzzeH9pg",
     "KZwfsMAoh_I",
-    "WrGJTjT5c60"
+    "WrGJTjT5c60",
+    "pi6AT975XB8",
+    "NFCNB9bOH1E",
+    "CcQc944GE90"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1432,7 +1435,13 @@
     "tg:TheBestChannelInTheWorld3/3061",
     "tg:telezhka_mafeyka/618",
     "tg:bbbbbrrrrrrrrrrr/4556",
-    "discord:1587518808523022459"
+    "discord:1587518808523022459",
+    "tg:bntrchannel/6008",
+    "tg:telezhka_mafeyka/622",
+    "tg:just_salo_original/1782",
+    "tg:dimlandiya/2320",
+    "tg:vioderthechanel/3127",
+    "tg:telezhka_mafeyka/619"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1472,7 +1481,7 @@
       "count": 513
     }
   },
-  "search_batch": 170,
+  "search_batch": 171,
   "last_audit_ts": 1798552879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2150,11 +2159,8 @@
     "bfdiconfessions",
     "fan_objectsshow"
   ],
-  "popular_idx": 344,
+  "popular_idx": 346,
   "recent_headlines": [
-    "Йойлвидение НГ 2027: 2-й полуфинал",
-    "Второй полуфинал Йойлвидения НГ 2027 начался",
-    "Вышла третья часть десятого эпизода обжект-шоу TIES",
     "Стартовало голосование во втором полуфинале Йойлвидения",
     "Седьмой эпизод пятого сезона Object Amazing",
     "вышел первый эпизод шоу 100 Character Objects",
@@ -2301,6 +2307,9 @@
     "Вышел второй эпизод обжект-шоу TAOS",
     "вышла седьмая серия рофл обжект-шоу И.З.С.М.Д.",
     "Канал НОВЛО закрыл доступ к первым сериям",
-    "Канал jacknjellify выложил раскадровку девятнадцатого эпизода TPOT под названием «Last One Standing»"
+    "Канал jacknjellify выложил раскадровку девятнадцатого эпизода TPOT под названием «Last One Standing»",
+    "Перезалив первого эпизода НОвЛО",
+    "Вышел новый эпизод ICC Season 2",
+    "возвращение бусти от создателя с бесплатным доступом"
   ]
 }
