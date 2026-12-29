@@ -713,7 +713,8 @@
     "TdQ9h0AUyLM",
     "rPmahhRjVVY",
     "DHIb19LZ9XA",
-    "MAHMmiHlzVY"
+    "MAHMmiHlzVY",
+    "-0bdnuiDxCM"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1399,7 +1400,12 @@
     "discord:1587310748760019037",
     "discord:1587304564191666238",
     "tg:yoylecity/15896",
-    "tg:wwftdefender/220"
+    "tg:wwftdefender/220",
+    "discord:1587344862309777461",
+    "tg:AnimationEpicRus/977",
+    "tg:itsdot99/12629",
+    "tg:just_bambichannel/1782",
+    "tg:just_bambichannel/1781"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1439,7 +1445,7 @@
       "count": 513
     }
   },
-  "search_batch": 164,
+  "search_batch": 165,
   "last_audit_ts": 1798466474,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2062,6 +2068,9 @@
     ],
     "Era_Neysona": [
       "funnysmileface"
+    ],
+    "dnbtrigger_cf": [
+      "just_bambichannel"
     ]
   },
   "tg_candidates_notified": [
@@ -2102,11 +2111,8 @@
     "bfdiconfessions",
     "fan_objectsshow"
   ],
-  "popular_idx": 332,
+  "popular_idx": 334,
   "recent_headlines": [
-    "Вышел второй эпизод обжект-шоу Fun Objects",
-    "Вышел ремастер второго эпизода OSB",
-    "Разбор Inanimate Insanity Invitational и персонажа Джек",
     "Анонсирован новогодний OSC TG FEST 2027",
     "Прогресс по анимации нового проекта Посмотрим перевалил за половину",
     "Запустился первый тур РУОШ Авардс 2026 и подошел к концу дедлайн OSC TG Fest",
@@ -2253,6 +2259,9 @@
     "Вышел шестой эпизод шоу Object Heaven",
     "вышел девятый эпизод OILC с подзаголовком Don’t Bring Your Phone to the Toilet",
     "вышел второй эпизод шоу TTOO",
-    "Стартовал первый тур премии ПВY Аварды 2026"
+    "Стартовал первый тур премии ПВY Аварды 2026",
+    "Вышел восьмой эпизод In2rolite — Your Hikeness",
+    "Опубликован официальный список участников OSC TG FEST 2027",
+    "В сети появился разоблачающий документ на Кико"
   ]
 }
