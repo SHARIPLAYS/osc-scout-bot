@@ -711,7 +711,9 @@
     "_nW2jKKSqpE",
     "M1ZcwDUTaEs",
     "TdQ9h0AUyLM",
-    "rPmahhRjVVY"
+    "rPmahhRjVVY",
+    "DHIb19LZ9XA",
+    "MAHMmiHlzVY"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1393,7 +1395,11 @@
     "tg:bntrchannel/6006",
     "tg:DDKPALACE/1180",
     "tg:vioderthechanel/3116",
-    "ytpost:Ugkxzr8aJUFFmpvCFWlCLJiECDUrZJwDwYz3"
+    "ytpost:Ugkxzr8aJUFFmpvCFWlCLJiECDUrZJwDwYz3",
+    "discord:1587310748760019037",
+    "discord:1587304564191666238",
+    "tg:yoylecity/15896",
+    "tg:wwftdefender/220"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1433,7 +1439,7 @@
       "count": 513
     }
   },
-  "search_batch": 163,
+  "search_batch": 164,
   "last_audit_ts": 1798466474,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2053,6 +2059,9 @@
     ],
     "berritopping": [
       "L1m0nchyks"
+    ],
+    "Era_Neysona": [
+      "funnysmileface"
     ]
   },
   "tg_candidates_notified": [
@@ -2093,10 +2102,8 @@
     "bfdiconfessions",
     "fan_objectsshow"
   ],
-  "popular_idx": 330,
+  "popular_idx": 332,
   "recent_headlines": [
-    "Изменения в номинациях премии ОШТУБЕР2026",
-    "Новый эпизод от Sacri: big 3 strikes again",
     "Вышел второй эпизод обжект-шоу Fun Objects",
     "Вышел ремастер второго эпизода OSB",
     "Разбор Inanimate Insanity Invitational и персонажа Джек",
@@ -2244,6 +2251,8 @@
     "Вышел первый эпизод шоу TDOAC",
     "Вышел новый эпизод TPOS 1B",
     "Вышел шестой эпизод шоу Object Heaven",
-    "вышел девятый эпизод OILC с подзаголовком Don’t Bring Your Phone to the Toilet"
+    "вышел девятый эпизод OILC с подзаголовком Don’t Bring Your Phone to the Toilet",
+    "вышел второй эпизод шоу TTOO",
+    "Стартовал первый тур премии ПВY Аварды 2026"
   ]
 }
