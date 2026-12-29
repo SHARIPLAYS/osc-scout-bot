@@ -721,7 +721,8 @@
     "x7te_yLFYO8",
     "60ENXK_N6fo",
     "b66_3_aC2VI",
-    "EmILeGW1_as"
+    "EmILeGW1_as",
+    "3a17ATqs1IY"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1448,13 +1449,6 @@
       "channel": "Astro Lankybox",
       "region_hint": "en",
       "source": "search"
-    },
-    "3a17ATqs1IY": {
-      "scheduled": "2026-12-29T11:15:00Z",
-      "title": "МОКРЫЙ 1 \"Поздравление В Кругу Друзей\"",
-      "channel": "Подушка - Аниматор - Гдшя́р",
-      "region_hint": "ru",
-      "source": "telegram"
     }
   },
   "playlists": {
@@ -2136,7 +2130,6 @@
   ],
   "popular_idx": 338,
   "recent_headlines": [
-    "Вышел пятый эпизод шоу Melon Sandbox Show",
     "вышел первый эпизод второго сезона шоу Fart show",
     "Вышел новый девятый эпизод шоу Object Idiocy",
     "Анонс видео по шоу счастливых людей",
@@ -2285,6 +2278,7 @@
     "Вышел второй эпизод обжект-шоу TMPR",
     "вышел русский дубляж по вселенной BFG",
     "Вышел первый эпизод шоу Down Memory Lane",
-    "Стартовал первый тур голосования на ПВY Авардс 2026"
+    "Стартовал первый тур голосования на ПВY Авардс 2026",
+    "Вышел первый эпизод обжект-шоу МОКРЫЙ"
   ]
 }
