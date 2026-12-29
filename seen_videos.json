@@ -716,7 +716,12 @@
     "MAHMmiHlzVY",
     "-0bdnuiDxCM",
     "OIIXCpl52WM",
-    "ViL_UyzTCXU"
+    "ViL_UyzTCXU",
+    "uGnSVkUUYjg",
+    "x7te_yLFYO8",
+    "60ENXK_N6fo",
+    "b66_3_aC2VI",
+    "EmILeGW1_as"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1409,7 +1414,11 @@
     "tg:just_bambichannel/1782",
     "tg:just_bambichannel/1781",
     "tg:yoylecity/15884",
-    "tg:archilandu/13854"
+    "tg:archilandu/13854",
+    "tg:mokriiiiii/6228",
+    "tg:motereality/3156",
+    "tg:just_bambichannel/1783",
+    "tg:itsdot99/12649"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1439,6 +1448,13 @@
       "channel": "Astro Lankybox",
       "region_hint": "en",
       "source": "search"
+    },
+    "3a17ATqs1IY": {
+      "scheduled": "2026-12-29T11:15:00Z",
+      "title": "МОКРЫЙ 1 \"Поздравление В Кругу Друзей\"",
+      "channel": "Подушка - Аниматор - Гдшя́р",
+      "region_hint": "ru",
+      "source": "telegram"
     }
   },
   "playlists": {
@@ -1449,7 +1465,7 @@
       "count": 513
     }
   },
-  "search_batch": 166,
+  "search_batch": 167,
   "last_audit_ts": 1798466474,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2118,11 +2134,8 @@
     "bfdiconfessions",
     "fan_objectsshow"
   ],
-  "popular_idx": 336,
+  "popular_idx": 338,
   "recent_headlines": [
-    "Прогресс по анимации нового проекта Посмотрим перевалил за половину",
-    "Запустился первый тур РУОШ Авардс 2026 и подошел к концу дедлайн OSC TG Fest",
-    "Вышел второй эпизод обжект-шоу V2!",
     "Вышел пятый эпизод шоу Melon Sandbox Show",
     "вышел первый эпизод второго сезона шоу Fart show",
     "Вышел новый девятый эпизод шоу Object Idiocy",
@@ -2269,6 +2282,9 @@
     "Вышел восьмой эпизод In2rolite — Your Hikeness",
     "Опубликован официальный список участников OSC TG FEST 2027",
     "В сети появился разоблачающий документ на Кико",
-    "Вышел второй эпизод обжект-шоу TMPR"
+    "Вышел второй эпизод обжект-шоу TMPR",
+    "вышел русский дубляж по вселенной BFG",
+    "Вышел первый эпизод шоу Down Memory Lane",
+    "Стартовал первый тур голосования на ПВY Авардс 2026"
   ]
 }
