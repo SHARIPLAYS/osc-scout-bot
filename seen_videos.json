@@ -755,7 +755,13 @@
     "0q2t5AQ5MIQ",
     "lniA3MyDCOg",
     "PDGidF9EXgA",
-    "HQkCpHuHNYQ"
+    "HQkCpHuHNYQ",
+    "oRkFDukixCI",
+    "9KKgDWxGhRk",
+    "vnzdWj7BxX0",
+    "IA1G1Bq1Y0o",
+    "dpweKIdexGg",
+    "j78M3MEOEyk"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1495,7 +1501,17 @@
     "tg:bfatogcru/4028",
     "tg:Nnd_Gradient/2440",
     "tg:TFaoruChannel/2354",
-    "tg:bntrchannel/6013"
+    "tg:bntrchannel/6013",
+    "tg:evgeshichpillow/24288",
+    "tg:shokoladnikkks/19789",
+    "tg:sveenYT/1260",
+    "tg:bfatogcru/4030",
+    "tg:yoylecity/15905",
+    "tg:evgeshichpillow/24283",
+    "tg:DeepKladovkaGoshi/885",
+    "tg:evgeshichpillow/24281",
+    "tg:JUST_ELM1RA/651",
+    "tg:telezhka_mafeyka/649"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1529,13 +1545,13 @@
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1653
+      "count": 1656
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 179,
+  "search_batch": 180,
   "last_audit_ts": 1798639279,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2189,6 +2205,18 @@
     ],
     "Gosha_Chu": [
       "ScetchPoop"
+    ],
+    "f333Totya333": [
+      "funnysmileface"
+    ],
+    "pyrokinesistg": [
+      "shokoladnikkks"
+    ],
+    "nurtgofficial": [
+      "JUST_ELM1RA"
+    ],
+    "Xlamm90": [
+      "sveenYT"
     ]
   },
   "tg_candidates_notified": [
@@ -2230,11 +2258,8 @@
     "fan_objectsshow",
     "alisaxdxdxdxd"
   ],
-  "popular_idx": 362,
+  "popular_idx": 364,
   "recent_headlines": [
-    "Вышла полная серия шоу БНТР: Необъяснимое Явление",
-    "Вышел второй эпизод шоу Ordinary Real Life Objects",
-    "Анонс новых эпизодов TDOS",
     "Вышел второй эпизод IDFB после долгого перерыва",
     "Вышел ремейк финала BFDI 25, созданный с помощью ChatGPT",
     "вышел экспериментальный выпуск BFDIA 3, созданный с помощью ChatGPT",
@@ -2381,6 +2406,9 @@
     "вышел новый эпизод A Stupid Object Show Animated By Claude",
     "Вышел новый эпизод обжект-шоу За 20 Секунд 3",
     "Телеграм-канал Точка Саши был удален",
-    "Вышел пилотный эпизод нового обжект-шоу И.Н.Л.К"
+    "Вышел пилотный эпизод нового обжект-шоу И.Н.Л.К",
+    "вышел первый эпизод MOST от YDPtheStickman",
+    "Вышел первый эпизод малайзийского обжект-шоу BFPI",
+    "Стартовал первый тур музыкальных авардов RU_OSC"
   ]
 }
