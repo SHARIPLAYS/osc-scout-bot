@@ -768,7 +768,8 @@
     "UrBRbTs8QVQ",
     "PscMPZVjJw4",
     "O_eD960PWK8",
-    "YxQZYmKBv_A"
+    "YxQZYmKBv_A",
+    "zlJ4l8sy5og"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1528,7 +1529,13 @@
     "tg:shokoladnikkks/19792",
     "tg:evgeshichpillow/24293",
     "tg:just_salo_original/1788",
-    "tg:shokoladnikkks/19794"
+    "tg:shokoladnikkks/19794",
+    "tg:bedaroscnews/487",
+    "tg:plushmotes_corner/12969",
+    "tg:sveenYT/1252",
+    "tg:emeraldshowoffical/7192",
+    "tg:emeraldshowoffical/7191",
+    "tg:cak34ikwww/1273"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1575,7 +1582,7 @@
       "count": 513
     }
   },
-  "search_batch": 182,
+  "search_batch": 183,
   "last_audit_ts": 1798639279,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2248,6 +2255,9 @@
     ],
     "artscarfie": [
       "Bubulhabdudubeepboop"
+    ],
+    "PshyonchikChyondik": [
+      "AMAdumpster"
     ]
   },
   "tg_candidates_notified": [
@@ -2290,10 +2300,8 @@
     "alisaxdxdxdxd",
     "np_os"
   ],
-  "popular_idx": 368,
+  "popular_idx": 370,
   "recent_headlines": [
-    "Вышел 9-й эпизод бразильского обжект-шоу BPVPR",
-    "Вышел второй эпизод обжект-шоу JATOFRIWOW под названием zinged me up",
     "вышел новый эпизод обжект-шоу ROSS",
     "Старт третьего полуфинала Йойлвидения НГ 2027",
     "Проект Object Hub уходит на паузу после закрытия",
@@ -2441,6 +2449,8 @@
     "Вышел второй эпизод IDFB после долгого перерыва",
     "Вышел ремейк финала BFDI 25, созданный с помощью ChatGPT",
     "вышел экспериментальный выпуск BFDIA 3, созданный с помощью ChatGPT",
-    "Анимации сцен Inanimate Insanity от NikiAnimations"
+    "Анимации сцен Inanimate Insanity от NikiAnimations",
+    "Вышел финальный эпизод TAFOS 5",
+    "Стартовал второй тур музяка-авардов 2к26"
   ]
 }
