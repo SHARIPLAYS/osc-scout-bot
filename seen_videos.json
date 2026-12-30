@@ -748,7 +748,9 @@
     "a40q9S7ENCY",
     "2kmeLSnea3o",
     "YRde0YM0FCg",
-    "n00Gj_1vIwY"
+    "n00Gj_1vIwY",
+    "V73fMOL8h_8",
+    "M4JFAF1pP0s"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1477,7 +1479,11 @@
     "discord:1587607433004450049",
     "tg:pillow_filler/1998",
     "tg:pillow_filler/1997",
-    "tg:soshechko/2774"
+    "tg:soshechko/2774",
+    "tg:Dark_Pen228/430",
+    "tg:That228/354",
+    "tg:TFaoruChannel/2353",
+    "tg:vioderthechanel/3129"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1500,6 +1506,13 @@
       "channel": "Astro Lankybox",
       "region_hint": "en",
       "source": "search"
+    },
+    "ZaFf8tSJfZ8": {
+      "scheduled": "2027-01-09T12:30:00Z",
+      "title": "TV9's Shortly Club: Season 2 - Episode 6: 48 Hour OSC Film 2026: It's About Time - Part 2",
+      "channel": "Astro Lankybox",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1510,7 +1523,7 @@
       "count": 513
     }
   },
-  "search_batch": 177,
+  "search_batch": 178,
   "last_audit_ts": 1798552879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2155,6 +2168,9 @@
     ],
     "moam_z": [
       "sveenYT"
+    ],
+    "mirkubikovru": [
+      "ORTEX_STUDIO"
     ]
   },
   "tg_candidates_notified": [
@@ -2196,9 +2212,8 @@
     "fan_objectsshow",
     "alisaxdxdxdxd"
   ],
-  "popular_idx": 358,
+  "popular_idx": 360,
   "recent_headlines": [
-    "Комьюнити обсуждает возможный скорый выход IDFB 2",
     "Канал точка саша был удален",
     "Вышла полная серия шоу БНТР: Необъяснимое Явление",
     "Вышел второй эпизод шоу Ordinary Real Life Objects",
@@ -2347,6 +2362,7 @@
     "вышел третий эпизод пятого сезона 48 Hourly Object Show",
     "Вышел третий эпизод третьего сезона Object Show",
     "вышел новый эпизод A Stupid Object Show Animated By Claude",
-    "Вышел новый эпизод обжект-шоу За 20 Секунд 3"
+    "Вышел новый эпизод обжект-шоу За 20 Секунд 3",
+    "Телеграм-канал Точка Саши был удален"
   ]
 }
