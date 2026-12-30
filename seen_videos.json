@@ -743,7 +743,10 @@
     "GMgQQopnkaI",
     "elcHYWMk3nw",
     "hbin1TjwpLE",
-    "09YGIhHtN98"
+    "09YGIhHtN98",
+    "N9ylCrc7CjA",
+    "a40q9S7ENCY",
+    "2kmeLSnea3o"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1469,7 +1472,9 @@
     "tg:jacknjellifyRUS/2274",
     "tg:TFaoruChannel/2349",
     "discord:1587609953676435529",
-    "discord:1587607433004450049"
+    "discord:1587607433004450049",
+    "tg:pillow_filler/1998",
+    "tg:pillow_filler/1997"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1509,7 +1514,7 @@
       "count": 513
     }
   },
-  "search_batch": 174,
+  "search_batch": 175,
   "last_audit_ts": 1798552879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -1529,7 +1534,8 @@
       "motereality"
     ],
     "ALISAXDxdxdXD": [
-      "orangerTG"
+      "orangerTG",
+      "soshechko"
     ],
     "thisisChoCho": [
       "aqua_official_chanel"
@@ -2191,13 +2197,11 @@
     "inanimateinsanityconfession",
     "iiisetka",
     "bfdiconfessions",
-    "fan_objectsshow"
+    "fan_objectsshow",
+    "alisaxdxdxdxd"
   ],
-  "popular_idx": 352,
+  "popular_idx": 354,
   "recent_headlines": [
-    "Вышел первый эпизод обжект-шоу RAT SHOW!",
-    "Вышла новогодняя пятая серия обжект-шоу Бзд",
-    "Вышел новый эпизод OSS: Period 15A",
     "новый тизер BFDI намекает на скорый выход серии",
     "Телеграм-канал Точка Саши был удален",
     "Комьюнити обсуждает возможный скорый выход IDFB 2",
@@ -2344,6 +2348,9 @@
     "марафон первых четырех эпизодов TERS",
     "Вышел шестой эпизод шоу Benita's Cool & Tuff Entries под названием Loss",
     "Вышел восьмой эпизод обжект-шоу MUISEA",
-    "Итоги 2026 года для обжект-шоу 20 Secondly Object Show"
+    "Итоги 2026 года для обжект-шоу 20 Secondly Object Show",
+    "Вышел одиннадцатый эпизод бразильского обжект-шоу Turma do Todinho",
+    "вышел третий эпизод пятого сезона 48 Hourly Object Show",
+    "Вышел третий эпизод третьего сезона Object Show"
   ]
 }
