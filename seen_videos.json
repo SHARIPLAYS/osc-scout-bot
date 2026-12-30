@@ -1542,17 +1542,24 @@
       "channel": "Astro Lankybox",
       "region_hint": "en",
       "source": "search"
+    },
+    "WqK8o8vKWdE": {
+      "scheduled": "2027-01-02T12:30:00Z",
+      "title": "TV9's Shortly Club: Season 2 - Episode 5: 48 Hour OSC Film 2026: It's About Time - Part 1",
+      "channel": "Astro Lankybox",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
     "PLPeNKgyRY2VZ0VlKhO_SpsV7CFEYhKSD9": {
-      "count": 1653
+      "count": 1656
     },
     "PLJ46Epwrg80uWttDPUvyDGzUYUe9bwXPw": {
       "count": 513
     }
   },
-  "search_batch": 180,
+  "search_batch": 181,
   "last_audit_ts": 1798639279,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2259,11 +2266,8 @@
     "fan_objectsshow",
     "alisaxdxdxdxd"
   ],
-  "popular_idx": 364,
+  "popular_idx": 366,
   "recent_headlines": [
-    "вышел долгожданный эпизод idfb 2",
-    "вышел второй эпизод шоу Static's Show",
-    "Вышел первый эпизод шоу The New Years Object Show",
     "Долгожданный IDFB 2 вышел спустя 10 лет",
     "Вышел 9-й эпизод бразильского обжект-шоу BPVPR",
     "Вышел второй эпизод обжект-шоу JATOFRIWOW под названием zinged me up",
@@ -2410,6 +2414,9 @@
     "Стартовал первый тур музыкальных авардов RU_OSC",
     "Вышла полная серия шоу БНТР: Необъяснимое Явление",
     "Вышел второй эпизод шоу Ordinary Real Life Objects",
-    "Анонс новых эпизодов TDOS"
+    "Анонс новых эпизодов TDOS",
+    "Вышел второй эпизод IDFB после долгого перерыва",
+    "Вышел ремейк финала BFDI 25, созданный с помощью ChatGPT",
+    "вышел экспериментальный выпуск BFDIA 3, созданный с помощью ChatGPT"
   ]
 }
