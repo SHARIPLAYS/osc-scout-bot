@@ -763,7 +763,12 @@
     "dpweKIdexGg",
     "j78M3MEOEyk",
     "Sgbipuexb3A",
-    "sglaAZKcK4Y"
+    "sglaAZKcK4Y",
+    "TkPa_qOAPZI",
+    "UrBRbTs8QVQ",
+    "PscMPZVjJw4",
+    "O_eD960PWK8",
+    "YxQZYmKBv_A"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1513,7 +1518,17 @@
     "tg:DeepKladovkaGoshi/885",
     "tg:evgeshichpillow/24281",
     "tg:JUST_ELM1RA/651",
-    "tg:telezhka_mafeyka/649"
+    "tg:telezhka_mafeyka/649",
+    "tg:DDKPALACE/1192",
+    "tg:telezhka_mafeyka/651",
+    "tg:yoylecity/15914",
+    "tg:vechernyobjectyshow/238",
+    "tg:yoylevision/10625",
+    "tg:bbbbbrrrrrrrrrrr/4559",
+    "tg:shokoladnikkks/19792",
+    "tg:evgeshichpillow/24293",
+    "tg:just_salo_original/1788",
+    "tg:shokoladnikkks/19794"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1560,7 +1575,7 @@
       "count": 513
     }
   },
-  "search_batch": 181,
+  "search_batch": 182,
   "last_audit_ts": 1798639279,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2226,6 +2241,13 @@
     ],
     "Xlamm90": [
       "sveenYT"
+    ],
+    "NP_os": [
+      "Cacao9351",
+      "dimlandiya"
+    ],
+    "artscarfie": [
+      "Bubulhabdudubeepboop"
     ]
   },
   "tg_candidates_notified": [
@@ -2265,11 +2287,11 @@
     "iiisetka",
     "bfdiconfessions",
     "fan_objectsshow",
-    "alisaxdxdxdxd"
+    "alisaxdxdxdxd",
+    "np_os"
   ],
-  "popular_idx": 366,
+  "popular_idx": 368,
   "recent_headlines": [
-    "Долгожданный IDFB 2 вышел спустя 10 лет",
     "Вышел 9-й эпизод бразильского обжект-шоу BPVPR",
     "Вышел второй эпизод обжект-шоу JATOFRIWOW под названием zinged me up",
     "вышел новый эпизод обжект-шоу ROSS",
@@ -2418,6 +2440,7 @@
     "Анонс новых эпизодов TDOS",
     "Вышел второй эпизод IDFB после долгого перерыва",
     "Вышел ремейк финала BFDI 25, созданный с помощью ChatGPT",
-    "вышел экспериментальный выпуск BFDIA 3, созданный с помощью ChatGPT"
+    "вышел экспериментальный выпуск BFDIA 3, созданный с помощью ChatGPT",
+    "Анимации сцен Inanimate Insanity от NikiAnimations"
   ]
 }
