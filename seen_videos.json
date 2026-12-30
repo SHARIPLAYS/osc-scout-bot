@@ -746,7 +746,8 @@
     "09YGIhHtN98",
     "N9ylCrc7CjA",
     "a40q9S7ENCY",
-    "2kmeLSnea3o"
+    "2kmeLSnea3o",
+    "YRde0YM0FCg"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1474,7 +1475,8 @@
     "discord:1587609953676435529",
     "discord:1587607433004450049",
     "tg:pillow_filler/1998",
-    "tg:pillow_filler/1997"
+    "tg:pillow_filler/1997",
+    "tg:soshechko/2774"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1514,7 +1516,7 @@
       "count": 513
     }
   },
-  "search_batch": 176,
+  "search_batch": 177,
   "last_audit_ts": 1798552879,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2200,9 +2202,8 @@
     "fan_objectsshow",
     "alisaxdxdxdxd"
   ],
-  "popular_idx": 356,
+  "popular_idx": 358,
   "recent_headlines": [
-    "новый тизер BFDI намекает на скорый выход серии",
     "Телеграм-канал Точка Саши был удален",
     "Комьюнити обсуждает возможный скорый выход IDFB 2",
     "Канал точка саша был удален",
@@ -2351,6 +2352,7 @@
     "Итоги 2026 года для обжект-шоу 20 Secondly Object Show",
     "Вышел одиннадцатый эпизод бразильского обжект-шоу Turma do Todinho",
     "вышел третий эпизод пятого сезона 48 Hourly Object Show",
-    "Вышел третий эпизод третьего сезона Object Show"
+    "Вышел третий эпизод третьего сезона Object Show",
+    "вышел новый эпизод A Stupid Object Show Animated By Claude"
   ]
 }
