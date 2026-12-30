@@ -1572,6 +1572,13 @@
       "channel": "Astro Lankybox",
       "region_hint": "en",
       "source": "search"
+    },
+    "eKUdRpxF0WM": {
+      "scheduled": "2027-01-16T12:30:00Z",
+      "title": "TV9's Shortly Club: Season 2 - Episode 7: 48 Hour OSC Film 2026: It's About Time - Part 3",
+      "channel": "Astro Lankybox",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1582,7 +1589,7 @@
       "count": 513
     }
   },
-  "search_batch": 183,
+  "search_batch": 184,
   "last_audit_ts": 1798639279,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2300,7 +2307,7 @@
     "alisaxdxdxdxd",
     "np_os"
   ],
-  "popular_idx": 370,
+  "popular_idx": 372,
   "recent_headlines": [
     "вышел новый эпизод обжект-шоу ROSS",
     "Старт третьего полуфинала Йойлвидения НГ 2027",
