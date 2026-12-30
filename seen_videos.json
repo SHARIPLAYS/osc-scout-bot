@@ -747,7 +747,8 @@
     "N9ylCrc7CjA",
     "a40q9S7ENCY",
     "2kmeLSnea3o",
-    "YRde0YM0FCg"
+    "YRde0YM0FCg",
+    "n00Gj_1vIwY"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1486,13 +1487,6 @@
       "region_hint": "en",
       "source": "search"
     },
-    "n00Gj_1vIwY": {
-      "scheduled": "2026-12-30T11:00:00Z",
-      "title": "За 20 Секунд 3 - Главаря на мыло! / Обджект шоу [4К]",
-      "channel": "BETjEY",
-      "region_hint": "ru",
-      "source": "telegram"
-    },
     "y2LNdOoG6S4": {
       "scheduled": "2027-01-01T00:00:00Z",
       "title": "SPREAD - BOTL 4: \"What's An Ape Doing Here?\"",
@@ -2204,7 +2198,6 @@
   ],
   "popular_idx": 358,
   "recent_headlines": [
-    "Телеграм-канал Точка Саши был удален",
     "Комьюнити обсуждает возможный скорый выход IDFB 2",
     "Канал точка саша был удален",
     "Вышла полная серия шоу БНТР: Необъяснимое Явление",
@@ -2353,6 +2346,7 @@
     "Вышел одиннадцатый эпизод бразильского обжект-шоу Turma do Todinho",
     "вышел третий эпизод пятого сезона 48 Hourly Object Show",
     "Вышел третий эпизод третьего сезона Object Show",
-    "вышел новый эпизод A Stupid Object Show Animated By Claude"
+    "вышел новый эпизод A Stupid Object Show Animated By Claude",
+    "Вышел новый эпизод обжект-шоу За 20 Секунд 3"
   ]
 }
