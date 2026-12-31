@@ -770,7 +770,10 @@
     "O_eD960PWK8",
     "YxQZYmKBv_A",
     "zlJ4l8sy5og",
-    "5DSaHvhmj-A"
+    "5DSaHvhmj-A",
+    "KgTulDbCh0g",
+    "iGqGTG_9Qfg",
+    "U5JrRcrklmQ"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1536,7 +1539,16 @@
     "tg:sveenYT/1252",
     "tg:emeraldshowoffical/7192",
     "tg:emeraldshowoffical/7191",
-    "tg:cak34ikwww/1273"
+    "tg:cak34ikwww/1273",
+    "tg:podvalDangery/135",
+    "tg:objecthub/1704",
+    "tg:ObJam/961",
+    "tg:evgeshichpillow/24298",
+    "tg:vechernyobjectyshow/240",
+    "tg:podvalDangery/138",
+    "tg:podvalhikdimhi/106",
+    "tg:just_bambichannel/1787",
+    "tg:just_bambichannel/1786"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1590,7 +1602,7 @@
       "count": 513
     }
   },
-  "search_batch": 184,
+  "search_batch": 185,
   "last_audit_ts": 1798639279,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2308,10 +2320,8 @@
     "alisaxdxdxdxd",
     "np_os"
   ],
-  "popular_idx": 372,
+  "popular_idx": 374,
   "recent_headlines": [
-    "вышел новый эпизод обжект-шоу ROSS",
-    "Старт третьего полуфинала Йойлвидения НГ 2027",
     "Проект Object Hub уходит на паузу после закрытия",
     "Состоялся долгожданный релиз IDFB 2",
     "вышел второй эпизод шоу FBS",
@@ -2459,6 +2469,8 @@
     "вышел экспериментальный выпуск BFDIA 3, созданный с помощью ChatGPT",
     "Анимации сцен Inanimate Insanity от NikiAnimations",
     "Вышел финальный эпизод TAFOS 5",
-    "Стартовал второй тур музяка-авардов 2к26"
+    "Стартовал второй тур музяка-авардов 2к26",
+    "Вышел новый эпизод TPOT Battle 5",
+    "До OSC TG FEST 2027 остаётся меньше суток"
   ]
 }
