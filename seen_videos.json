@@ -806,7 +806,8 @@
     "_2u3q0TQZSk",
     "3HX1-JOdgYE",
     "J4kR0hO1tTk",
-    "-5l4NG619xU"
+    "-5l4NG619xU",
+    "ADs9oHzJ9VQ"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1657,7 +1658,8 @@
     "tg:motereality/3167",
     "tg:motereality/3166",
     "tg:zaprernichenel/383",
-    "ytpost:UgkxgEN7fVQPPGdaFNfY2G1Q7FK-15RkY-5H"
+    "ytpost:UgkxgEN7fVQPPGdaFNfY2G1Q7FK-15RkY-5H",
+    "tg:FildisAnimationsTG/8860"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1732,7 +1734,7 @@
       "count": 513
     }
   },
-  "search_batch": 191,
+  "search_batch": 192,
   "last_audit_ts": 1798736465,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2437,6 +2439,9 @@
     ],
     "FrostBiteVoice": [
       "JUST_ELM1RA"
+    ],
+    "ApT_Moiller": [
+      "DeepKladovkaGoshi"
     ]
   },
   "tg_candidates_notified": [
@@ -2481,9 +2486,8 @@
     "brlnzae",
     "yoylevisionfans"
   ],
-  "popular_idx": 386,
+  "popular_idx": 388,
   "recent_headlines": [
-    "На баннере ИШ появилась анимация и тизер прогресса ИШ 4",
     "Финал Йойлвидения НГ 2027 состоится 26 декабря",
     "Вышел четвертый эпизод обжект-шоу DUMMIES",
     "Вышел одиннадцатый эпизод Sinister Showdown: Winter Wonderland",
@@ -2632,6 +2636,7 @@
     "Вышел новый эпизод обжект-шоу BFBSLOP 3",
     "Релиз экспериментального ИИ-переосмысления эпизода BFDIA 5a",
     "итоги года и планы на будущее от создателя TMaku22",
-    "Премьера двух новых серий TDOS: Breakdown"
+    "Премьера двух новых серий TDOS: Breakdown",
+    "Вышел новый эпизод Шоу дурака 2"
   ]
 }
