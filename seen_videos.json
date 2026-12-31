@@ -811,7 +811,14 @@
     "jnTt_683RMA",
     "ZOGyMx9pqUk",
     "4u9MZcXyAu4",
-    "bi02w3HeoZI"
+    "bi02w3HeoZI",
+    "tabsM0xaYrM",
+    "_mO-COjTc_I",
+    "jdYgRWW8k-w",
+    "bUBYrQsw2XA",
+    "z4h9GOdZJr8",
+    "Y8szC3nPInM",
+    "rSiWnmuysiY"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1663,7 +1670,34 @@
     "tg:motereality/3166",
     "tg:zaprernichenel/383",
     "ytpost:UgkxgEN7fVQPPGdaFNfY2G1Q7FK-15RkY-5H",
-    "tg:FildisAnimationsTG/8860"
+    "tg:FildisAnimationsTG/8860",
+    "tg:itsdot99/12729",
+    "tg:archilandu/13879",
+    "tg:just_bambichannel/1795",
+    "tg:emeraldshowoffical/7201",
+    "discord:1588267646665756684",
+    "discord:1588244299756077238",
+    "tg:lime00_TG/1661",
+    "tg:kaiqxxart/862",
+    "tg:blackholedear/1497",
+    "tg:orangerTG/1500",
+    "tg:aqua_official_chanel/1539",
+    "tg:soshechko/2785",
+    "tg:toxicShroom/2891",
+    "tg:toxicShroom/2890",
+    "tg:Tokenaiiii/3389",
+    "tg:TFaoruChannel/2374",
+    "tg:vioderthechanel/3364",
+    "tg:lime00_TG/1663",
+    "tg:meowgnyl/13009",
+    "tg:musorka_tonet/320",
+    "tg:candlycat/375",
+    "tg:evgeshichpillow/24336",
+    "tg:soshechko/2795",
+    "tg:kosheloomusic/522",
+    "tg:Bubulhabdudubeepboop/2296",
+    "tg:toxicShroom/2889",
+    "ytpost:Ugkxnu29CoDpf2jDDrZ_1jZJGRGyzE3sgqsl"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1721,6 +1755,13 @@
       "channel": "video do mateus 3.0",
       "region_hint": "en",
       "source": "search"
+    },
+    "Ux3_68VEqGM": {
+      "scheduled": "2027-01-23T12:30:00Z",
+      "title": "TV9's Shortly Club: Season 2 - Episode 8: 48 Hour OSC Film 2026: It's About Time - Part 4",
+      "channel": "Astro Lankybox",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1731,7 +1772,7 @@
       "count": 513
     }
   },
-  "search_batch": 192,
+  "search_batch": 193,
   "last_audit_ts": 1798736465,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2439,6 +2480,22 @@
     ],
     "ApT_Moiller": [
       "DeepKladovkaGoshi"
+    ],
+    "kardiii_kardiii": [
+      "blackholedear",
+      "kaiqxxart"
+    ],
+    "Sasha2848": [
+      "blackholedear"
+    ],
+    "MIndQO": [
+      "soshechko"
+    ],
+    "Gr333shnii": [
+      "AMAdumpster"
+    ],
+    "envell_game": [
+      "susevich_org"
     ]
   },
   "tg_candidates_notified": [
@@ -2481,16 +2538,11 @@
     "alisaxdxdxdxd",
     "np_os",
     "brlnzae",
-    "yoylevisionfans"
+    "yoylevisionfans",
+    "kardiii_kardiii"
   ],
-  "popular_idx": 388,
+  "popular_idx": 390,
   "recent_headlines": [
-    "Вышел четвертый эпизод обжект-шоу DUMMIES",
-    "Вышел одиннадцатый эпизод Sinister Showdown: Winter Wonderland",
-    "Прогресс ИШ 4 появится в новом ролике",
-    "AnimationEpic опубликовали праздничный тизер",
-    "Новый тизер-кадр серии BFDI",
-    "Вышел пилотный эпизод спин-офф сериала Crew for Hire во вселенной OTOM",
     "Появился ещё один игрок в русскоязычном сообществе BFDI",
     "Итоги недели и новости подготовки к OSC TG FEST 2027",
     "Вышел первый эпизод обжект-шоу Niche Object Shows: Rat Show",
@@ -2634,6 +2686,12 @@
     "итоги года и планы на будущее от создателя TMaku22",
     "Премьера двух новых серий TDOS: Breakdown",
     "Вышел новый эпизод Шоу дурака 2",
-    "Вышел пролог С.Т.Ш 3"
+    "Вышел пролог С.Т.Ш 3",
+    "Новогодний выпуск от шоу Точка 99",
+    "Вышел шестой эпизод AC под названием Sail The High Seas",
+    "Вышел новый эпизод Gene Battle 2: GeneDolph's Shiny New Year",
+    "автор «Чертополоха» поделился планами и тизером новой локации",
+    "обновление прогресса работы над «БЗС 3»",
+    "Вышло 52 неизданных трека по BFDI"
   ]
 }
