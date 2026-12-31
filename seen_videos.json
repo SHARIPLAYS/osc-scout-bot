@@ -808,7 +808,9 @@
     "J4kR0hO1tTk",
     "-5l4NG619xU",
     "ADs9oHzJ9VQ",
-    "jnTt_683RMA"
+    "jnTt_683RMA",
+    "ZOGyMx9pqUk",
+    "4u9MZcXyAu4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1705,13 +1707,6 @@
       "region_hint": "en",
       "source": "search"
     },
-    "ZOGyMx9pqUk": {
-      "scheduled": "2026-12-31T19:00:00Z",
-      "title": "С.Т.Ш 3: \"Пролог\"",
-      "channel": "ORTEX_STUDIO",
-      "region_hint": "ru",
-      "source": "telegram"
-    },
     "cJdxjW7A94o": {
       "scheduled": "2026-12-31T22:00:00Z",
       "title": "TWOP 5: Change Course",
@@ -2489,7 +2484,6 @@
   ],
   "popular_idx": 388,
   "recent_headlines": [
-    "Финал Йойлвидения НГ 2027 состоится 26 декабря",
     "Вышел четвертый эпизод обжект-шоу DUMMIES",
     "Вышел одиннадцатый эпизод Sinister Showdown: Winter Wonderland",
     "Прогресс ИШ 4 появится в новом ролике",
@@ -2638,6 +2632,7 @@
     "Релиз экспериментального ИИ-переосмысления эпизода BFDIA 5a",
     "итоги года и планы на будущее от создателя TMaku22",
     "Премьера двух новых серий TDOS: Breakdown",
-    "Вышел новый эпизод Шоу дурака 2"
+    "Вышел новый эпизод Шоу дурака 2",
+    "Вышел пролог С.Т.Ш 3"
   ]
 }
