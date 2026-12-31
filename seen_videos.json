@@ -789,7 +789,24 @@
     "VU6bAAxaPL4",
     "I7jlJ4aLKk0",
     "pDCPLA5ahxk",
-    "wn-_fj-shEE"
+    "wn-_fj-shEE",
+    "6-ib4yC9iD0",
+    "9nmzVnAE6vU",
+    "EaSbBazid60",
+    "3_CINPLWlfM",
+    "Z2sKaRuBb1M",
+    "DftABtcn9UM",
+    "dY9WWw6kkhY",
+    "kSP2znISm_8",
+    "JLY19I4e-Ts",
+    "U8RUe_lCbJY",
+    "tOPvzV3xKPA",
+    "2yWFQzwHmjA",
+    "xX8BsHpLAQI",
+    "_2u3q0TQZSk",
+    "3HX1-JOdgYE",
+    "J4kR0hO1tTk",
+    "-5l4NG619xU"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1621,7 +1638,26 @@
     "tg:brizzyBRZ/220",
     "tg:kosheloomusic/499",
     "tg:bntrchannel/6018",
-    "tg:Ogurecheek/188"
+    "tg:Ogurecheek/188",
+    "tg:Cacao9351/1384",
+    "tg:evgeshichpillow/24322",
+    "tg:evgeshichpillow/24323",
+    "tg:motereality/3170",
+    "tg:orangerTG/1498",
+    "tg:dimlandiya/2347",
+    "tg:Kefirchikstrash/559",
+    "tg:antftz/344",
+    "tg:JUST_ELM1RA/653",
+    "tg:sveenYT/1273",
+    "tg:yoylecity/15964",
+    "tg:toxicShroom/2885",
+    "tg:balconysanely/1260",
+    "tg:soshechko/2788",
+    "tg:bfaop_official/362",
+    "tg:motereality/3167",
+    "tg:motereality/3166",
+    "tg:zaprernichenel/383",
+    "ytpost:UgkxgEN7fVQPPGdaFNfY2G1Q7FK-15RkY-5H"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1679,6 +1715,13 @@
       "channel": "Reba S. ",
       "region_hint": "en",
       "source": "search"
+    },
+    "IYs4_knTtWk": {
+      "scheduled": "2027-01-01T03:00:00Z",
+      "title": "ObjectFool2(Episode 9): The ending of December",
+      "channel": "video do mateus 3.0",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1689,8 +1732,8 @@
       "count": 513
     }
   },
-  "search_batch": 190,
-  "last_audit_ts": 1798639279,
+  "search_batch": 191,
+  "last_audit_ts": 1798736465,
   "tg_candidates": {
     "Boskachalpablo": [
       "bntrchannel"
@@ -2385,6 +2428,15 @@
     ],
     "PSIHolog6667": [
       "wwftdefender"
+    ],
+    "Vv67Viktoriavika67": [
+      "miloocore"
+    ],
+    "xxdcentral": [
+      "antftz"
+    ],
+    "FrostBiteVoice": [
+      "JUST_ELM1RA"
     ]
   },
   "tg_candidates_notified": [
@@ -2429,13 +2481,8 @@
     "brlnzae",
     "yoylevisionfans"
   ],
-  "popular_idx": 384,
+  "popular_idx": 386,
   "recent_headlines": [
-    "вышел новый трейлер шоу The Alphabetical Bake-Off",
-    "Проекту Вечерние Обджекты исполнился ровно год",
-    "Аниматор CraftedPin выпустил масштабное видео по BFDI TPOT в разных стилях",
-    "вышел ремастер первого эпизода шоу OHIO",
-    "Вышел пятый эпизод TABICOBISE",
     "На баннере ИШ появилась анимация и тизер прогресса ИШ 4",
     "Финал Йойлвидения НГ 2027 состоится 26 декабря",
     "Вышел четвертый эпизод обжект-шоу DUMMIES",
@@ -2580,6 +2627,11 @@
     "Йойлвидение представило новогодний музыкальный номер",
     "Вышел новый ролик 2027...",
     "вышел первый эпизод обжект-шоу MCAEO",
-    "Фанатская перерисовка первого эпизода Object Operation"
+    "Фанатская перерисовка первого эпизода Object Operation",
+    "Вышел первый эпизод спин-оффа «Политическое Безумие: Анкап Шоу»",
+    "Вышел новый эпизод обжект-шоу BFBSLOP 3",
+    "Релиз экспериментального ИИ-переосмысления эпизода BFDIA 5a",
+    "итоги года и планы на будущее от создателя TMaku22",
+    "Премьера двух новых серий TDOS: Breakdown"
   ]
 }
