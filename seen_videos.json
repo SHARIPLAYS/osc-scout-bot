@@ -774,7 +774,8 @@
     "KgTulDbCh0g",
     "iGqGTG_9Qfg",
     "U5JrRcrklmQ",
-    "ldf0Q0N8rT0"
+    "ldf0Q0N8rT0",
+    "ImrFy-sXM9o"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1595,13 +1596,6 @@
       "channel": "Astro Lankybox",
       "region_hint": "en",
       "source": "search"
-    },
-    "ImrFy-sXM9o": {
-      "scheduled": "2026-12-31T07:59:00Z",
-      "title": "OSC TG FEST 2027",
-      "channel": "Точка 99",
-      "region_hint": "ru",
-      "source": "telegram"
     }
   },
   "playlists": {
@@ -2332,7 +2326,6 @@
   ],
   "popular_idx": 378,
   "recent_headlines": [
-    "Проект Object Hub уходит на паузу после закрытия",
     "Состоялся долгожданный релиз IDFB 2",
     "вышел второй эпизод шоу FBS",
     "Вышел второй эпизод обжект-шоу FBS",
@@ -2481,6 +2474,7 @@
     "Вышел финальный эпизод TAFOS 5",
     "Стартовал второй тур музяка-авардов 2к26",
     "Вышел новый эпизод TPOT Battle 5",
-    "До OSC TG FEST 2027 остаётся меньше суток"
+    "До OSC TG FEST 2027 остаётся меньше суток",
+    "Анонс масштабного фестиваля OSC TG Fest 2027"
   ]
 }
