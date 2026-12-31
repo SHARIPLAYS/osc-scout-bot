@@ -782,7 +782,12 @@
     "VKaju7UmM8E",
     "nMG7E4P-EeA",
     "6AGXjVNI4SU",
-    "loRFiHKMFPw"
+    "loRFiHKMFPw",
+    "juVz9zBlhMA",
+    "YztqsqzohYg",
+    "nFLYsR4wJkI",
+    "VU6bAAxaPL4",
+    "I7jlJ4aLKk0"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1597,7 +1602,24 @@
     "tg:toxicShroom/2884",
     "tg:pillow_filler/2000",
     "tg:podvalDangery/144",
-    "tg:Qkyutsii/739"
+    "tg:Qkyutsii/739",
+    "tg:evgeshichpillow/24318",
+    "tg:plushmotes_corner/12992",
+    "tg:Ogorod_Kapecycha/1655",
+    "tg:ORTEX_STUDIO/550",
+    "tg:TFaoruChannel/2363",
+    "tg:yoylecity/15955",
+    "tg:vioderthechanel/3137",
+    "tg:DeepKladovkaGoshi/891",
+    "tg:noraDorios/238",
+    "tg:ivan7YT/701",
+    "tg:treecooolomg/202",
+    "tg:DeepKladovkaGoshi/888",
+    "tg:theoryfedya/682",
+    "tg:brizzyBRZ/220",
+    "tg:kosheloomusic/499",
+    "tg:bntrchannel/6018",
+    "tg:Ogurecheek/188"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1648,6 +1670,13 @@
       "channel": "ORTEX_STUDIO",
       "region_hint": "ru",
       "source": "telegram"
+    },
+    "cJdxjW7A94o": {
+      "scheduled": "2026-12-31T22:00:00Z",
+      "title": "TWOP 5: Change Course",
+      "channel": "Reba S. ",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1658,7 +1687,7 @@
       "count": 513
     }
   },
-  "search_batch": 189,
+  "search_batch": 190,
   "last_audit_ts": 1798639279,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2239,7 +2268,8 @@
       "korkiobject"
     ],
     "YoylevisionFans": [
-      "plushmotes_corner"
+      "plushmotes_corner",
+      "yoylecity"
     ],
     "casaawilf": [
       "treecooolomg"
@@ -2344,6 +2374,15 @@
     ],
     "krip204": [
       "podvalDangery"
+    ],
+    "kesha624624": [
+      "archilandu"
+    ],
+    "TBfSchnl": [
+      "kosheloomusic"
+    ],
+    "PSIHolog6667": [
+      "wwftdefender"
     ]
   },
   "tg_candidates_notified": [
@@ -2385,14 +2424,11 @@
     "fan_objectsshow",
     "alisaxdxdxdxd",
     "np_os",
-    "brlnzae"
+    "brlnzae",
+    "yoylevisionfans"
   ],
-  "popular_idx": 382,
+  "popular_idx": 384,
   "recent_headlines": [
-    "Серия IDFB 2 собрала миллион просмотров",
-    "Вышел первый мини-эпизод шоу The One Who Watches",
-    "вышел отмененный восьмой эпизод шоу Memes Of 2026 Object Show",
-    "Вышел третий эпизод шоу Object Colosseum",
     "вышел новый трейлер шоу The Alphabetical Bake-Off",
     "Проекту Вечерние Обджекты исполнился ровно год",
     "Аниматор CraftedPin выпустил масштабное видео по BFDI TPOT в разных стилях",
@@ -2538,6 +2574,10 @@
     "ИТОГИ 2026 ГОДА И ПЛАНЫ НА БУДУЩЕЕ В СООБЩЕСТВЕ ОБЖЕКТ-ШОУ",
     "Стартовал второй тур ПВY Авардов 2026",
     "Создатель ППЁ поделился планами на будущее и переносом серии",
-    "Автор шоу Shit Show объявил о задержке нового выпуска"
+    "Автор шоу Shit Show объявил о задержке нового выпуска",
+    "Йойлвидение представило новогодний музыкальный номер",
+    "Вышел новый ролик 2027...",
+    "вышел первый эпизод обжект-шоу MCAEO",
+    "Фанатская перерисовка первого эпизода Object Operation"
   ]
 }
