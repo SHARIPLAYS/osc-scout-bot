@@ -833,7 +833,9 @@
     "CYUeFX-ybVk",
     "nT4bN06WbS8",
     "_YiawZZ3IPQ",
-    "y6_7fzKGVJ8"
+    "y6_7fzKGVJ8",
+    "2u-ifrUKBcc",
+    "rnL_Lq0fUGI"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1734,7 +1736,8 @@
     "tg:Bubulhabdudubeepboop/2306",
     "tg:InljShou/666",
     "tg:InljShou/657",
-    "tg:vioderthechanel/3375"
+    "tg:vioderthechanel/3375",
+    "tg:yoylecity/16034"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1802,7 +1805,7 @@
       "count": 513
     }
   },
-  "search_batch": 194,
+  "search_batch": 195,
   "last_audit_ts": 1798736465,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2544,6 +2547,9 @@
     ],
     "masiksxx_arts": [
       "Bubulhabdudubeepboop"
+    ],
+    "autor_makaron": [
+      "TFaoruChannel"
     ]
   },
   "tg_candidates_notified": [
@@ -2589,9 +2595,8 @@
     "yoylevisionfans",
     "kardiii_kardiii"
   ],
-  "popular_idx": 392,
+  "popular_idx": 394,
   "recent_headlines": [
-    "Вышел второй эпизод пятого сезона 48 Hourly Object Show",
     "вышел ремастер эпизода Object Show=Boo 2b",
     "Появились новые спойлеры к ИДФБ 2",
     "Остался один день до тизера серии",
@@ -2740,6 +2745,7 @@
     "Создатель ShyGuyStudios пишет новое обжект-шоу в прямом эфире",
     "вышел итоговый риванд сообщества обжект-шоу за 2026 год",
     "Стартовало зрительское голосование за лучших персонажей года",
-    "Новые подробности о производстве Турбощитпостинг 3"
+    "Новые подробности о производстве Турбощитпостинг 3",
+    "Второй эпизод BFDI в Garry's Mod"
   ]
 }
