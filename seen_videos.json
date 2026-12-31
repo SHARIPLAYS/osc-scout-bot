@@ -778,7 +778,10 @@
     "ImrFy-sXM9o",
     "UnalbbPNVCo",
     "79kWKQBcu6o",
-    "iQNy4NOdruA"
+    "iQNy4NOdruA",
+    "VKaju7UmM8E",
+    "nMG7E4P-EeA",
+    "6AGXjVNI4SU"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1558,7 +1561,42 @@
     "tg:twiksixi/1593",
     "tg:itsdot99/12689",
     "tg:Four45canon/235",
-    "tg:objecthub/1707"
+    "tg:objecthub/1707",
+    "tg:TheAnarchyOfLopatos/13210",
+    "tg:twiksixi/1594",
+    "tg:Ogorod_Kapecycha/1651",
+    "tg:ORTEX_STUDIO/548",
+    "tg:evgeshichpillow/24311",
+    "tg:yoylecity/15950",
+    "tg:evgeshichpillow/24308",
+    "tg:evgeshichpillow/24305",
+    "tg:yoylecity/15943",
+    "tg:emeraldshowoffical/7199",
+    "tg:shokoladnikkks/19798",
+    "tg:just_bambichannel/1791",
+    "tg:bedaroscnews/490",
+    "tg:yoylecity/15941",
+    "tg:antftz/332",
+    "tg:vioderthechanel/3136",
+    "tg:vioderthechanel/3135",
+    "tg:yoylecity/15952",
+    "tg:yoylecity/15940",
+    "tg:yoylecity/15938",
+    "tg:evgeshichpillow/24295",
+    "tg:pillow_filler/1999",
+    "tg:just_bambichannel/1790",
+    "tg:TFaoruChannel/2358",
+    "tg:evgeshichpillow/24310",
+    "tg:evgeshichpillow/24306",
+    "tg:pillow_filler/2005",
+    "tg:itsdot99/12695",
+    "tg:yoylecity/15948",
+    "tg:pillow_filler/2004",
+    "tg:pillow_filler/2002",
+    "tg:toxicShroom/2884",
+    "tg:pillow_filler/2000",
+    "tg:podvalDangery/144",
+    "tg:Qkyutsii/739"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1602,6 +1640,13 @@
       "channel": "Astro Lankybox",
       "region_hint": "en",
       "source": "search"
+    },
+    "ZOGyMx9pqUk": {
+      "scheduled": "2026-12-31T19:00:00Z",
+      "title": "С.Т.Ш 3: \"Пролог\"",
+      "channel": "ORTEX_STUDIO",
+      "region_hint": "ru",
+      "source": "telegram"
     }
   },
   "playlists": {
@@ -1612,7 +1657,7 @@
       "count": 513
     }
   },
-  "search_batch": 188,
+  "search_batch": 189,
   "last_audit_ts": 1798639279,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2292,6 +2337,12 @@
     ],
     "funnytree6": [
       "treecooolomg"
+    ],
+    "fantolkindom": [
+      "Ogorod_Kapecycha"
+    ],
+    "krip204": [
+      "podvalDangery"
     ]
   },
   "tg_candidates_notified": [
@@ -2335,11 +2386,8 @@
     "np_os",
     "brlnzae"
   ],
-  "popular_idx": 380,
+  "popular_idx": 382,
   "recent_headlines": [
-    "Анимация з2с 3 успешно завершена!",
-    "Вышел третий эпизод обжект-шоу B4BEC",
-    "Сравнение оригинала и ремастера Spiral's Shape Show",
     "Вышел новый эпизод Idiotic Show 3",
     "Серия IDFB 2 собрала миллион просмотров",
     "Вышел первый мини-эпизод шоу The One Who Watches",
@@ -2486,6 +2534,9 @@
     "Анонс масштабного фестиваля OSC TG Fest 2027",
     "Стартовал масштабный фестиваль OSC TG FEST 2027",
     "Вышел первый эпизод шоу INTERSTELLAR: Starstruck",
-    "вышла демо-сборка игрового движка MioVim Engine 1.9.0"
+    "вышла демо-сборка игрового движка MioVim Engine 1.9.0",
+    "ИТОГИ 2026 ГОДА И ПЛАНЫ НА БУДУЩЕЕ В СООБЩЕСТВЕ ОБЖЕКТ-ШОУ",
+    "Стартовал второй тур ПВY Авардов 2026",
+    "Создатель ППЁ поделился планами на будущее и переносом серии"
   ]
 }
