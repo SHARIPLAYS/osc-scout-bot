@@ -820,7 +820,8 @@
     "Y8szC3nPInM",
     "rSiWnmuysiY",
     "fKXJIb5Xu5E",
-    "9iwqK8zpiJs"
+    "9iwqK8zpiJs",
+    "cJdxjW7A94o"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1744,13 +1745,6 @@
       "region_hint": "en",
       "source": "search"
     },
-    "cJdxjW7A94o": {
-      "scheduled": "2026-12-31T22:00:00Z",
-      "title": "TWOP 5: Change Course",
-      "channel": "Reba S. ",
-      "region_hint": "en",
-      "source": "search"
-    },
     "IYs4_knTtWk": {
       "scheduled": "2027-01-01T03:00:00Z",
       "title": "ObjectFool2(Episode 9): The ending of December",
@@ -2545,7 +2539,6 @@
   ],
   "popular_idx": 390,
   "recent_headlines": [
-    "Появился ещё один игрок в русскоязычном сообществе BFDI",
     "Итоги недели и новости подготовки к OSC TG FEST 2027",
     "Вышел первый эпизод обжект-шоу Niche Object Shows: Rat Show",
     "Вышел пятый рождественский эпизод обжект-шоу Battle For Cookie",
@@ -2694,6 +2687,7 @@
     "Вышел новый эпизод Gene Battle 2: GeneDolph's Shiny New Year",
     "автор «Чертополоха» поделился планами и тизером новой локации",
     "обновление прогресса работы над «БЗС 3»",
-    "Вышло 52 неизданных трека по BFDI"
+    "Вышло 52 неизданных трека по BFDI",
+    "Вышел новый пятый эпизод TWOP под названием Change Course"
   ]
 }
