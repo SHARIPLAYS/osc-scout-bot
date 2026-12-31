@@ -775,7 +775,10 @@
     "iGqGTG_9Qfg",
     "U5JrRcrklmQ",
     "ldf0Q0N8rT0",
-    "ImrFy-sXM9o"
+    "ImrFy-sXM9o",
+    "UnalbbPNVCo",
+    "79kWKQBcu6o",
+    "iQNy4NOdruA"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1552,7 +1555,10 @@
     "tg:just_bambichannel/1787",
     "tg:just_bambichannel/1786",
     "tg:yoylecity/15916",
-    "tg:twiksixi/1593"
+    "tg:twiksixi/1593",
+    "tg:itsdot99/12689",
+    "tg:Four45canon/235",
+    "tg:objecthub/1707"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1606,7 +1612,7 @@
       "count": 513
     }
   },
-  "search_batch": 187,
+  "search_batch": 188,
   "last_audit_ts": 1798639279,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2177,7 +2183,8 @@
       "ScetchPoop"
     ],
     "BrlnZae": [
-      "yoylevision"
+      "yoylevision",
+      "itsdot99"
     ],
     "Sorvest62": [
       "yoylevision"
@@ -2282,6 +2289,9 @@
     ],
     "PshyonchikChyondik": [
       "AMAdumpster"
+    ],
+    "funnytree6": [
+      "treecooolomg"
     ]
   },
   "tg_candidates_notified": [
@@ -2322,13 +2332,11 @@
     "bfdiconfessions",
     "fan_objectsshow",
     "alisaxdxdxdxd",
-    "np_os"
+    "np_os",
+    "brlnzae"
   ],
-  "popular_idx": 378,
+  "popular_idx": 380,
   "recent_headlines": [
-    "Состоялся долгожданный релиз IDFB 2",
-    "вышел второй эпизод шоу FBS",
-    "Вышел второй эпизод обжект-шоу FBS",
     "Анимация з2с 3 успешно завершена!",
     "Вышел третий эпизод обжект-шоу B4BEC",
     "Сравнение оригинала и ремастера Spiral's Shape Show",
@@ -2475,6 +2483,9 @@
     "Стартовал второй тур музяка-авардов 2к26",
     "Вышел новый эпизод TPOT Battle 5",
     "До OSC TG FEST 2027 остаётся меньше суток",
-    "Анонс масштабного фестиваля OSC TG Fest 2027"
+    "Анонс масштабного фестиваля OSC TG Fest 2027",
+    "Стартовал масштабный фестиваль OSC TG FEST 2027",
+    "Вышел первый эпизод шоу INTERSTELLAR: Starstruck",
+    "вышла демо-сборка игрового движка MioVim Engine 1.9.0"
   ]
 }
