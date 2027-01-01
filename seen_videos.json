@@ -893,7 +893,9 @@
     "BFHCBI4wAiI",
     "GgG-92hh-Aw",
     "B74hnnBiXfM",
-    "Agkyqg-RQx8"
+    "Agkyqg-RQx8",
+    "g4HkAx5kMY0",
+    "A1n4uBkAbAU"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1831,7 +1833,12 @@
     "tg:vioderthechanel/3380",
     "tg:yoylevision/10645",
     "tg:DDKPALACE/1207",
-    "ytpost:Ugkx0d6iIkYVa5g1h-bb7lL14UGpCTvdKCyO"
+    "ytpost:Ugkx0d6iIkYVa5g1h-bb7lL14UGpCTvdKCyO",
+    "tg:evgeshichpillow/24346",
+    "tg:funnysmileface/9571",
+    "tg:soshechko/2799",
+    "tg:itsdot99/12756",
+    "ytpost:Ugkxh1bsYybjt3_jblXgiC74Rs4y50K28ZRI"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1885,7 +1892,7 @@
       "count": 513
     }
   },
-  "search_batch": 203,
+  "search_batch": 204,
   "last_audit_ts": 1798822868,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2635,6 +2642,12 @@
     ],
     "yesimtypology": [
       "paw_offical"
+    ],
+    "LoS3rr0": [
+      "evgeshichpillow"
+    ],
+    "MARSACARAI": [
+      "funnysmileface"
     ]
   },
   "tg_candidates_notified": [
@@ -2682,9 +2695,8 @@
     "wasuremonoiyowa",
     "brustie_borg"
   ],
-  "popular_idx": 410,
+  "popular_idx": 412,
   "recent_headlines": [
-    "Финал новогоднего шоу Йойлвидение НГ 2027",
     "Вышел ремастер семнадцатого эпизода Inanimate Insanity",
     "Вышел первый эпизод шоу «Битва за Рождество»",
     "Вышел новый тизер мрачного 3D обджект-шоу «Игры Измерений»",
@@ -2833,6 +2845,7 @@
     "Вышел пятый эпизод MOSA",
     "Вышел первый эпизод шоу Fight for Funland",
     "Вышел первый эпизод шоу Random Maniacs",
-    "Объявлены результаты 2-го тура ПВY Авардов 2026"
+    "Объявлены результаты 2-го тура ПВY Авардов 2026",
+    "Вышел новый аниматик АНИМТЕРНЫ: All Together Now"
   ]
 }
