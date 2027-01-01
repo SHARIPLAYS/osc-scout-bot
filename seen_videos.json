@@ -870,7 +870,11 @@
     "8Gz8ddIXUhc",
     "m_9wKKKwcTg",
     "Vw_pWdOGdJM",
-    "f0z3C8_WWiw"
+    "f0z3C8_WWiw",
+    "1Ki6P2sIdsk",
+    "wNe7nN33XSI",
+    "1k_ECHU_Y9M",
+    "fFPhf6EXT_U"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1786,7 +1790,12 @@
     "tg:pillow_filler/2008",
     "discord:1588455671249248339",
     "tg:CIDIILMFAO/86",
-    "tg:ORTEX_STUDIO/557"
+    "tg:ORTEX_STUDIO/557",
+    "tg:TheAnarchyOfLopatos/13219",
+    "discord:1588472768943628453",
+    "tg:bfatogcru/4032",
+    "tg:plushmotes_corner/13014",
+    "tg:archilandu/13889"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1840,7 +1849,7 @@
       "count": 513
     }
   },
-  "search_batch": 199,
+  "search_batch": 200,
   "last_audit_ts": 1798736465,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2587,6 +2596,9 @@
     ],
     "autor_makaron": [
       "TFaoruChannel"
+    ],
+    "yesimtypology": [
+      "paw_offical"
     ]
   },
   "tg_candidates_notified": [
@@ -2634,10 +2646,8 @@
     "wasuremonoiyowa",
     "brustie_borg"
   ],
-  "popular_idx": 402,
+  "popular_idx": 404,
   "recent_headlines": [
-    "вышло новогоднее рождественское шоу от PIH",
-    "вышел первый эпизод ZOMBIE ZHOW",
     "Вышел пятый эпизод третьего сезона BFBBFBG3",
     "Открылось голосование в финале Йойлвидения НГ 2027",
     "Вышел седьмой эпизод обжект-шоу In2rolite",
@@ -2785,6 +2795,8 @@
     "Вышел первый эпизод шоу THE SHOW OF 27",
     "Вышел второй эпизод шоу Wrecking Crane’s Wonderous Charade",
     "Вышел первый эпизод нового обжект-шоу BFST",
-    "Новый новогодний мини-эпизод Battle for Obama Hamburger"
+    "Новый новогодний мини-эпизод Battle for Obama Hamburger",
+    "Аниматор перерисовал по обжект-шоу с 2010 по 2026 год",
+    "вышел первый эпизод нового шоу BCA от AvaCoffee"
   ]
 }
