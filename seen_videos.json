@@ -877,7 +877,9 @@
     "fFPhf6EXT_U",
     "ZksfUmSJkwU",
     "0sFKP7q4fps",
-    "VeORSbQoUW4"
+    "VeORSbQoUW4",
+    "VxwYFKMZlMI",
+    "_UIsYvOsQeU"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1798,7 +1800,12 @@
     "discord:1588472768943628453",
     "tg:bfatogcru/4032",
     "tg:plushmotes_corner/13014",
-    "tg:archilandu/13889"
+    "tg:archilandu/13889",
+    "tg:pillow_filler/2014",
+    "tg:merphy_bescerov/978",
+    "tg:merphy_bescerov/979",
+    "tg:vioderthechanel/3379",
+    "tg:Nnd_Gradient/2493"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1852,7 +1859,7 @@
       "count": 513
     }
   },
-  "search_batch": 200,
+  "search_batch": 201,
   "last_audit_ts": 1798736465,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2649,9 +2656,8 @@
     "wasuremonoiyowa",
     "brustie_borg"
   ],
-  "popular_idx": 404,
+  "popular_idx": 406,
   "recent_headlines": [
-    "Открылось голосование в финале Йойлвидения НГ 2027",
     "Вышел седьмой эпизод обжект-шоу In2rolite",
     "Анонсированы новые Итоги года от Просто ведра",
     "Анонс Happeh Holidayz 6 от GreenyGuy",
@@ -2800,6 +2806,7 @@
     "Новый новогодний мини-эпизод Battle for Obama Hamburger",
     "Аниматор перерисовал по обжект-шоу с 2010 по 2026 год",
     "вышел первый эпизод нового шоу BCA от AvaCoffee",
-    "TOOSMM7: “oh okay”"
+    "TOOSMM7: “oh okay”",
+    "Новые анимационные кадры с Карандашом"
   ]
 }
