@@ -895,7 +895,8 @@
     "B74hnnBiXfM",
     "Agkyqg-RQx8",
     "g4HkAx5kMY0",
-    "A1n4uBkAbAU"
+    "A1n4uBkAbAU",
+    "bmvV4guzlEI"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1838,7 +1839,15 @@
     "tg:funnysmileface/9571",
     "tg:soshechko/2799",
     "tg:itsdot99/12756",
-    "ytpost:Ugkxh1bsYybjt3_jblXgiC74Rs4y50K28ZRI"
+    "ytpost:Ugkxh1bsYybjt3_jblXgiC74Rs4y50K28ZRI",
+    "discord:1588681769136431278",
+    "tg:itsdot99/12758",
+    "tg:funnysmileface/9572",
+    "tg:telezhka_mafeyka/662",
+    "tg:plushmotes_corner/13024",
+    "tg:orangerTG/1503",
+    "tg:telezhka_mafeyka/661",
+    "tg:yoylecity/16042"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1892,7 +1901,7 @@
       "count": 513
     }
   },
-  "search_batch": 204,
+  "search_batch": 205,
   "last_audit_ts": 1798822868,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2648,6 +2657,9 @@
     ],
     "MARSACARAI": [
       "funnysmileface"
+    ],
+    "griiitlol": [
+      "Tokenaiiii"
     ]
   },
   "tg_candidates_notified": [
@@ -2695,9 +2707,8 @@
     "wasuremonoiyowa",
     "brustie_borg"
   ],
-  "popular_idx": 412,
+  "popular_idx": 414,
   "recent_headlines": [
-    "Вышел ремастер семнадцатого эпизода Inanimate Insanity",
     "Вышел первый эпизод шоу «Битва за Рождество»",
     "Вышел новый тизер мрачного 3D обджект-шоу «Игры Измерений»",
     "вышел новый новогодний эпизод CCC 5",
@@ -2846,6 +2857,7 @@
     "Вышел первый эпизод шоу Fight for Funland",
     "Вышел первый эпизод шоу Random Maniacs",
     "Объявлены результаты 2-го тура ПВY Авардов 2026",
-    "Вышел новый аниматик АНИМТЕРНЫ: All Together Now"
+    "Вышел новый аниматик АНИМТЕРНЫ: All Together Now",
+    "Озвучка для новой серии Акулы Кубизма почти готова"
   ]
 }
