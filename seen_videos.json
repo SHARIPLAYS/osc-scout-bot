@@ -845,7 +845,9 @@
     "qxO73TTekPw",
     "3PTxk9UZ4q0",
     "EyL3dfYzE-Q",
-    "pGhC0wReiP4"
+    "pGhC0wReiP4",
+    "IYs4_knTtWk",
+    "kjptdsQw8MM"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1792,13 +1794,6 @@
       "region_hint": "en",
       "source": "search"
     },
-    "IYs4_knTtWk": {
-      "scheduled": "2027-01-01T03:00:00Z",
-      "title": "ObjectFool2(Episode 9): The ending of December",
-      "channel": "video do mateus 3.0",
-      "region_hint": "en",
-      "source": "search"
-    },
     "Ux3_68VEqGM": {
       "scheduled": "2027-01-23T12:30:00Z",
       "title": "TV9's Shortly Club: Season 2 - Episode 8: 48 Hour OSC Film 2026: It's About Time - Part 4",
@@ -2609,7 +2604,6 @@
   ],
   "popular_idx": 396,
   "recent_headlines": [
-    "Винил первого сезона ONE доступен до 11 января",
     "Вышел второй рождественский эпизод обжект-шоу Bfap+!",
     "Новогоднее музыкальное видео по мотивам BOTC",
     "Вышел новый эпизод обжект-шоу Brawl for Ladies",
@@ -2758,6 +2752,7 @@
     "вышел первый эпизод обжект-шоу Competitive Adaptable Things",
     "Вышел второй эпизод обжект-шоу GEFF",
     "Вышел восьмой эпизод шоу The IRL Object Show Again",
-    "Вышел новый эпизод TDOS: Breakdown 8"
+    "Вышел новый эпизод TDOS: Breakdown 8",
+    "Вышел новый девятый эпизод обжект-шоу ObjectFool2"
   ]
 }
