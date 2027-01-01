@@ -896,7 +896,12 @@
     "Agkyqg-RQx8",
     "g4HkAx5kMY0",
     "A1n4uBkAbAU",
-    "bmvV4guzlEI"
+    "bmvV4guzlEI",
+    "jRl16yaXGtY",
+    "4j-cnoAyjBk",
+    "Umk_JJZfxMU",
+    "M3BEv6nxzsQ",
+    "y2nVtURKwp4"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1847,7 +1852,8 @@
     "tg:plushmotes_corner/13024",
     "tg:orangerTG/1503",
     "tg:telezhka_mafeyka/661",
-    "tg:yoylecity/16042"
+    "tg:yoylecity/16042",
+    "discord:1588693645215928371"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1901,7 +1907,7 @@
       "count": 513
     }
   },
-  "search_batch": 205,
+  "search_batch": 206,
   "last_audit_ts": 1798822868,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2707,10 +2713,8 @@
     "wasuremonoiyowa",
     "brustie_borg"
   ],
-  "popular_idx": 414,
+  "popular_idx": 416,
   "recent_headlines": [
-    "Вышел первый эпизод шоу «Битва за Рождество»",
-    "Вышел новый тизер мрачного 3D обджект-шоу «Игры Измерений»",
     "вышел новый новогодний эпизод CCC 5",
     "Вышел первый эпизод второго сезона The Weekly Object Show",
     "Спойлер новой серии НПП 2",
@@ -2858,6 +2862,8 @@
     "Вышел первый эпизод шоу Random Maniacs",
     "Объявлены результаты 2-го тура ПВY Авардов 2026",
     "Вышел новый аниматик АНИМТЕРНЫ: All Together Now",
-    "Озвучка для новой серии Акулы Кубизма почти готова"
+    "Озвучка для новой серии Акулы Кубизма почти готова",
+    "Вышел первый эпизод нового обжект-шоу EMDS",
+    "Новогодний выпуск обжект-шоу Happy new year!!!"
   ]
 }
