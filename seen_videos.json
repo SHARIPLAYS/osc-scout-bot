@@ -835,7 +835,9 @@
     "_YiawZZ3IPQ",
     "y6_7fzKGVJ8",
     "2u-ifrUKBcc",
-    "rnL_Lq0fUGI"
+    "rnL_Lq0fUGI",
+    "y2LNdOoG6S4",
+    "YaEFrpePC74"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1747,13 +1749,6 @@
       "region_hint": "en",
       "source": "search"
     },
-    "y2LNdOoG6S4": {
-      "scheduled": "2027-01-01T00:00:00Z",
-      "title": "SPREAD - BOTL 4: \"What's An Ape Doing Here?\"",
-      "channel": "TKC Anims • 1.1m views • 24 minutes ago           ",
-      "region_hint": "en",
-      "source": "search"
-    },
     "Yh0ytcdkL9E": {
       "scheduled": "2027-01-02T12:30:00Z",
       "title": "TV9's Shortly Club: Season 2 - Episode 5: 48 Hour OSC Film 2026: It's About Time - Part 1",
@@ -2597,7 +2592,6 @@
   ],
   "popular_idx": 394,
   "recent_headlines": [
-    "вышел ремастер эпизода Object Show=Boo 2b",
     "Появились новые спойлеры к ИДФБ 2",
     "Остался один день до тизера серии",
     "Шестой эпизод обжект-шоу Mini Promo",
@@ -2746,6 +2740,7 @@
     "вышел итоговый риванд сообщества обжект-шоу за 2026 год",
     "Стартовало зрительское голосование за лучших персонажей года",
     "Новые подробности о производстве Турбощитпостинг 3",
-    "Второй эпизод BFDI в Garry's Mod"
+    "Второй эпизод BFDI в Garry's Mod",
+    "Вышел четвертый эпизод обжект-шоу SPREAD"
   ]
 }
