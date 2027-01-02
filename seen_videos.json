@@ -908,7 +908,9 @@
     "iDzF4YKd6Lk",
     "1dsuYfoXTHk",
     "6sPFpH1fRP4",
-    "KKapSHvtyxQ"
+    "KKapSHvtyxQ",
+    "A7PJp0gXg4o",
+    "2gA7An1My-E"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1866,7 +1868,8 @@
     "tg:bntrchannel/6028",
     "tg:vioderthechanel/3382",
     "tg:bedaroscnews/497",
-    "ytpost:Ugkx_k5IGy63MWJocGzoauT2Y0mmZhJNujXC"
+    "ytpost:Ugkx_k5IGy63MWJocGzoauT2Y0mmZhJNujXC",
+    "discord:1588808183831339131"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1920,7 +1923,7 @@
       "count": 513
     }
   },
-  "search_batch": 209,
+  "search_batch": 210,
   "last_audit_ts": 1798822868,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2729,10 +2732,8 @@
     "wasuremonoiyowa",
     "brustie_borg"
   ],
-  "popular_idx": 422,
+  "popular_idx": 424,
   "recent_headlines": [
-    "Вышел седьмой эпизод THREEEE",
-    "Йойлвидение НГ 2027: результаты",
     "Листочек побеждает на Йойлвидении НГ 2027",
     "Вышел новый эпизод обжект-шоу The App Wars 2",
     "Вышел второй эпизод обжект-шоу MOSH: Dig, Doug!",
@@ -2880,6 +2881,8 @@
     "Вышел второй рождественский эпизод второго сезона The Weekly Object Show",
     "Вышел первый эпизод шоу BFS",
     "Вышел первый эпизод плюшевого обжект-шоу BFS",
-    "вышел новый праздничный выпуск happeh holleeedayz 6 от JammedJacket"
+    "вышел новый праздничный выпуск happeh holleeedayz 6 от JammedJacket",
+    "Вышел новый эпизод Objects Of Objectland",
+    "Вышел первый эпизод шоу Block Puzzle"
   ]
 }
