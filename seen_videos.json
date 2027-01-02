@@ -920,7 +920,8 @@
     "zbiq3rTjgWQ",
     "6Ym1-87FfuU",
     "OMkuCnAhsLY",
-    "1B8P4F8ok4s"
+    "1B8P4F8ok4s",
+    "7fSNI2m33Zg"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1931,13 +1932,6 @@
       "channel": "Astro Lankybox",
       "region_hint": "en",
       "source": "search"
-    },
-    "7fSNI2m33Zg": {
-      "scheduled": "2027-01-02T17:00:00Z",
-      "title": "Shape Showdown 1: Shaping New Bonds",
-      "channel": "Shape Showdown",
-      "region_hint": "en",
-      "source": "rss"
     }
   },
   "playlists": {
@@ -2772,7 +2766,6 @@
   ],
   "popular_idx": 430,
   "recent_headlines": [
-    "Вышел первый эпизод нового обжект-шоу UB",
     "Вышел первый эпизод детективного обжект-шоу Cracked Case",
     "Вышли блуперсы обжект-шоу ПОШЛО",
     "Стартовал новый кемп Рик завозит",
@@ -2921,6 +2914,7 @@
     "Возвращение новогодней ловы на реквесты",
     "Вышел новый эпизод TV9's Shortly Club в рамках 48 Hour OSC Film",
     "Канал BAO анонсирует набор аниматоров для продолжения шоу Last Object Standing",
-    "Вышла 4 серия отечественного обжект-шоу БЗДЕ.ЕХЕ"
+    "Вышла 4 серия отечественного обжект-шоу БЗДЕ.ЕХЕ",
+    "Вышел первый эпизод обжект-шоу Shape Showdown"
   ]
 }
