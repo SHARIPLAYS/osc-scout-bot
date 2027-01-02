@@ -915,7 +915,11 @@
     "Q9ItHKQmA08",
     "mR0ytZv9Nps",
     "Wp6qRd8aYX0",
-    "WqK8o8vKWdE"
+    "WqK8o8vKWdE",
+    "_PYQUc2XVUk",
+    "zbiq3rTjgWQ",
+    "6Ym1-87FfuU",
+    "OMkuCnAhsLY"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1878,7 +1882,11 @@
     "tg:telezhka_mafeyka/665",
     "tg:TFaoruChannel/2381",
     "tg:vioderthechanel/3385",
-    "tg:vioderthechanel/3391"
+    "tg:vioderthechanel/3391",
+    "tg:telezhka_mafeyka/668",
+    "tg:sveenYT/1298",
+    "tg:telezhka_mafeyka/666",
+    "tg:Ogorod_Kapecycha/1662"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1932,7 +1940,7 @@
       "count": 513
     }
   },
-  "search_batch": 211,
+  "search_batch": 212,
   "last_audit_ts": 1798822868,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2700,7 +2708,11 @@
       "TFaoruChannel"
     ],
     "Bush_country": [
-      "telezhka_mafeyka"
+      "telezhka_mafeyka",
+      "sveenYT"
+    ],
+    "Staridden": [
+      "treecooolomg"
     ]
   },
   "tg_candidates_notified": [
@@ -2747,12 +2759,11 @@
     "kardiii_kardiii",
     "wasuremonoiyowa",
     "brustie_borg",
-    "skkarrt"
+    "skkarrt",
+    "bush_country"
   ],
-  "popular_idx": 426,
+  "popular_idx": 428,
   "recent_headlines": [
-    "Анонс выхода новой серии 29 декабря",
-    "Вышел второй эпизод обжект-шоу Laid Back",
     "Вышел первый эпизод нового обжект-шоу UB",
     "Вышел первый эпизод детективного обжект-шоу Cracked Case",
     "Вышли блуперсы обжект-шоу ПОШЛО",
@@ -2900,6 +2911,8 @@
     "вышел первый эпизод обжект-шоу BFUP",
     "Вышел первый эпизод нового обжект-шоу Objects and plushies",
     "Возвращение новогодней ловы на реквесты",
-    "Вышел новый эпизод TV9's Shortly Club в рамках 48 Hour OSC Film"
+    "Вышел новый эпизод TV9's Shortly Club в рамках 48 Hour OSC Film",
+    "Канал BAO анонсирует набор аниматоров для продолжения шоу Last Object Standing",
+    "Вышла 4 серия отечественного обжект-шоу БЗДЕ.ЕХЕ"
   ]
 }
