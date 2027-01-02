@@ -901,7 +901,9 @@
     "4j-cnoAyjBk",
     "Umk_JJZfxMU",
     "M3BEv6nxzsQ",
-    "y2nVtURKwp4"
+    "y2nVtURKwp4",
+    "-Ebc-hHyQ8s",
+    "N0XPne1a96I"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1853,7 +1855,13 @@
     "tg:orangerTG/1503",
     "tg:telezhka_mafeyka/661",
     "tg:yoylecity/16042",
-    "discord:1588693645215928371"
+    "discord:1588693645215928371",
+    "tg:bedaroscnews/499",
+    "tg:bedaroscnews/496",
+    "tg:bntrchannel/6028",
+    "tg:vioderthechanel/3382",
+    "tg:bedaroscnews/497",
+    "ytpost:Ugkx_k5IGy63MWJocGzoauT2Y0mmZhJNujXC"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1907,7 +1915,7 @@
       "count": 513
     }
   },
-  "search_batch": 206,
+  "search_batch": 207,
   "last_audit_ts": 1798822868,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2666,6 +2674,9 @@
     ],
     "griiitlol": [
       "Tokenaiiii"
+    ],
+    "humst_star": [
+      "bedaroscnews"
     ]
   },
   "tg_candidates_notified": [
@@ -2713,10 +2724,8 @@
     "wasuremonoiyowa",
     "brustie_borg"
   ],
-  "popular_idx": 416,
+  "popular_idx": 418,
   "recent_headlines": [
-    "вышел новый новогодний эпизод CCC 5",
-    "Вышел первый эпизод второго сезона The Weekly Object Show",
     "Спойлер новой серии НПП 2",
     "Финал ремастера первого сезона Inanimate Insanity уже вышел!",
     "вышел новый эпизод обжект-шоу TIES 10D",
@@ -2864,6 +2873,8 @@
     "Вышел новый аниматик АНИМТЕРНЫ: All Together Now",
     "Озвучка для новой серии Акулы Кубизма почти готова",
     "Вышел первый эпизод нового обжект-шоу EMDS",
-    "Новогодний выпуск обжект-шоу Happy new year!!!"
+    "Новогодний выпуск обжект-шоу Happy new year!!!",
+    "Появился прогресс по ИНМТ Мод: Ребут",
+    "Написан сценарий для финальной серии ИВБ 4"
   ]
 }
