@@ -911,7 +911,10 @@
     "KKapSHvtyxQ",
     "A7PJp0gXg4o",
     "2gA7An1My-E",
-    "nc5rMqfbLa4"
+    "nc5rMqfbLa4",
+    "Q9ItHKQmA08",
+    "mR0ytZv9Nps",
+    "Wp6qRd8aYX0"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1870,7 +1873,11 @@
     "tg:vioderthechanel/3382",
     "tg:bedaroscnews/497",
     "ytpost:Ugkx_k5IGy63MWJocGzoauT2Y0mmZhJNujXC",
-    "discord:1588808183831339131"
+    "discord:1588808183831339131",
+    "tg:telezhka_mafeyka/665",
+    "tg:TFaoruChannel/2381",
+    "tg:vioderthechanel/3385",
+    "tg:vioderthechanel/3391"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1914,6 +1921,13 @@
       "channel": "Astro Lankybox",
       "region_hint": "en",
       "source": "search"
+    },
+    "6C4k7mpJg6o": {
+      "scheduled": "2027-01-30T12:30:00Z",
+      "title": "TV9's Shortly Club: Season 2 - Episode 9: 48 Hour OSC Film 2026: It's About Time - Part 5",
+      "channel": "Astro Lankybox",
+      "region_hint": "en",
+      "source": "search"
     }
   },
   "playlists": {
@@ -1924,7 +1938,7 @@
       "count": 513
     }
   },
-  "search_batch": 210,
+  "search_batch": 211,
   "last_audit_ts": 1798822868,
   "tg_candidates": {
     "Boskachalpablo": [
@@ -2686,6 +2700,13 @@
     ],
     "humst_star": [
       "bedaroscnews"
+    ],
+    "SkKARrT": [
+      "vioderthechanel",
+      "TFaoruChannel"
+    ],
+    "Bush_country": [
+      "telezhka_mafeyka"
     ]
   },
   "tg_candidates_notified": [
@@ -2731,13 +2752,11 @@
     "yoylevisionfans",
     "kardiii_kardiii",
     "wasuremonoiyowa",
-    "brustie_borg"
+    "brustie_borg",
+    "skkarrt"
   ],
-  "popular_idx": 424,
+  "popular_idx": 426,
   "recent_headlines": [
-    "Листочек побеждает на Йойлвидении НГ 2027",
-    "Вышел новый эпизод обжект-шоу The App Wars 2",
-    "Вышел второй эпизод обжект-шоу MOSH: Dig, Doug!",
     "Вышел первый эпизод обжект-шоу BFWW",
     "Анонс выхода новой серии 29 декабря",
     "Вышел второй эпизод обжект-шоу Laid Back",
@@ -2884,6 +2903,9 @@
     "Вышел первый эпизод плюшевого обжект-шоу BFS",
     "вышел новый праздничный выпуск happeh holleeedayz 6 от JammedJacket",
     "Вышел новый эпизод Objects Of Objectland",
-    "Вышел первый эпизод шоу Block Puzzle"
+    "Вышел первый эпизод шоу Block Puzzle",
+    "вышел первый эпизод обжект-шоу BFUP",
+    "Вышел первый эпизод нового обжект-шоу Objects and plushies",
+    "Возвращение новогодней ловы на реквесты"
   ]
 }
