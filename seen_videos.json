@@ -921,7 +921,11 @@
     "6Ym1-87FfuU",
     "OMkuCnAhsLY",
     "1B8P4F8ok4s",
-    "7fSNI2m33Zg"
+    "7fSNI2m33Zg",
+    "YJW4J40Rrcs",
+    "_fNqs2tZe5o",
+    "8j3q-VC0nDA",
+    "2myG-SNCRCY"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1888,7 +1892,12 @@
     "tg:telezhka_mafeyka/668",
     "tg:sveenYT/1298",
     "tg:telezhka_mafeyka/666",
-    "tg:Ogorod_Kapecycha/1662"
+    "tg:Ogorod_Kapecycha/1662",
+    "tg:shokoladnikkks/19820",
+    "tg:susevich_org/510",
+    "tg:yoylevision/10649",
+    "tg:sveenYT/1304",
+    "ytpost:UgkxG0-9VnJxZUZP02hIyorVRgbgegoy7jKU"
   ],
   "premieres": {
     "HZN1o8KSWlw": {
@@ -1942,8 +1951,8 @@
       "count": 513
     }
   },
-  "search_batch": 213,
-  "last_audit_ts": 1798822868,
+  "search_batch": 214,
+  "last_audit_ts": 1798909272,
   "tg_candidates": {
     "Boskachalpablo": [
       "bntrchannel"
@@ -2522,7 +2531,8 @@
       "yoylevision"
     ],
     "VaSa_hertybca": [
-      "korkiobject"
+      "korkiobject",
+      "miloocore"
     ],
     "YoylevisionFans": [
       "plushmotes_corner",
@@ -2715,6 +2725,10 @@
     ],
     "Staridden": [
       "treecooolomg"
+    ],
+    "bbrrofch": [
+      "shokoladnikkks",
+      "susevich_org"
     ]
   },
   "tg_candidates_notified": [
@@ -2762,16 +2776,12 @@
     "wasuremonoiyowa",
     "brustie_borg",
     "skkarrt",
-    "bush_country"
+    "bush_country",
+    "vasa_hertybca",
+    "bbrrofch"
   ],
-  "popular_idx": 430,
+  "popular_idx": 432,
   "recent_headlines": [
-    "Вышел первый эпизод детективного обжект-шоу Cracked Case",
-    "Вышли блуперсы обжект-шоу ПОШЛО",
-    "Стартовал новый кемп Рик завозит",
-    "Вышел новый эпизод обжект-шоу 27th Monthly Object Show",
-    "Кастинг актеров озвучки в обжект-шоу с.о.р.ч.т",
-    "Релиз нового эпизода ППЁ 4 перенесен на январь",
     "Вышел первый эпизод The Trainly Object Show: Race for the pace!",
     "Вышел пятый эпизод Battle for cheesestick",
     "Разбор теорий и лора по IDFB 2 от Trollse",
@@ -2915,6 +2925,12 @@
     "Вышел новый эпизод TV9's Shortly Club в рамках 48 Hour OSC Film",
     "Канал BAO анонсирует набор аниматоров для продолжения шоу Last Object Standing",
     "Вышла 4 серия отечественного обжект-шоу БЗДЕ.ЕХЕ",
-    "Вышел первый эпизод обжект-шоу Shape Showdown"
+    "Вышел первый эпизод обжект-шоу Shape Showdown",
+    "Эмоциональный фрагмент из сериала Inanimate Insanity",
+    "Вышел первый эпизод шоу B.F.A.T.O.G",
+    "вышел первый эпизод шоу object kokerd",
+    "итоги премии OSC музяка Авардах 2026",
+    "полные результаты Yoylevision Song Contest",
+    "Дизайн-работа для TDOS: Breakdown 8"
   ]
 }
