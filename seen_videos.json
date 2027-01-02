@@ -1930,6 +1930,13 @@
       "channel": "Astro Lankybox",
       "region_hint": "en",
       "source": "search"
+    },
+    "7fSNI2m33Zg": {
+      "scheduled": "2027-01-02T17:00:00Z",
+      "title": "Shape Showdown 1: Shaping New Bonds",
+      "channel": "Shape Showdown",
+      "region_hint": "en",
+      "source": "rss"
     }
   },
   "playlists": {
