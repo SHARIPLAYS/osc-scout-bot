@@ -914,7 +914,8 @@
     "nc5rMqfbLa4",
     "Q9ItHKQmA08",
     "mR0ytZv9Nps",
-    "Wp6qRd8aYX0"
+    "Wp6qRd8aYX0",
+    "WqK8o8vKWdE"
   ],
   "seen_news": [
     "ytpost:Ugkx8Hl94mMGmajKg9cOvpGDQEqAl4oEgWg_",
@@ -1901,13 +1902,6 @@
       "region_hint": "en",
       "source": "search"
     },
-    "WqK8o8vKWdE": {
-      "scheduled": "2027-01-02T12:30:00Z",
-      "title": "TV9's Shortly Club: Season 2 - Episode 5: 48 Hour OSC Film 2026: It's About Time - Part 1",
-      "channel": "Astro Lankybox",
-      "region_hint": "en",
-      "source": "search"
-    },
     "eKUdRpxF0WM": {
       "scheduled": "2027-01-16T12:30:00Z",
       "title": "TV9's Shortly Club: Season 2 - Episode 7: 48 Hour OSC Film 2026: It's About Time - Part 3",
@@ -2757,7 +2751,6 @@
   ],
   "popular_idx": 426,
   "recent_headlines": [
-    "Вышел первый эпизод обжект-шоу BFWW",
     "Анонс выхода новой серии 29 декабря",
     "Вышел второй эпизод обжект-шоу Laid Back",
     "Вышел первый эпизод нового обжект-шоу UB",
@@ -2906,6 +2899,7 @@
     "Вышел первый эпизод шоу Block Puzzle",
     "вышел первый эпизод обжект-шоу BFUP",
     "Вышел первый эпизод нового обжект-шоу Objects and plushies",
-    "Возвращение новогодней ловы на реквесты"
+    "Возвращение новогодней ловы на реквесты",
+    "Вышел новый эпизод TV9's Shortly Club в рамках 48 Hour OSC Film"
   ]
 }
